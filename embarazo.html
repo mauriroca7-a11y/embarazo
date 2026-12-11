@@ -201,7 +201,7 @@ function form(title,fields,val,onsave,ondel){
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};i.onerror=no;i.src=u})}
 /* crear/editar un elemento de una lista */
 function item(col,id,title,fields,def,fix){const cur=S[col].find(x=>x.id===id);
- form(title,fields,cur||def,o=>{if(fix&&fix(o,cur)===false)return false;if(cur)Object.assign(cur,o);else S[col].unshift({id:uid(),...o})},cur&&(()=>S[col]=S[col].filter(x=>x.id!==id)))}
+ form(title,fields,cur||def,o=>{if(o.imgs)o.imgs=[...(cur?.imgs||[]),...o.imgs];if(fix&&fix(o,cur)===false)return false;if(cur)Object.assign(cur,o);else S[col].unshift({id:uid(),...o})},cur&&(()=>S[col]=S[col].filter(x=>x.id!==id)))}
 
 const CATD=['Emocional','Bebé (embriológico)','Físico','Salud','Pareja','Hijo mayor','Trabajo y economía','Espiritual','Carta al bebé','Otro'];
 const ANIMO=['😍 Feliz','🙂 Tranquilos','🥰 Emocionados','😴 Cansados','🤢 Con malestar','😟 Preocupados','😢 Sensibles'];
@@ -213,16 +213,16 @@ const CATC=['Ginecóloga','Pediatra','Hospital / clínica','Laboratorio','Farmac
 
 const F={
  diario:(id,cat)=>item('diario',id,'Informe',[['fecha','Fecha','date'],['cat','Tema','sel',CATD],['animo','¿Cómo estamos?','sel',ANIMO],['titulo','Título'],['texto','Lo que pasó','area'],['nuevas','Agregar fotos','fotos']],{fecha:hoy(),cat:cat||'Emocional'},(o,c)=>{if(!o.texto&&!o.titulo&&!o.nuevas.length){toast('Escribí algo primero');return false}o.imgs=[...(c?.imgs||[]),...o.nuevas];delete o.nuevas;o.fecha=o.fecha||hoy()}),
- evento:(id,f)=>item('eventos',id,'Agenda',[['tipo','Tipo','sel',TIPOS],['titulo','Título'],['fecha','Fecha','date'],['hora','Hora','time'],['nota','Notas','area']],{fecha:f||hoy()},o=>{o.fecha=o.fecha||hoy();o.titulo=o.titulo||o.tipo}),
- med:id=>item('meds',id,'Medicamento o vitamina diaria',[['nombre','Nombre'],['dosis','Dosis (la que indique la doctora)'],['hora','Hora','time']],{},o=>!!o.nombre),
+ evento:(id,f)=>item('eventos',id,'Agenda',[['tipo','Tipo','sel',TIPOS],['titulo','Título'],['fecha','Fecha','date'],['hora','Hora','time'],['nota','Notas','area'],['imgs','Fotos','fotos']],{fecha:f||hoy()},o=>{o.fecha=o.fecha||hoy();o.titulo=o.titulo||o.tipo}),
+ med:id=>item('meds',id,'Medicamento o vitamina diaria',[['nombre','Nombre'],['dosis','Dosis (la que indique la doctora)'],['hora','Hora','time'],['imgs','Fotos','fotos']],{},o=>!!o.nombre),
  foto:id=>{const c=S.fotos.find(x=>x.id===id);const fl=[['cat','Categoría','sel',CATF],['fecha','Fecha','date'],['nota','Descripción']];if(!c)fl.push(['imgs','Fotos','fotos']);
   form('Foto',fl,c||{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();if(c)return Object.assign(c,o);if(!o.imgs.length){toast('Elegí una foto');return false}o.imgs.forEach(src=>S.fotos.unshift({id:uid(),cat:o.cat,fecha:o.fecha,nota:o.nota,src}))},c&&(()=>S.fotos=S.fotos.filter(x=>x.id!==id)))},
- enlace:id=>item('enlaces',id,'Enlace de video o artículo',[['titulo','Título'],['url','Pegá el enlace','url'],['cat','Categoría','sel',CATE],['nota','¿Qué aprendiste?','area']],{},o=>{if(!/^https?:\/\//i.test(o.url)){toast('El enlace debe empezar con https://');return false}}),
- contacto:id=>item('contactos',id,'Contacto',[['nombre','Nombre'],['tipo','Tipo','sel',CATC],['tel','Teléfono','tel'],['nota','Dirección u horario','area']],{},o=>!!o.nombre),
- medida:id=>item('medidas',id,'Control de mamá',[['fecha','Fecha','date'],['peso','Peso (kg)','number'],['pa','Presión (ej. 110/70)'],['sintomas','Síntomas','area']],{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();const m=o.pa.match(/(\d+)\D+(\d+)/);if(m&&(m[1]>=140||m[2]>=90))alert('Presión de 140/90 o más: llamen hoy a su médica. Si además hay dolor de cabeza fuerte, visión borrosa o hinchazón, vayan a urgencias.')}),
- pregunta:id=>item('preguntas',id,'Pregunta para la ginecóloga',[['texto','Pregunta','area'],['resp','Respuesta','area']],{},o=>!!o.texto),
- nombre:id=>item('nombres',id,'Nombre para el bebé',[['nombre','Nombre'],['sexo','Para','sel',['Niña','Niño','Cualquiera']],['significado','Significado'],['gusta','¿A quién le gusta?','sel',['A los dos','A mamá','A papá','Por pensar']]],{},o=>!!o.nombre),
- gasto:id=>item('gastos',id,'Gasto',[['concepto','Concepto'],['monto','Monto (Bs)','number'],['fecha','Fecha','date']],{fecha:hoy()},o=>!!o.concepto),
+ enlace:id=>item('enlaces',id,'Enlace de video o artículo',[['titulo','Título'],['url','Pegá el enlace','url'],['cat','Categoría','sel',CATE],['nota','¿Qué aprendiste?','area'],['imgs','Fotos','fotos']],{},o=>{if(!/^https?:\/\//i.test(o.url)){toast('El enlace debe empezar con https://');return false}}),
+ contacto:id=>item('contactos',id,'Contacto',[['nombre','Nombre'],['tipo','Tipo','sel',CATC],['tel','Teléfono','tel'],['nota','Dirección u horario','area'],['imgs','Fotos','fotos']],{},o=>!!o.nombre),
+ medida:id=>item('medidas',id,'Control de mamá',[['fecha','Fecha','date'],['peso','Peso (kg)','number'],['pa','Presión (ej. 110/70)'],['sintomas','Síntomas','area'],['imgs','Fotos','fotos']],{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();const m=o.pa.match(/(\d+)\D+(\d+)/);if(m&&(m[1]>=140||m[2]>=90))alert('Presión de 140/90 o más: llamen hoy a su médica. Si además hay dolor de cabeza fuerte, visión borrosa o hinchazón, vayan a urgencias.')}),
+ pregunta:id=>item('preguntas',id,'Pregunta para la ginecóloga',[['texto','Pregunta','area'],['resp','Respuesta','area'],['imgs','Fotos','fotos']],{},o=>!!o.texto),
+ nombre:id=>item('nombres',id,'Nombre para el bebé',[['nombre','Nombre'],['sexo','Para','sel',['Niña','Niño','Cualquiera']],['significado','Significado'],['gusta','¿A quién le gusta?','sel',['A los dos','A mamá','A papá','Por pensar']],['imgs','Fotos','fotos']],{},o=>!!o.nombre),
+ gasto:id=>item('gastos',id,'Gasto',[['concepto','Concepto'],['monto','Monto (Bs)','number'],['fecha','Fecha','date'],['imgs','Fotos','fotos']],{fecha:hoy()},o=>!!o.concepto),
  ajustes:()=>form('Ajustes',[['mama','Nombre de mamá'],['papa','Nombre de papá'],['hijo','Nombre del hijo mayor'],['bebe','Apodo del bebé'],['eco','Fecha de la ecografía','date'],['sem','Semanas en esa ecografía','number'],['dia','Días (0 a 6)','number'],['tema','Color','sel',['Lila','Amarillito','Celestito','Menta']]],{...S.cfg,tema:{amarillo:'Amarillito',celeste:'Celestito',menta:'Menta'}[S.cfg.tema]||'Lila'},o=>{if(!o.eco||!(+o.sem>=0&&+o.sem<=42)||!(+o.dia>=0&&+o.dia<=6)){toast('Revisá fecha, semanas y días');return false}o.sem=Math.floor(+o.sem);o.dia=Math.floor(+o.dia);o.tema={Amarillito:'amarillo',Celestito:'celeste',Menta:'menta'}[o.tema]||'';S.cfg=o})
 };
 
@@ -234,15 +234,16 @@ const card=(t,b,c='')=>`<div class="card ${c}">${t?`<h2>${t}</h2>`:''}${b}</div>
 const vacio=t=>card('',`<p class="mut">${t}</p>`);
 const chips=(arr,sel,p)=>`<div class="chips">${['Todos',...arr].map(c=>`<button class="chip ${c===(sel||'Todos')?'on':''}" data-act="filtro" data-p="${p}" data-a="${c==='Todos'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>`;
 const ck=(k,t)=>`<label class="ck"><input type="checkbox" data-ck="${esc(k)}" ${S.checks[k]?'checked':''}><span>${esc(t)}</span></label>`;
+const gal=(col,x)=>fotos((x.imgs||[]).map((s,i)=>[s,'c:'+col+':'+x.id+':'+i]));
 const hijo=()=>esc(S.cfg.hijo||'el hijo mayor');
 const fotos=a=>a.length?`<div class="photos">${a.map(([src,k])=>`<img src="${esc(src)}" data-act="ver" data-k="${esc(k)}" alt="foto">`).join('')}</div>`:'';
 
 /* todo lo que tenga fecha se ve en la Agenda */
 function auto(f){const r=[];
  S.diario.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📝',t:x.titulo||('Informe: '+x.cat),s:x.texto,e:'<button class="btn s" data-act="edit" data-f="diario" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
- S.medidas.filter(x=>x.fecha===f).forEach(x=>r.push({i:'⚖️',t:'Control de mamá',s:[x.peso&&x.peso+' kg',x.pa&&'PA '+x.pa,x.sintomas].filter(Boolean).join(' · '),e:'<button class="btn s" data-act="edit" data-f="medida" data-id="'+esc(x.id)+'">Abrir</button>'}));
+ S.medidas.filter(x=>x.fecha===f).forEach(x=>r.push({i:'⚖️',t:'Control de mamá',s:[x.peso&&x.peso+' kg',x.pa&&'PA '+x.pa,x.sintomas].filter(Boolean).join(' · '),e:'<button class="btn s" data-act="edit" data-f="medida" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
  S.fotos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📷',t:'Foto: '+x.cat,s:x.nota,e:'<button class="btn s" data-act="edit" data-f="foto" data-id="'+esc(x.id)+'">Abrir</button>',im:[x.src]}));
- S.gastos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'💰',t:'Gasto: '+x.concepto,s:'Bs '+x.monto,e:'<button class="btn s" data-act="edit" data-f="gasto" data-id="'+esc(x.id)+'">Abrir</button>'}));
+ S.gastos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'💰',t:'Gasto: '+x.concepto,s:'Bs '+x.monto,e:'<button class="btn s" data-act="edit" data-f="gasto" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
  const k=S.patadas.filter(x=>x===f).length;if(k)r.push({i:'🦶',t:'Pataditas: '+k,s:'',e:''});
  return r}
 const V={
@@ -276,9 +277,9 @@ agenda(a){const sel=a||hoy(),d=day(sel),y=d.getFullYear(),m=d.getMonth(),first=(
  return ['Agenda',card('',`<div class="row" style="justify-content:space-between;margin:0 0 8px"><button class="btn s" data-act="dia" data-a="${nav(-1)}">‹</button><b>${d.toLocaleDateString('es-BO',{month:'long',year:'numeric'})}</b><button class="btn s" data-act="dia" data-a="${nav(1)}">›</button></div><div class="cal">${c}</div>`)
  +`<h2>${nice(sel)} · ${txtSem(sel)}</h2>`+add('evento','Anotar en este día',sel)
  +(!l.length&&!auto(sel).length?vacio('Sin anotaciones este día.'):'')
- +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p><div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):'')
+ +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p>${gal('eventos',e)}<div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):'')
  +auto(sel).map(x=>card(x.i+' '+esc(x.t),`<p class="mut">Anotado automáticamente</p>${x.s?`<p style="white-space:pre-wrap">${esc(String(x.s).slice(0,300))}</p>`:''}${x.im?fotos(x.im.map(s=>[s,'x'])).replace(/data-act="ver" data-k="x"/g,''):''}<div class="row">${x.e}</div>`)).join('')
- +card('💊 Medicamentos y vitaminas diarias',S.meds.map(x=>`<p><b>${esc(x.nombre)}</b> ${esc(x.dosis)} ${esc(x.hora)} ${ed('med',x.id)}</p>`).join('')+`<button class="btn s" data-act="new" data-f="med">＋ Agregar</button><p class="mut">Nada de medicamentos sin indicación médica. La app no suena sola: para alarma usá «Pasar al calendario».</p>`)]},
+ +card('💊 Medicamentos y vitaminas diarias',S.meds.map(x=>`<p><b>${esc(x.nombre)}</b> ${esc(x.dosis)} ${esc(x.hora)} ${ed('med',x.id)}</p>${gal('meds',x)}`).join('')+`<button class="btn s" data-act="new" data-f="med">＋ Agregar</button><p class="mut">Nada de medicamentos sin indicación médica. La app no suena sola: para alarma usá «Pasar al calendario».</p>`)]},
 
 album(a){const l=S.fotos.filter(x=>!a||x.cat===a);return ['Fotos y estudios',add('foto','Agregar fotos')+chips(CATF,a,'album')+(l.length?card('',fotos(l.map(x=>[x.src,'f:'+x.id]))):vacio('Guarden aquí ecografías, análisis, recetas y fotos de la pancita.'))]},
 
@@ -290,13 +291,13 @@ comida(){return ['Alimentación',`<div class="cols">${Object.entries(COMIDA).map
 
 salud(){const m=[...S.medidas].sort((a,b)=>b.fecha.localeCompare(a.fecha));const k=S.patadas.filter(x=>x===hoy()).length;
  return ['Salud',`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button><button class="btn s w" data-go="preguntas">❓ Preguntas para la ginecóloga</button>`
- +card('⚖️ Peso, presión y síntomas',`<button class="btn" data-act="new" data-f="medida">＋ Registrar</button>`+m.map(x=>`<p style="margin-top:8px"><b>${nice(x.fecha)}</b> (${txtSem(x.fecha)})<br>${x.peso?esc(x.peso)+' kg · ':''}${x.pa?'PA '+esc(x.pa):''} ${esc(x.sintomas)}<br>${ed('medida',x.id)}</p>`).join(''))
+ +card('⚖️ Peso, presión y síntomas',`<button class="btn" data-act="new" data-f="medida">＋ Registrar</button>`+m.map(x=>`<p style="margin-top:8px"><b>${nice(x.fecha)}</b> (${txtSem(x.fecha)})<br>${x.peso?esc(x.peso)+' kg · ':''}${x.pa?'PA '+esc(x.pa):''} ${esc(x.sintomas)}<br>${ed('medida',x.id)}</p>${gal('medidas',x)}`).join(''))
  +card('🦶 Pataditas (desde la semana 28)',`<div class="big">${k} hoy</div><div class="row"><button class="btn" data-act="patada">＋ Patadita</button><button class="btn s" data-act="menos">Deshacer</button></div><p class="mut">Si se mueve menos de lo habitual, consulten de inmediato, sin esperar a completar un número.</p>`)
  +card('⏱️ Contracciones',`<button class="btn" data-act="contr">${S.contr[0]&&!S.contr[0].fin?'⏹ Terminó':'▶ Empezó'}</button>${S.contr.slice(0,8).map((c,i)=>{const p=S.contr[i+1];return `<p>${new Date(c.ini).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'})} · ${c.fin?'duró '+Math.round((c.fin-c.ini)/1000)+' s':'en curso…'}${p?' · cada '+Math.round((c.ini-p.ini)/60000)+' min':''}</p>`}).join('')}${S.contr.length?'<button class="btn s" data-act="limpiar">Borrar registro</button>':''}<p class="mut">Orientación: cada 5 min, de 1 min, durante 1 hora, es momento de ir (antes si la doctora lo indicó, o antes de la semana 37).</p>`)]},
 
 alarma(){return ['Señales de alarma',card('Vayan a urgencias o llamen ya si hay:',lis(ALARMA),'alert')+S.contactos.filter(c=>['Ginecóloga','Hospital / clínica','Ambulancia'].includes(c.tipo)&&c.tel).map(c=>`<a class="btn w" href="tel:${esc(c.tel)}">📞 ${esc(c.nombre)}</a>`).join('')+`<button class="btn s w" data-go="contactos">Guardar contactos de urgencia</button>`]},
 
-preguntas(){return ['Para la ginecóloga',add('pregunta','Nueva pregunta')+S.preguntas.map(q=>card('',`<label class="ck"><input type="checkbox" data-q="${esc(q.id)}" ${q.ok?'checked':''}><span>${esc(q.texto)}</span></label>${q.resp?`<p>💬 ${esc(q.resp)}</p>`:''}<div class="row">${ed('pregunta',q.id)}</div>`)).join('')]},
+preguntas(){return ['Para la ginecóloga',add('pregunta','Nueva pregunta')+S.preguntas.map(q=>card('',`<label class="ck"><input type="checkbox" data-q="${esc(q.id)}" ${q.ok?'checked':''}><span>${esc(q.texto)}</span></label>${q.resp?`<p>💬 ${esc(q.resp)}</p>`:''}${gal('preguntas',q)}<div class="row">${ed('pregunta',q.id)}</div>`)).join('')]},
 
 hijo(){return ['Con '+(S.cfg.hijo||'el hijo mayor'),`<button class="btn w" data-go="cuento" data-a="0">📖 Cuento visual: viene un bebé</button>`+add('diario','Anotar cómo va la relación','Hijo mayor')+`<button class="btn s w" data-go="diario" data-a="Hijo mayor">Ver sus avances</button><div class="cols">${DANTE.map(([t,x])=>card(t,`<p>${x}</p>`)).join('')}</div><p class="mut">Cada niño autista es distinto: adapten esto con sus terapeutas.</p>`]},
 cuento(a){const i=+a||0,c=CUENTO[i];return ['Cuento',card('',`<div class="emo" style="font-size:110px">${c[0]}</div><p class="big" style="font-size:23px">${c[1]}</p><p class="mut">${i+1} de ${CUENTO.length}</p><div class="row" style="justify-content:center">${i?`<button class="btn s" data-act="filtro" data-p="cuento" data-a="${i-1}">‹ Antes</button>`:''}${i<CUENTO.length-1?`<button class="btn" data-act="filtro" data-p="cuento" data-a="${i+1}">Sigue ›</button>`:'<button class="btn" data-go="hijo">Fin 💛</button>'}</div>`,'hero')]},
@@ -306,14 +307,14 @@ papa(){return ['Guía para papá primerizo',`<div class="cols">${Object.entries(
 listas(){return ['Listas',Object.entries(LISTAS).map(([k,[t,l]])=>{const all=[...l,...(S.extra[k]||[])];return `<button class="btn s w" data-go="lista" data-a="${k}">${t} · ${all.filter(x=>S.checks[k+x]).length}/${all.length}</button>`}).join('')]},
 lista(a){const[t,l]=LISTAS[a]||LISTAS.controles;return [t,card('',[...l,...(S.extra[a]||[])].map(x=>ck(a+x,x)).join('')+`<div class="row"><input class="inp" id="nuevo" placeholder="Agregar otro…"><button class="btn" data-act="extra" data-a="${esc(a)}">Agregar</button></div>`)]},
 
-enlaces(a){const l=S.enlaces.filter(x=>!a||x.cat===a);return ['Videos y enlaces',add('enlace','Guardar enlace')+chips(CATE,a,'enlaces')+(l.length?l.map(x=>card(esc(x.titulo||x.url),`<p class="mut">${esc(x.cat)}</p><p>${esc(x.nota)}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${/^https?:/i.test(x.url)?esc(x.url):'#'}">▶ Abrir</a>${ed('enlace',x.id)}</div>`)).join(''):vacio('Peguen aquí los videos de YouTube o TikTok que les sirvan.'))]},
+enlaces(a){const l=S.enlaces.filter(x=>!a||x.cat===a);return ['Videos y enlaces',add('enlace','Guardar enlace')+chips(CATE,a,'enlaces')+(l.length?l.map(x=>card(esc(x.titulo||x.url),`<p class="mut">${esc(x.cat)}</p><p>${esc(x.nota)}</p>${gal('enlaces',x)}<div class="row"><a class="btn" target="_blank" rel="noopener" href="${/^https?:/i.test(x.url)?esc(x.url):'#'}">▶ Abrir</a>${ed('enlace',x.id)}</div>`)).join(''):vacio('Peguen aquí los videos de YouTube o TikTok que les sirvan.'))]},
 
-contactos(){return ['Contactos',add('contacto','Nuevo contacto')+(S.contactos.length?S.contactos.map(c=>{const t=String(c.tel).replace(/\D/g,'');return card(esc(c.nombre),`<p class="mut">${esc(c.tipo)} · ${esc(c.tel)}</p><p>${esc(c.nota)}</p><div class="row">${t?`<a class="btn" href="tel:${esc(c.tel)}">📞 Llamar</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${t.length===8?'591'+t:t}">💬 WhatsApp</a>`:''}${ed('contacto',c.id)}</div>`)}).join(''):vacio('Ginecóloga, clínica, ambulancia, laboratorio, familia, terapeutas.'))]},
+contactos(){return ['Contactos',add('contacto','Nuevo contacto')+(S.contactos.length?S.contactos.map(c=>{const t=String(c.tel).replace(/\D/g,'');return card(esc(c.nombre),`<p class="mut">${esc(c.tipo)} · ${esc(c.tel)}</p><p>${esc(c.nota)}</p>${gal('contactos',c)}<div class="row">${t?`<a class="btn" href="tel:${esc(c.tel)}">📞 Llamar</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${t.length===8?'591'+t:t}">💬 WhatsApp</a>`:''}${ed('contacto',c.id)}</div>`)}).join(''):vacio('Ginecóloga, clínica, ambulancia, laboratorio, familia, terapeutas.'))]},
 
 mas(){return ['Más',[['preguntas','❓ Preguntas para la ginecóloga'],['nombres','🎀 Nombres del bebé'],['gastos','💰 Gastos y presupuesto'],['hitos','🌟 Momentos especiales']].map(([p,t])=>`<button class="btn s w" data-go="${p}">${t}</button>`).join('')+`<button class="btn s w" data-act="new" data-f="ajustes">⚙️ Ajustes (nombres, fecha, color)</button>`
  +card('💾 Copia de seguridad',`<p>Todo se guarda <b>solo en este celular</b>. Descarguen una copia seguido y guárdenla en Drive o WhatsApp. Esa copia también sirve para pasar los datos a otro celular (reemplaza lo que haya allí).</p><div class="row"><button class="btn" data-act="exportar">⬇️ Descargar copia</button><label class="btn s">⬆️ Restaurar<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`)]},
-nombres(){return ['Nombres',add('nombre','Proponer nombre')+S.nombres.map(n=>card(esc(n.nombre),`<p class="mut">${esc(n.sexo)} · ${esc(n.gusta)}</p><p>${esc(n.significado)}</p>${ed('nombre',n.id)}`)).join('')]},
-gastos(){const t=S.gastos.reduce((s,g)=>s+(+g.monto||0),0);return ['Gastos',card('',`<p class="mut">Total</p><div class="big">Bs ${t.toLocaleString('es-BO')}</div>`,'hero')+add('gasto','Anotar gasto')+S.gastos.map(g=>card('',`<p><b>${esc(g.concepto)}</b> · Bs ${esc(g.monto)}<br><span class="mut">${g.fecha?nice(g.fecha):''}</span></p>${ed('gasto',g.id)}`)).join('')]},
+nombres(){return ['Nombres',add('nombre','Proponer nombre')+S.nombres.map(n=>card(esc(n.nombre),`<p class="mut">${esc(n.sexo)} · ${esc(n.gusta)}</p><p>${esc(n.significado)}</p>${gal('nombres',n)}${ed('nombre',n.id)}`)).join('')]},
+gastos(){const t=S.gastos.reduce((s,g)=>s+(+g.monto||0),0);return ['Gastos',card('',`<p class="mut">Total</p><div class="big">Bs ${t.toLocaleString('es-BO')}</div>`,'hero')+add('gasto','Anotar gasto')+S.gastos.map(g=>card('',`<p><b>${esc(g.concepto)}</b> · Bs ${esc(g.monto)}<br><span class="mut">${g.fecha?nice(g.fecha):''}</span></p>${gal('gastos',g)}${ed('gasto',g.id)}`)).join('')]},
 hitos(){return ['Momentos especiales',card('',['El día que nos enteramos','Primera ecografía','Escuchamos su corazón','Contamos a la familia','Se lo contamos al hijo mayor','Supimos el sexo','Primera patadita','Elegimos su nombre','Preparamos su espacio','¡Nació!'].map(x=>ck('hito'+x,x)).join(''))+add('diario','Escribir un recuerdo')]}
 };
 
@@ -330,9 +331,9 @@ const A={
  edit:b=>F[b.dataset.f](b.dataset.id),
  filtro:b=>swap(b.dataset.a),
  dia:b=>swap(b.dataset.a),
- ver:b=>{const[t,id,i]=b.dataset.k.split(':');const x=S[t==='f'?'fotos':'diario'].find(x=>x.id===id);if(!x)return;
-  modal(`<img class="full" src="${esc(b.src)}" alt="foto"><p>${esc(x.nota||x.titulo||'')}</p><p class="mut">${nice(x.fecha)} · ${txtSem(x.fecha)}</p><div class="row"><button class="btn" data-act="cerrar">Cerrar</button>${t==='f'?ed('foto',id):`<button class="btn d" data-act="quitar" data-id="${esc(id)}" data-i="${esc(i)}">Quitar foto</button>`}</div>`)},
- quitar:b=>{if(!confirm('¿Quitar esta foto?'))return;S.diario.find(x=>x.id===b.dataset.id).imgs.splice(+b.dataset.i,1);save();cerrar();render(true)},
+ ver:b=>{const p=b.dataset.k.split(':'),t=p[0],col=t==='f'?'fotos':t==='d'?'diario':p[1],id=t==='c'?p[2]:p[1],i=t==='c'?p[3]:p[2];const x=S[col]?.find(x=>x.id===id);if(!x)return;
+  modal(`<img class="full" src="${esc(b.src)}" alt="foto"><p>${esc(x.nota||x.titulo||x.concepto||x.nombre||'')}</p>${x.fecha?`<p class="mut">${nice(x.fecha)} · ${txtSem(x.fecha)}</p>`:''}<div class="row"><button class="btn" data-act="cerrar">Cerrar</button>${t==='f'?ed('foto',id):`<button class="btn d" data-act="quitar" data-col="${col}" data-id="${esc(id)}" data-i="${esc(i)}">Quitar foto</button>`}</div>`)},
+ quitar:b=>{if(!confirm('¿Quitar esta foto?'))return;S[b.dataset.col].find(x=>x.id===b.dataset.id).imgs.splice(+b.dataset.i,1);save();cerrar();render(true)},
  patada:()=>{S.patadas.push(hoy());save();render(true)},
  menos:()=>{const i=S.patadas.lastIndexOf(hoy());if(i>-1)S.patadas.splice(i,1);save();render(true)},
  contr:()=>{const c=S.contr[0];if(c&&!c.fin)c.fin=Date.now();else S.contr.unshift({ini:Date.now()});save();render(true)},
