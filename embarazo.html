@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Embarazo</title>
+<meta name="theme-color" content="#E7CCFF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable.png">
+<style>
+:root{--bg:#F8F0FF;--top:#E7CCFF;--acc:#F78AC0;--soft:#F3E3FF;--ink:#43285F;--mut:#7F6A96;--card:#fff}
+body.amarillo{--bg:#FFF8E1;--top:#FFE9A8;--acc:#7EC4E8;--soft:#E3F3FC}
+.logo{width:150px;height:150px;display:block;margin:6px auto}
+body.celeste{--bg:#EEF8FF;--top:#CBE9FA;--acc:#F2C24E;--soft:#FFF4CF}
+body.menta{--bg:#F0FBF4;--top:#CDEFD9;--acc:#F5A97F;--soft:#FFEADF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-rounded,"Nunito","Quicksand",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:86px}
+header{position:sticky;top:0;z-index:5;background:var(--top);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;gap:10px;align-items:center;border-radius:0 0 22px 22px}
+header h1{font-size:19px;flex:1}
+#back{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;color:var(--ink)}
+main{padding:14px;max-width:1000px;margin:auto}
+.card{background:var(--card);border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #4a416012;overflow-wrap:anywhere}
+h2{font-size:17px;margin-bottom:8px}h3{font-size:15px;margin:8px 0 4px}
+ul.t{padding-left:20px}ul.t li{margin-bottom:4px}
+.mut{color:var(--mut);font-size:13px}
+.hero{text-align:center;background:linear-gradient(160deg,var(--soft),#fff)}
+.big{font-size:30px;font-weight:800}.emo{font-size:58px;line-height:1.2}
+.bar{height:12px;background:#eee9f3;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{border:0;background:#fff;border-radius:18px;padding:12px 4px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);box-shadow:0 3px 10px #4a416012}
+.tile span{display:block;font-size:30px}
+.btn{border:0;border-radius:14px;padding:10px 15px;font:inherit;font-weight:700;background:var(--acc);color:#2d2745;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.s{background:var(--soft)}.btn.d{background:#FFE0E0}.btn.w{width:100%;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.chip{border:0;border-radius:20px;padding:6px 13px;background:#fff;font:inherit;font-size:13px;white-space:nowrap;color:var(--ink)}
+.chip.on{background:var(--acc);font-weight:700}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #e8e3ef}
+label.ck input{width:20px;height:20px;flex:none;margin-top:2px}
+label.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
+.alert{background:#FFE7E7;border:2px solid #F59A9A}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{border:0;background:var(--bg);border-radius:10px;padding:7px 0;font:inherit;color:var(--ink);min-height:44px}
+.cal button.hoy{outline:2px solid var(--acc)}.cal button.sel{background:var(--acc);font-weight:800}
+.cal small{display:block;font-size:9px;line-height:1;height:10px;overflow:hidden}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:8px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #4a41601a;z-index:5}
+nav button{border:0;background:none;font:inherit;font-size:11px;color:var(--mut);flex:1;border-radius:12px;padding:3px}
+nav button span{display:block;font-size:22px}nav button.on{background:var(--soft);color:var(--ink);font-weight:800}
+.modal{position:fixed;inset:0;background:#2d274599;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px}
+.sheet label{display:block;font-size:13px;font-weight:700;margin-top:10px}
+.sheet input,.sheet select,.sheet textarea,.inp{width:100%;font:inherit;padding:10px;border:2px solid #e8e3ef;border-radius:12px;margin-top:3px;background:#fff;color:var(--ink)}
+.sheet img.full{width:100%;border-radius:14px}
+#inst{position:fixed;top:8px;left:8px;right:8px;max-width:520px;margin:auto;background:#fff;border:2px solid var(--acc);border-radius:18px;padding:12px;z-index:30;box-shadow:0 8px 24px #0003}
+#inst[hidden]{display:none}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:20px;padding:8px 16px;z-index:40;font-size:14px;max-width:90%;text-align:center}
+#toast:empty{display:none}
+@media (orientation:landscape) and (max-height:600px){body{padding-bottom:62px}nav button span{display:inline;margin-right:4px;font-size:18px}.grid{grid-template-columns:repeat(6,1fr)}header{border-radius:0;padding-top:6px;padding-bottom:6px}}
+@media(min-width:800px){.grid{grid-template-columns:repeat(6,1fr)}.cols{columns:2;column-gap:12px}.cols .card{break-inside:avoid}}
+@media print{header,nav,.btn,.chips,#inst{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div id="inst" hidden><b>📲 Instalar en el dispositivo</b><div class="mut">Tené Embarazo en tu pantalla de inicio.</div><div class="row"><button class="btn" id="iSi">Instalar</button><button class="btn s" id="iNo">Rechazar</button></div><div class="bar"><i id="iBar" style="width:100%;transition:width 10s linear"></i></div></div>
+<header><button id="back" aria-label="Atrás">‹</button><h1 id="title">Embarazo</h1></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+/* [semana, emoji, tamaño, bebé, mamá, qué hacer con ella, preparar para la próxima] */
+const W=[
+[4,"🌱","una semilla de amapola","El embrión se implanta en el útero y empieza a formarse la placenta.","Atraso menstrual, sensibilidad en los pechos, cansancio.","Acompañala a confirmar el embarazo y a empezar el ácido fólico indicado.","Pedir la primera consulta prenatal."],
+[5,"🌱","una semilla de sésamo","Empieza a formarse el tubo neural (cerebro y médula) y el corazón primitivo.","Cansancio, náuseas que empiezan, ganas de orinar.","Que no cargue peso de más. Revisen juntos qué medicamentos toma.","Anotar fecha de última menstruación y antecedentes de salud."],
+[6,"🫘","una lenteja","El corazón ya late. Aparecen los brotes de brazos y piernas.","Náuseas, sueño, cambios de humor, rechazo a olores.","Cociná vos lo que tenga olor fuerte. Escuchala sin querer arreglarlo todo.","Preparar preguntas para la ginecóloga."],
+[7,"🫐","un arándano","El cerebro crece muy rápido. Se forman ojos, nariz y las manos como paletitas.","Náuseas, cansancio fuerte, más salivación, acidez.","Dejale galletas simples junto a la cama. Hacete cargo de más tareas de casa y de la rutina del hijo mayor.","Confirmar controles, análisis de laboratorio y vitaminas."],
+[8,"🍇","una uva","Se separan los dedos; empiezan pequeños movimientos que todavía no se sienten.","El útero crece, pechos sensibles, náuseas.","Acompañala al control y anoten todo. Pregunten por los análisis del primer trimestre.","Tener carnet de identidad y papeles de seguro o SUS a mano."],
+[9,"🍒","una cereza","Se forman las articulaciones. Pasa de embrión a feto en estos días.","Emociones intensas, mareos, estreñimiento.","Ofrecele agua y fruta durante el día. Pregunten cómo se siente ella, no solo el bebé.","Consultar cuándo hacer la ecografía de las semanas 11 a 13."],
+[10,"🍓","una frutilla","Ya es un feto: los órganos principales están formados y siguen madurando.","Náuseas aún presentes, venas más visibles.","Hablen de cuándo y cómo contar la noticia.","Agendar la ecografía de translucencia nucal (11 a 13+6)."],
+[11,"🍋","un limón sutil","Se mueve mucho. Se forman las raíces de los dientes.","Empiezan a bajar las náuseas en algunas mujeres.","Vayan juntos a la ecografía: es un momento para no perderse.","Anotar dudas sobre estudios de detección."],
+[12,"🍋","un limón","Tiene reflejos, uñas en formación y los riñones producen orina.","Más energía de a poco, el vientre empieza a notarse.","Celebren el casi final del primer trimestre con algo sencillo.","Pensar cómo explicar la noticia al hijo mayor."],
+[13,"🍑","un durazno pequeño","Se forman huellas digitales y las cuerdas vocales.","Fin del primer trimestre, menos náuseas.","Salgan a caminar juntos. Saquen la primera foto de pancita.","Empezar presupuesto del bebé."],
+[14,"🍑","un durazno","Hace gestos con la cara; puede chuparse el dedo.","Vuelve el apetito y la energía.","Planifiquen comidas ricas en hierro, calcio y proteína.","Control del cuarto mes."],
+[15,"🍎","una manzana","Los huesos se endurecen. Percibe la luz.","Nariz tapada o encías sensibles.","Animala a ir al dentista: es seguro y recomendable.","Revisar ejercicios del segundo trimestre."],
+[16,"🥑","una palta","Mueve los ojos y sus músculos se fortalecen.","Puede dolerle la espalda baja.","Masajes suaves en la espalda. Ayudala con los zapatos y las cargas.","Preguntar por la ecografía morfológica."],
+[17,"🍐","una pera","Empieza a acumular grasa. Puede oír algunos sonidos.","Tirones a los costados del vientre.","Hablale y cantale al bebé.","Agendar morfológica (18 a 22)."],
+[18,"🫑","un pimentón","Los oídos están en su lugar. A veces ya se ve el sexo.","Algunas sienten las primeras pataditas.","Decidan si quieren saber el sexo.","Llevar preguntas a la morfológica."],
+[19,"🥭","un mango","Una capa llamada vérnix protege su piel.","Calambres en las piernas, manchas en la piel.","Protector solar para ella y almohada entre las piernas para dormir.","Ecografía morfológica."],
+[20,"🍌","un plátano","¡Mitad del camino! Traga líquido y tiene ciclos de sueño.","El ombligo del vientre llega a la altura del ombligo.","Averigüen el subsidio prenatal: suele recogerse desde el quinto mes.","Revisar resultados de la morfológica."],
+[21,"🥕","una zanahoria","Sus movimientos son más coordinados.","Más hambre, posibles várices.","Que eleve las piernas al descansar. Preparale colaciones sanas.","Hacer lista de lo que ya tienen para el bebé."],
+[22,"🥥","un coco pequeño","Se definen cejas y labios.","Estrías, acidez.","Cenen temprano y livianito.","Conversar nombres."],
+[23,"🍊","una toronja","Escucha voces: puede reconocer la tuya.","Hinchazón leve en pies.","Leele un cuento al bebé, con el hijo mayor si él quiere.","Pedir orden para la prueba de glucosa."],
+[24,"🌽","un choclo","Los pulmones preparan el surfactante para respirar.","Vientre más pesado.","Acompañala a la prueba de azúcar (semanas 24 a 28).","Averiguar curso de preparación al parto."],
+[25,"🥬","una coliflor","Responde a sonidos y luz.","Dificultad para dormir, acidez.","Ayudala a dormir de costado, de preferencia el izquierdo.","Revisar vacunas pendientes."],
+[26,"🥒","un pepino grande","Abre los ojos.","Dolor de espalda, contracciones sueltas sin dolor.","Aprendan juntos a distinguir contracciones de práctica y de trabajo de parto.","Preguntar por vacuna Tdap (27 a 36) y, si ella es Rh negativo, la anti-D."],
+[27,"🥦","un brócoli grande","El cerebro está muy activo; tiene hipo.","Termina el segundo trimestre.","Hablen del plan de parto.","Empezar a contar movimientos desde la 28."],
+[28,"🍆","una berenjena","Sueña (tiene sueño REM) y gana peso.","Cansancio otra vez, falta de aire leve.","Control más seguido. Ayudala a observar cada día las pataditas.","Elegir hospital o clínica."],
+[29,"🎃","un zapallito","Huesos fortaleciéndose: necesita calcio.","Estreñimiento, hemorroides.","Fibra, agua y caminatas cortas juntos.","Averiguar costos del parto y qué cubre el seguro o SUS."],
+[30,"🥬","un repollo","Regula mejor su temperatura.","Cambios de ánimo, torpeza.","Más paciencia y menos pendientes para ella.","Preparar el espacio del bebé."],
+[31,"🥥","un coco grande","Mueve la cabeza de lado a lado.","Pecho con calostro en algunas.","Lean juntos sobre lactancia.","Definir quién cuidará al hijo mayor el día del parto."],
+[32,"🍈","un melón pequeño","Muchos ya se ponen cabeza abajo.","Falta de aire, ganas frecuentes de orinar.","Ensayen el camino al hospital.","Armar la maleta."],
+[33,"🍍","una piña","Su sistema inmune madura.","Calor, hinchazón.","Ventilador, agua y pies arriba. Vigilá hinchazón brusca de cara o manos.","Reunir documentos para el parto."],
+[34,"🍈","un melón","Pulmones y sistema nervioso casi listos.","Pelvis más pesada.","Dejá la maleta lista en un lugar visible.","Cultivo de estreptococo (35 a 37)."],
+[35,"🍯","un melón grande","Ya tiene poco espacio, pero debe seguir moviéndose igual de seguido.","Contracciones de práctica.","Tené el celular cargado y el transporte resuelto.","Repasar señales de parto."],
+[36,"🥗","una lechuga grande","Gana unos 200 g por semana.","Respira mejor si el bebé baja, pero orina más.","Controles semanales. Cociná y congelá comidas.","Practicar respiración."],
+[37,"🥬","una acelga","A término temprano.","Flujo más abundante, puede caer el tapón mucoso.","No te alejes mucho; tené reemplazo en el trabajo.","Confirmar contactos de emergencia."],
+[38,"🎃","un zapallo pequeño","Órganos listos; sigue madurando el cerebro.","Ansiedad, ganas de ordenar.","Animala y recordale que están juntos.","Anticipar al hijo mayor lo que viene."],
+[39,"🍉","una sandía pequeña","A término completo.","Molestias, sueño interrumpido.","Caminatas suaves si la doctora lo permite.","Fecha probable muy cerca."],
+[40,"🍉","una sandía","¡Listo para conocerlos!","Puede nacer antes o después de la fecha.","Calma, presencia y cronómetro de contracciones.","Hablar con la doctora sobre qué hacer si no nace."],
+[41,"👶","un bebé listo","Sigue bajo control estrecho.","Cansancio e impaciencia.","No falten a los monitoreos.","Seguir las indicaciones médicas."]];
+
+const ALARMA=["Sangrado vaginal","Pérdida de líquido por la vagina","Dolor fuerte en el vientre, o de un solo lado","Fiebre de 38 °C o más","Dolor de cabeza fuerte o que no pasa, visión borrosa o lucecitas","Hinchazón repentina de cara o manos","Vómitos que no la dejan retener líquidos","Desmayo, falta de aire o dolor en el pecho","Ardor al orinar","El bebé se mueve menos o deja de moverse","Contracciones regulares antes de la semana 37","Dolor, calor o hinchazón en una sola pierna","Tristeza muy profunda o ideas de hacerse daño"];
+
+const EJ={1:[["Caminata suave","20 a 30 min, pudiendo conversar mientras camina."],["Respiración profunda","5 min: inspirar 4 segundos, soltar 6."],["Kegel (piso pélvico)","Apretar 5 s, soltar 5 s. 10 repeticiones, 2 a 3 veces al día."],["Estiramiento de cuello y hombros","5 min sin rebotes."]],
+2:[["Caminata o bicicleta fija","30 min a ritmo moderado."],["Natación o ejercicios en agua","Alivia espalda y piernas."],["Gato y vaca","En cuatro apoyos, 10 veces. Alivia la espalda."],["Sentadilla apoyada en silla","8 a 10 repeticiones."],["Kegel","10 repeticiones, 3 veces al día."]],
+3:[["Caminata corta","2 o 3 tramos de 10 a 15 min."],["Balanceo de pelvis","Sentada en pelota o en cuatro apoyos, 5 min."],["Postura de mariposa","Sentada, plantas juntas, sin forzar, 1 min."],["Respiración para el parto","Soltar el aire largo y lento en cada contracción imaginada."],["Kegel y relajación","Aprender a apretar y, sobre todo, a soltar."]]};
+
+const COMIDA={"✅ Priorizar":["Agua: varias veces al día","Hierro: carnes bien cocidas, lentejas, porotos, hojas verdes (con fruta cítrica)","Calcio: leche, yogur y queso pasteurizados","Proteína: huevo bien cocido, pollo, pescado bajo en mercurio","Fibra: avena, fruta, verdura lavada","Comidas pequeñas y frecuentes si hay náuseas"],
+"⛔ Evitar":["Alcohol y tabaco (ni un poco)","Coca y mate de coca","Carne, pescado o huevo crudos o a medio cocer","Leche o quesos sin pasteurizar","Pez espada, tiburón, caballa gigante (mercurio)","Verduras y frutas sin lavar","Hierbas, mates medicinales o remedios sin preguntar a la doctora"],
+"⚠️ Con límite":["Cafeína: menos de 200 mg al día (café, té, mate, gaseosas cola)","Fiambres y embutidos: solo bien calentados","Dulces, frituras y gaseosas"]};
+
+const DANTE=[["Anticipar con calma","Contale en frases cortas y concretas: «Mamá tiene un bebé en la pancita». Repetilo con imágenes. Esperá a que la panza se note o a que ustedes se sientan listos."],
+["Calendario visual","Marquen con dibujos el control, la ecografía y, más adelante, el nacimiento."],
+["Cuidar su rutina","Si algo va a cambiar (quién lo lleva, dónde duerme, un cuarto nuevo), hacé el cambio meses antes y de a uno."],
+["Preparar los sonidos","Pongan audios de llanto de bebé a volumen bajo, un ratito. Tengan un lugar tranquilo y auriculares si le ayudan."],
+["Practicar con un muñeco","Jugar a tocar suave, hablar bajito y mirar sin agarrar."],
+["Tiempo solo para él","Un rato fijo cada día con papá o mamá, que no se suspenda."],
+["Pedir apoyo","Cuenten la noticia a sus terapeutas y maestros para que ayuden a prepararlo."],
+["Seguridad","Nunca dejar al bebé solo con él ni con ningún niño pequeño. No es desconfianza, es cuidado."]];
+
+const CUENTO=[["👨‍👩‍👦","Esta es mi familia: mamá, papá y yo."],["🤰","Mamá tiene un bebé en la pancita."],["⏳","El bebé crece despacio. Falta mucho tiempo."],["🏥","Un día mamá irá al hospital. Yo estaré con una persona que me cuida."],["👶","El bebé llegará a casa. Es muy pequeño."],["🔊","El bebé a veces llora. Puedo taparme los oídos o ir a mi lugar tranquilo."],["🤲","Puedo tocar al bebé suave, con ayuda de mamá o papá."],["❤️","Mamá y papá me siguen queriendo muchísimo."]];
+
+const PAPA={"💞 Con tu esposa":["Preguntale cada día: «¿Qué necesitás hoy?»","Andá a los controles con las preguntas anotadas","Asumí tareas: compras, cocina, limpieza, la rutina del niño","No opines sobre su peso o su cuerpo","Tengan una cita semanal, aunque sea en casa"],
+"🧠 Tu corazón de papá":["Es normal sentir alegría y miedo a la vez","Escribí en el Diario lo que sentís","Buscá un papá o persona de confianza con quien hablar","Dormí y comé bien: te van a necesitar entero"],
+"🚗 Para estar listo":["Transporte definido de día y de noche","Fondo de emergencia","Contactos guardados en la app","Saber grupo sanguíneo y alergias de ella"],
+"👶 Aprender antes":["Cambiar pañales y bañar","Dormir seguro: boca arriba, en superficie firme, sin almohadas","Apoyar la lactancia","Nunca sacudir a un bebé","Primeros auxilios y atragantamiento en lactantes"]};
+
+const LISTAS={controles:["Controles y estudios",["Primera consulta prenatal","Empezar ácido fólico y vitaminas indicadas","Análisis: sangre, grupo y Rh, glucosa, orina, VIH, sífilis, hepatitis B, toxoplasma, Chagas","Control dental","Ecografía 11 a 13+6 semanas","Ecografía morfológica (18 a 22)","Prueba de glucosa (24 a 28)","Vacuna Tdap (27 a 36)","Vacuna contra la influenza (según indicación)","Anti-D si es Rh negativo","Cultivo estreptococo (35 a 37)"]],
+tramites:["Trámites en Bolivia",["Registrar el embarazo en el centro de salud (SUS) o en su seguro","Pedir carnet de control prenatal","Preguntar por el Bono Juana Azurduy (no aplica a quienes tienen seguro de corto plazo)","Preguntar por subsidio prenatal: de empleo formal o Universal Prenatal por la Vida, según el caso","Carnets de identidad vigentes","Certificado de nacido vivo y registro civil (después del parto)","Afiliar al bebé al seguro"]],
+maleta:["Maleta del hospital",["Carnets, carnet prenatal, ecografías y análisis","Ropa cómoda y bata para mamá","Toallas higiénicas posparto y ropa interior","Artículos de aseo","3 mudas para el bebé, gorrito y medias","Pañales y manta","Cargador del celular","Comida y agua para el papá","Bolso preparado para el hijo mayor"]],
+compras:["Cosas del bebé",["Cuna o moisés firme","Pañales de recién nacido","Bodies y pijamas","Mantas","Silla de bebé para el auto","Bañera","Termómetro","Toallitas o algodón","Ropa de lactancia"]],
+plan:["Plan de parto (conversarlo)",["Dónde nacerá","Quién la acompaña","Opciones para el dolor","Preferencias si hace falta cesárea","Contacto piel con piel","Lactancia en la primera hora","Quién cuida al hijo mayor","Quién avisa a la familia"]]};
+
+const PREGUNTAS=["¿Qué dosis de ácido fólico y qué vitaminas le corresponden?","¿Los medicamentos que toma hoy son seguros?","¿Puede hacer ejercicio? ¿Hay algo que deba evitar?","¿Qué análisis y ecografías tocan y cuándo?","Antecedentes familiares a contar (incluido autismo u otra condición en un hijo): ¿cambia algo del seguimiento o de las vitaminas?","¿A qué número llamamos si hay una urgencia?"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const nice=s=>day(s).toLocaleDateString('es-BO',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const hoy=()=>iso(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const DEF={cfg:{eco:'2026-12-10',sem:7,dia:1,mama:'',papa:'',hijo:'',bebe:'',tema:''},diario:[],eventos:[],meds:[],tomas:{},fotos:[],enlaces:[],contactos:[],medidas:[],preguntas:PREGUNTAS.map((t,i)=>({id:'p'+i,texto:t,resp:'',ok:false})),nombres:[],gastos:[],checks:{},extra:{},patadas:[],contr:[]};
+let S=JSON.parse(JSON.stringify(DEF)),db;
+
+/* almacenamiento en el celular (IndexedDB) */
+function openDB(){return new Promise(ok=>{try{const r=indexedDB.open('embarazo-app',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>ok()}catch(e){ok()}})}
+function load(){return new Promise(ok=>{if(!db)return ok();const r=db.transaction('k').objectStore('k').get('s');r.onsuccess=()=>{if(r.result)S={...S,...r.result,cfg:{...S.cfg,...r.result.cfg}};ok()};r.onerror=()=>ok()})}
+function save(){if(!db)return toast('⚠️ Este navegador no permite guardar');const t=db.transaction('k','readwrite');t.objectStore('k').put(S,'s');t.onerror=t.onabort=()=>toast('⚠️ No se pudo guardar. Revisá el espacio del celular')}
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2800)}
+
+/* edad gestacional */
+function dias(f=hoy()){return S.cfg.sem*7+ +S.cfg.dia+Math.round((day(f)-day(S.cfg.eco))/864e5)}
+const semDe=f=>Math.floor(dias(f)/7);
+const txtSem=f=>{const d=Math.max(0,dias(f));return `${Math.floor(d/7)} sem ${d%7} d`};
+const fpp=()=>{const d=day(S.cfg.eco);d.setDate(d.getDate()+280-S.cfg.sem*7- +S.cfg.dia);return iso(d)};
+const info=n=>W[Math.min(41,Math.max(4,n))-4];
+const tri=n=>n<14?1:n<28?2:3;
+
+/* navegación: el botón atrás recorre la app y no la cierra */
+let route={p:'inicio',a:''},guard=false;
+function go(p,a=''){if(p===route.p&&a===route.a)return;arm();history.pushState({p,a,d:(history.state?.d||0)+1},'');route={p,a};render()}
+function arm(){if(guard)return;guard=true;if(history.state?.base){history.pushState({p:'inicio',a:'',d:0},'')}}
+history.replaceState({base:true},'');
+addEventListener('pointerdown',arm,{capture:true});
+addEventListener('popstate',e=>{
+ const m=$('.modal');const s=e.state;
+ if(m){m.remove()}
+ if(!s||s.base){history.pushState({p:'inicio',a:'',d:0},'');route={p:'inicio',a:''};render();return}
+ if(s.modal){history.back();return}
+ route={p:s.p,a:s.a};render()});
+function modal(html){arm();closeNow();history.pushState({...route,modal:true,d:(history.state?.d||0)+1},'');const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="sheet">${html}</div>`;m.onclick=e=>{if(e.target===m)cerrar()};document.body.append(m)}
+function closeNow(){$('.modal')?.remove()}
+function cerrar(){if($('.modal')){closeNow();history.back()}}
+
+/* formulario genérico */
+function form(title,fields,val,onsave,ondel){
+ modal(`<h2>${title}</h2><form>${fields.map(([k,l,t,o])=>{const v=val[k]??'';
+ if(t==='area')return `<label>${l}<textarea name="${k}" rows="5">${esc(v)}</textarea></label>`;
+ if(t==='sel')return `<label>${l}<select name="${k}">${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ if(t==='fotos')return `<label>${l}<input name="${k}" type="file" accept="image/*" multiple></label>`;
+ return `<label>${l}<input name="${k}" type="${t||'text'}" value="${esc(v)}" ${t==='number'?'step="any" inputmode="decimal"':''}></label>`}).join('')}
+ <div class="row"><button class="btn" type="submit">Guardar</button><button class="btn s" type="button" data-act="cerrar">Cancelar</button>${ondel?'<button class="btn d" type="button" id="del">Borrar</button>':''}</div></form>`);
+ const f=$('.modal form');
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;const o={};
+  try{for(const[k,,t]of fields){const el=f.elements[k];if(t==='fotos'){o[k]=[];for(const file of el.files)o[k].push(await shrink(file))}else o[k]=el.value.trim()}}catch(x){b.disabled=false;return toast('No pude leer una foto. Probá con otra')}
+  if(onsave(o)===false){b.disabled=false;return}save();cerrar();render()};
+ if(ondel)$('#del').onclick=()=>{if(confirm('¿Borrar?')){ondel();save();cerrar();render()}};
+}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};i.onerror=no;i.src=u})}
+/* crear/editar un elemento de una lista */
+function item(col,id,title,fields,def,fix){const cur=S[col].find(x=>x.id===id);
+ form(title,fields,cur||def,o=>{if(fix&&fix(o,cur)===false)return false;if(cur)Object.assign(cur,o);else S[col].unshift({id:uid(),...o})},cur&&(()=>S[col]=S[col].filter(x=>x.id!==id)))}
+
+const CATD=['Emocional','Bebé (embriológico)','Físico','Salud','Pareja','Hijo mayor','Trabajo y economía','Espiritual','Carta al bebé','Otro'];
+const ANIMO=['😍 Feliz','🙂 Tranquilos','🥰 Emocionados','😴 Cansados','🤢 Con malestar','😟 Preocupados','😢 Sensibles'];
+const TIPOS=['Ginecóloga','Laboratorio','Ecografía','Medicamento','Vitamina','Alimentación','Ejercicio','Hijo mayor','Otro'];
+const ICO={'Ginecóloga':'👩‍⚕️','Laboratorio':'🧪','Ecografía':'🩻','Medicamento':'💊','Vitamina':'🌼','Alimentación':'🥗','Ejercicio':'🧘‍♀️','Hijo mayor':'🧩','Otro':'📌'};
+const CATF=['Ecografía','Laboratorio','Receta','Pancita','Familia','Otro'];
+const CATE=['YouTube','TikTok','Artículo','Hijo mayor','Ejercicios','Alimentación','Parto y lactancia','Otro'];
+const CATC=['Ginecóloga','Pediatra','Hospital / clínica','Laboratorio','Farmacia','Ambulancia','Familia','Terapeuta del niño','Otro'];
+
+const F={
+ diario:(id,cat)=>item('diario',id,'Informe',[['fecha','Fecha','date'],['cat','Tema','sel',CATD],['animo','¿Cómo estamos?','sel',ANIMO],['titulo','Título'],['texto','Lo que pasó','area'],['nuevas','Agregar fotos','fotos']],{fecha:hoy(),cat:cat||'Emocional'},(o,c)=>{if(!o.texto&&!o.titulo&&!o.nuevas.length){toast('Escribí algo primero');return false}o.imgs=[...(c?.imgs||[]),...o.nuevas];delete o.nuevas;o.fecha=o.fecha||hoy()}),
+ evento:(id,f)=>item('eventos',id,'Agenda',[['tipo','Tipo','sel',TIPOS],['titulo','Título'],['fecha','Fecha','date'],['hora','Hora','time'],['nota','Notas','area']],{fecha:f||hoy()},o=>{o.fecha=o.fecha||hoy();o.titulo=o.titulo||o.tipo}),
+ med:id=>item('meds',id,'Medicamento o vitamina diaria',[['nombre','Nombre'],['dosis','Dosis (la que indique la doctora)'],['hora','Hora','time']],{},o=>!!o.nombre),
+ foto:id=>{const c=S.fotos.find(x=>x.id===id);const fl=[['cat','Categoría','sel',CATF],['fecha','Fecha','date'],['nota','Descripción']];if(!c)fl.push(['imgs','Fotos','fotos']);
+  form('Foto',fl,c||{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();if(c)return Object.assign(c,o);if(!o.imgs.length){toast('Elegí una foto');return false}o.imgs.forEach(src=>S.fotos.unshift({id:uid(),cat:o.cat,fecha:o.fecha,nota:o.nota,src}))},c&&(()=>S.fotos=S.fotos.filter(x=>x.id!==id)))},
+ enlace:id=>item('enlaces',id,'Enlace de video o artículo',[['titulo','Título'],['url','Pegá el enlace','url'],['cat','Categoría','sel',CATE],['nota','¿Qué aprendiste?','area']],{},o=>{if(!/^https?:\/\//i.test(o.url)){toast('El enlace debe empezar con https://');return false}}),
+ contacto:id=>item('contactos',id,'Contacto',[['nombre','Nombre'],['tipo','Tipo','sel',CATC],['tel','Teléfono','tel'],['nota','Dirección u horario','area']],{},o=>!!o.nombre),
+ medida:id=>item('medidas',id,'Control de mamá',[['fecha','Fecha','date'],['peso','Peso (kg)','number'],['pa','Presión (ej. 110/70)'],['sintomas','Síntomas','area']],{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();const m=o.pa.match(/(\d+)\D+(\d+)/);if(m&&(m[1]>=140||m[2]>=90))alert('Presión de 140/90 o más: llamen hoy a su médica. Si además hay dolor de cabeza fuerte, visión borrosa o hinchazón, vayan a urgencias.')}),
+ pregunta:id=>item('preguntas',id,'Pregunta para la ginecóloga',[['texto','Pregunta','area'],['resp','Respuesta','area']],{},o=>!!o.texto),
+ nombre:id=>item('nombres',id,'Nombre para el bebé',[['nombre','Nombre'],['sexo','Para','sel',['Niña','Niño','Cualquiera']],['significado','Significado'],['gusta','¿A quién le gusta?','sel',['A los dos','A mamá','A papá','Por pensar']]],{},o=>!!o.nombre),
+ gasto:id=>item('gastos',id,'Gasto',[['concepto','Concepto'],['monto','Monto (Bs)','number'],['fecha','Fecha','date']],{fecha:hoy()},o=>!!o.concepto),
+ ajustes:()=>form('Ajustes',[['mama','Nombre de mamá'],['papa','Nombre de papá'],['hijo','Nombre del hijo mayor'],['bebe','Apodo del bebé'],['eco','Fecha de la ecografía','date'],['sem','Semanas en esa ecografía','number'],['dia','Días (0 a 6)','number'],['tema','Color','sel',['Lila','Amarillito','Celestito','Menta']]],{...S.cfg,tema:{amarillo:'Amarillito',celeste:'Celestito',menta:'Menta'}[S.cfg.tema]||'Lila'},o=>{if(!o.eco||!(+o.sem>=0&&+o.sem<=42)||!(+o.dia>=0&&+o.dia<=6)){toast('Revisá fecha, semanas y días');return false}o.sem=Math.floor(+o.sem);o.dia=Math.floor(+o.dia);o.tema={Amarillito:'amarillo',Celestito:'celeste',Menta:'menta'}[o.tema]||'';S.cfg=o})
+};
+
+/* vistas */
+const add=(f,t,a='')=>`<button class="btn w" data-act="new" data-f="${f}" data-a="${esc(a)}">＋ ${t}</button>`;
+const ed=(f,id)=>`<button class="btn s" data-act="edit" data-f="${f}" data-id="${esc(id)}">Editar</button>`;
+const lis=a=>`<ul class="t">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const card=(t,b,c='')=>`<div class="card ${c}">${t?`<h2>${t}</h2>`:''}${b}</div>`;
+const vacio=t=>card('',`<p class="mut">${t}</p>`);
+const chips=(arr,sel,p)=>`<div class="chips">${['Todos',...arr].map(c=>`<button class="chip ${c===(sel||'Todos')?'on':''}" data-act="filtro" data-p="${p}" data-a="${c==='Todos'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+const ck=(k,t)=>`<label class="ck"><input type="checkbox" data-ck="${esc(k)}" ${S.checks[k]?'checked':''}><span>${esc(t)}</span></label>`;
+const hijo=()=>esc(S.cfg.hijo||'el hijo mayor');
+const fotos=a=>a.length?`<div class="photos">${a.map(([src,k])=>`<img src="${esc(src)}" data-act="ver" data-k="${esc(k)}" alt="foto">`).join('')}</div>`:'';
+
+const V={
+inicio(){const d=Math.max(0,dias()),n=Math.floor(d/7),w=info(n),f=fpp(),falta=Math.max(0,280-d);
+ const prox=S.eventos.filter(e=>e.fecha>=hoy()).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).slice(0,3);
+ const nom=[S.cfg.mama,S.cfg.papa].filter(Boolean).map(esc).join(' y ');
+ return ['Embarazo 🍼',card('',`<div class="mut">${nom?'¡Hola, '+nom+'!':'¡Felicidades, van a ser papás!'}</div><img class="logo" src="icon-512.png" alt="Logo de Embarazo"><div class="big">${txtSem()}</div><p>${esc(S.cfg.bebe||'El bebé')} es como <b>${w[2]}</b> ${w[1]}</p><div class="bar"><i style="width:${Math.min(100,d/2.8)}%"></i></div><p class="mut">Trimestre ${tri(n)} · Faltan ${falta} días<br>Fecha probable: <b>${nice(f)}</b> (la doctora puede ajustarla)</p><button class="btn" data-go="semana" data-a="${Math.min(41,Math.max(4,n))}">Ver mi guía de esta semana</button>`,'hero')
+ +`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button>`
+ +`<div class="grid">${[['diario','📝','Informe'],['agenda','🗓️','Agenda'],['album','📷','Fotos'],['ejercicios','🧘‍♀️','Ejercicios'],['comida','🥗','Alimentación'],['salud','🩺','Salud'],['hijo','🧩','Hijo mayor'],['papa','👨','Soy papá'],['listas','✅','Listas'],['enlaces','🔗','Videos'],['contactos','📞','Contactos'],['mas','🎀','Más']].map(([p,i,t])=>`<button class="tile" data-go="${p}"><span>${i}</span>${t}</button>`).join('')}</div>`
+ +card('💛 Para vos, papá, esta semana',`<p>${w[5]}</p>`)
+ +card('💊 Hoy',S.meds.length?S.meds.map(m=>`<label class="ck"><input type="checkbox" data-toma="${esc(m.id)}" ${(S.tomas[hoy()]||[]).includes(m.id)?'checked':''}><span>${esc(m.nombre)} ${esc(m.dosis)} ${esc(m.hora)}</span></label>`).join(''):`<p class="mut">Agreguen las vitaminas que indique la doctora.</p><button class="btn s" data-act="new" data-f="med">＋ Agregar</button>`)
+ +card('📅 Próximo',prox.length?prox.map(e=>`<p>${ICO[e.tipo]||'📌'} <b>${esc(e.titulo)}</b><br><span class="mut">${nice(e.fecha)} ${esc(e.hora)}</span></p>`).join(''):'<p class="mut">Nada agendado todavía.</p>')]},
+
+semanas(){const n=semDe();return ['Semana a semana',`<div class="grid">${W.map(w=>`<button class="tile" data-go="semana" data-a="${w[0]}" ${w[0]===n?'style="outline:3px solid var(--acc)"':''}><span>${w[1]}</span>Sem ${w[0]}</button>`).join('')}</div>`]},
+semana(a){const w=info(+a),n=w[0];return ['Semana '+n,
+ `<div class="row" style="margin:0 0 10px">${n>4?`<button class="btn s" data-go="semana" data-a="${n-1}">‹ Sem ${n-1}</button>`:''}${n<41?`<button class="btn s" data-go="semana" data-a="${n+1}">Sem ${n+1} ›</button>`:''}</div>`
+ +card('',`<div class="emo">${w[1]}</div><p>Tamaño aproximado: <b>${w[2]}</b> · Trimestre ${tri(n)}</p>`,'hero')
+ +`<div class="cols">`+card('👶 Qué pasa con el bebé',`<p>${w[3]}</p>`)+card('🤰 Qué puede sentir ella',`<p>${w[4]}</p><p class="mut">Cada embarazo es distinto.</p>`)
+ +card('💞 Qué hacer con tu esposa',ck('s'+n+'a',w[5]))+card('🔭 Para la próxima semana',ck('s'+n+'b',w[6]))
+ +card('🧩 Con '+hijo(),`<p>${DANTE[n%DANTE.length][0]}: ${DANTE[n%DANTE.length][1]}</p>`)
+ +card('🧘‍♀️ Ejercicio sugerido',`<p>${EJ[tri(n)].map(x=>x[0]).join(' · ')}</p><button class="btn s" data-go="ejercicios" data-a="${tri(n)}">Ver cómo</button>`)+`</div>`
+ +add('diario','Escribir informe')]},
+
+diario(a){const l=S.diario.filter(x=>!a||x.cat===a).sort((x,y)=>y.fecha.localeCompare(x.fecha));
+ return ['Nuestro informe',add('diario','Nuevo informe',a)+chips(CATD,a,'diario')+(l.length?l.map(x=>card(esc(x.titulo||x.cat),`<p class="mut">${txtSem(x.fecha)} · ${nice(x.fecha)} · ${esc(x.cat)} · ${esc(x.animo)}</p><p style="white-space:pre-wrap">${esc(x.texto)}</p>${fotos((x.imgs||[]).map((s,i)=>[s,'d:'+x.id+':'+i]))}<div class="row">${ed('diario',x.id)}</div>`)).join('')+`<div class="row"><button class="btn s" data-act="share">📤 Compartir texto</button><button class="btn s" data-act="print">🖨️ Guardar PDF</button></div>`:vacio('Empiecen con hoy: ¿cómo recibieron la noticia?'))]},
+
+agenda(a){const sel=a||hoy(),d=day(sel),y=d.getFullYear(),m=d.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,last=new Date(y,m+1,0).getDate();
+ let c=['L','M','M','J','V','S','D'].map(x=>`<b class="mut">${x}</b>`).join('')+'<span></span>'.repeat(first);
+ for(let i=1;i<=last;i++){const f=iso(new Date(y,m,i)),ev=S.eventos.filter(e=>e.fecha===f);c+=`<button data-act="dia" data-a="${f}" class="${f===sel?'sel':''} ${f===hoy()?'hoy':''}">${i}<small>${ev.slice(0,3).map(e=>ICO[e.tipo]||'📌').join('')}</small></button>`}
+ const nav=k=>iso(new Date(y,m+k,1));const l=S.eventos.filter(e=>e.fecha===sel).sort((x,y)=>x.hora.localeCompare(y.hora));
+ return ['Agenda',card('',`<div class="row" style="justify-content:space-between;margin:0 0 8px"><button class="btn s" data-act="dia" data-a="${nav(-1)}">‹</button><b>${d.toLocaleDateString('es-BO',{month:'long',year:'numeric'})}</b><button class="btn s" data-act="dia" data-a="${nav(1)}">›</button></div><div class="cal">${c}</div>`)
+ +`<h2>${nice(sel)} · ${txtSem(sel)}</h2>`+add('evento','Anotar en este día',sel)
+ +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p><div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):vacio('Sin anotaciones este día.'))
+ +card('💊 Medicamentos y vitaminas diarias',S.meds.map(x=>`<p><b>${esc(x.nombre)}</b> ${esc(x.dosis)} ${esc(x.hora)} ${ed('med',x.id)}</p>`).join('')+`<button class="btn s" data-act="new" data-f="med">＋ Agregar</button><p class="mut">Nada de medicamentos sin indicación médica. La app no suena sola: para alarma usá «Pasar al calendario».</p>`)]},
+
+album(a){const l=S.fotos.filter(x=>!a||x.cat===a);return ['Fotos y estudios',add('foto','Agregar fotos')+chips(CATF,a,'album')+(l.length?card('',fotos(l.map(x=>[x.src,'f:'+x.id]))):vacio('Guarden aquí ecografías, análisis, recetas y fotos de la pancita.'))]},
+
+ejercicios(a){const t=+a||tri(semDe());return ['Ejercicios para ella',`<div class="chips">${[1,2,3].map(i=>`<button class="chip ${i===t?'on':''}" data-act="filtro" data-p="ejercicios" data-a="${i}">Trimestre ${i}</button>`).join('')}</div>`
+ +card('⚠️ Antes de empezar',`<p>Pidan el visto bueno de la ginecóloga. Si no hay contraindicación, la meta usual es unos 150 minutos por semana de actividad moderada. Parar si hay sangrado, dolor, mareo, contracciones, pérdida de líquido o falta de aire. Evitar golpes, caídas, mucho calor y estar largo rato boca arriba.</p>`,'alert')
+ +`<div class="cols">${EJ[t].map(([n,x])=>card(n,`<p>${x}</p>${ck('ej'+hoy()+t+n,'Hecho hoy')}`)).join('')}</div>`]},
+
+comida(){return ['Alimentación',`<div class="cols">${Object.entries(COMIDA).map(([t,l])=>card(t,lis(l))).join('')}</div>`+add('evento','Anotar comida o plan en la agenda')]},
+
+salud(){const m=[...S.medidas].sort((a,b)=>b.fecha.localeCompare(a.fecha));const k=S.patadas.filter(x=>x===hoy()).length;
+ return ['Salud',`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button><button class="btn s w" data-go="preguntas">❓ Preguntas para la ginecóloga</button>`
+ +card('⚖️ Peso, presión y síntomas',`<button class="btn" data-act="new" data-f="medida">＋ Registrar</button>`+m.map(x=>`<p style="margin-top:8px"><b>${nice(x.fecha)}</b> (${txtSem(x.fecha)})<br>${x.peso?esc(x.peso)+' kg · ':''}${x.pa?'PA '+esc(x.pa):''} ${esc(x.sintomas)}<br>${ed('medida',x.id)}</p>`).join(''))
+ +card('🦶 Pataditas (desde la semana 28)',`<div class="big">${k} hoy</div><div class="row"><button class="btn" data-act="patada">＋ Patadita</button><button class="btn s" data-act="menos">Deshacer</button></div><p class="mut">Si se mueve menos de lo habitual, consulten de inmediato, sin esperar a completar un número.</p>`)
+ +card('⏱️ Contracciones',`<button class="btn" data-act="contr">${S.contr[0]&&!S.contr[0].fin?'⏹ Terminó':'▶ Empezó'}</button>${S.contr.slice(0,8).map((c,i)=>{const p=S.contr[i+1];return `<p>${new Date(c.ini).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'})} · ${c.fin?'duró '+Math.round((c.fin-c.ini)/1000)+' s':'en curso…'}${p?' · cada '+Math.round((c.ini-p.ini)/60000)+' min':''}</p>`}).join('')}${S.contr.length?'<button class="btn s" data-act="limpiar">Borrar registro</button>':''}<p class="mut">Orientación: cada 5 min, de 1 min, durante 1 hora, es momento de ir (antes si la doctora lo indicó, o antes de la semana 37).</p>`)]},
+
+alarma(){return ['Señales de alarma',card('Vayan a urgencias o llamen ya si hay:',lis(ALARMA),'alert')+S.contactos.filter(c=>['Ginecóloga','Hospital / clínica','Ambulancia'].includes(c.tipo)&&c.tel).map(c=>`<a class="btn w" href="tel:${esc(c.tel)}">📞 ${esc(c.nombre)}</a>`).join('')+`<button class="btn s w" data-go="contactos">Guardar contactos de urgencia</button>`]},
+
+preguntas(){return ['Para la ginecóloga',add('pregunta','Nueva pregunta')+S.preguntas.map(q=>card('',`<label class="ck"><input type="checkbox" data-q="${esc(q.id)}" ${q.ok?'checked':''}><span>${esc(q.texto)}</span></label>${q.resp?`<p>💬 ${esc(q.resp)}</p>`:''}<div class="row">${ed('pregunta',q.id)}</div>`)).join('')]},
+
+hijo(){return ['Con '+(S.cfg.hijo||'el hijo mayor'),`<button class="btn w" data-go="cuento" data-a="0">📖 Cuento visual: viene un bebé</button>`+add('diario','Anotar cómo va la relación','Hijo mayor')+`<button class="btn s w" data-go="diario" data-a="Hijo mayor">Ver sus avances</button><div class="cols">${DANTE.map(([t,x])=>card(t,`<p>${x}</p>`)).join('')}</div><p class="mut">Cada niño autista es distinto: adapten esto con sus terapeutas.</p>`]},
+cuento(a){const i=+a||0,c=CUENTO[i];return ['Cuento',card('',`<div class="emo" style="font-size:110px">${c[0]}</div><p class="big" style="font-size:23px">${c[1]}</p><p class="mut">${i+1} de ${CUENTO.length}</p><div class="row" style="justify-content:center">${i?`<button class="btn s" data-act="filtro" data-p="cuento" data-a="${i-1}">‹ Antes</button>`:''}${i<CUENTO.length-1?`<button class="btn" data-act="filtro" data-p="cuento" data-a="${i+1}">Sigue ›</button>`:'<button class="btn" data-go="hijo">Fin 💛</button>'}</div>`,'hero')]},
+
+papa(){return ['Guía para papá primerizo',`<div class="cols">${Object.entries(PAPA).map(([t,l])=>card(t,l.map(x=>ck('pa'+x,x)).join(''))).join('')}</div>`]},
+
+listas(){return ['Listas',Object.entries(LISTAS).map(([k,[t,l]])=>{const all=[...l,...(S.extra[k]||[])];return `<button class="btn s w" data-go="lista" data-a="${k}">${t} · ${all.filter(x=>S.checks[k+x]).length}/${all.length}</button>`}).join('')]},
+lista(a){const[t,l]=LISTAS[a]||LISTAS.controles;return [t,card('',[...l,...(S.extra[a]||[])].map(x=>ck(a+x,x)).join('')+`<div class="row"><input class="inp" id="nuevo" placeholder="Agregar otro…"><button class="btn" data-act="extra" data-a="${esc(a)}">Agregar</button></div>`)]},
+
+enlaces(a){const l=S.enlaces.filter(x=>!a||x.cat===a);return ['Videos y enlaces',add('enlace','Guardar enlace')+chips(CATE,a,'enlaces')+(l.length?l.map(x=>card(esc(x.titulo||x.url),`<p class="mut">${esc(x.cat)}</p><p>${esc(x.nota)}</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="${/^https?:/i.test(x.url)?esc(x.url):'#'}">▶ Abrir</a>${ed('enlace',x.id)}</div>`)).join(''):vacio('Peguen aquí los videos de YouTube o TikTok que les sirvan.'))]},
+
+contactos(){return ['Contactos',add('contacto','Nuevo contacto')+(S.contactos.length?S.contactos.map(c=>{const t=String(c.tel).replace(/\D/g,'');return card(esc(c.nombre),`<p class="mut">${esc(c.tipo)} · ${esc(c.tel)}</p><p>${esc(c.nota)}</p><div class="row">${t?`<a class="btn" href="tel:${esc(c.tel)}">📞 Llamar</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${t.length===8?'591'+t:t}">💬 WhatsApp</a>`:''}${ed('contacto',c.id)}</div>`)}).join(''):vacio('Ginecóloga, clínica, ambulancia, laboratorio, familia, terapeutas.'))]},
+
+mas(){return ['Más',[['preguntas','❓ Preguntas para la ginecóloga'],['nombres','🎀 Nombres del bebé'],['gastos','💰 Gastos y presupuesto'],['hitos','🌟 Momentos especiales']].map(([p,t])=>`<button class="btn s w" data-go="${p}">${t}</button>`).join('')+`<button class="btn s w" data-act="new" data-f="ajustes">⚙️ Ajustes (nombres, fecha, color)</button>`
+ +card('💾 Copia de seguridad',`<p>Todo se guarda <b>solo en este celular</b>. Descarguen una copia seguido y guárdenla en Drive o WhatsApp. Esa copia también sirve para pasar los datos a otro celular (reemplaza lo que haya allí).</p><div class="row"><button class="btn" data-act="exportar">⬇️ Descargar copia</button><label class="btn s">⬆️ Restaurar<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`)]},
+nombres(){return ['Nombres',add('nombre','Proponer nombre')+S.nombres.map(n=>card(esc(n.nombre),`<p class="mut">${esc(n.sexo)} · ${esc(n.gusta)}</p><p>${esc(n.significado)}</p>${ed('nombre',n.id)}`)).join('')]},
+gastos(){const t=S.gastos.reduce((s,g)=>s+(+g.monto||0),0);return ['Gastos',card('',`<p class="mut">Total</p><div class="big">Bs ${t.toLocaleString('es-BO')}</div>`,'hero')+add('gasto','Anotar gasto')+S.gastos.map(g=>card('',`<p><b>${esc(g.concepto)}</b> · Bs ${esc(g.monto)}<br><span class="mut">${g.fecha?nice(g.fecha):''}</span></p>${ed('gasto',g.id)}`)).join('')]},
+hitos(){return ['Momentos especiales',card('',['El día que nos enteramos','Primera ecografía','Escuchamos su corazón','Contamos a la familia','Se lo contamos al hijo mayor','Supimos el sexo','Primera patadita','Elegimos su nombre','Preparamos su espacio','¡Nació!'].map(x=>ck('hito'+x,x)).join(''))+add('diario','Escribir un recuerdo')]}
+};
+
+function render(keep){const y=scrollY,[t,h]=(V[route.p]||V.inicio)(route.a);document.body.className=S.cfg.tema;$('#title').textContent=t;$('#app').innerHTML=h;$('#back').style.visibility=route.p==='inicio'?'hidden':'visible';
+ $('#nav').innerHTML=[['inicio','🏠','Inicio'],['semanas','🤰','Semanas'],['diario','📝','Informe'],['agenda','🗓️','Agenda'],['mas','🎀','Más']].map(([p,i,x])=>`<button data-go="${p}" class="${route.p===p?'on':''}"><span>${i}</span>${x}</button>`).join('');
+ scrollTo(0,keep?y:0)}
+/* cambia filtro/día sin apilar historial */
+function swap(a){route.a=a;history.replaceState({...history.state,a},'');render(true)}
+function download(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+const A={
+ cerrar,
+ new:b=>F[b.dataset.f](null,b.dataset.a),
+ edit:b=>F[b.dataset.f](b.dataset.id),
+ filtro:b=>swap(b.dataset.a),
+ dia:b=>swap(b.dataset.a),
+ ver:b=>{const[t,id,i]=b.dataset.k.split(':');const x=S[t==='f'?'fotos':'diario'].find(x=>x.id===id);if(!x)return;
+  modal(`<img class="full" src="${esc(b.src)}" alt="foto"><p>${esc(x.nota||x.titulo||'')}</p><p class="mut">${nice(x.fecha)} · ${txtSem(x.fecha)}</p><div class="row"><button class="btn" data-act="cerrar">Cerrar</button>${t==='f'?ed('foto',id):`<button class="btn d" data-act="quitar" data-id="${esc(id)}" data-i="${esc(i)}">Quitar foto</button>`}</div>`)},
+ quitar:b=>{if(!confirm('¿Quitar esta foto?'))return;S.diario.find(x=>x.id===b.dataset.id).imgs.splice(+b.dataset.i,1);save();cerrar();render(true)},
+ patada:()=>{S.patadas.push(hoy());save();render(true)},
+ menos:()=>{const i=S.patadas.lastIndexOf(hoy());if(i>-1)S.patadas.splice(i,1);save();render(true)},
+ contr:()=>{const c=S.contr[0];if(c&&!c.fin)c.fin=Date.now();else S.contr.unshift({ini:Date.now()});save();render(true)},
+ limpiar:()=>{if(confirm('¿Borrar el registro?')){S.contr=[];save();render(true)}},
+ extra:b=>{const v=$('#nuevo').value.trim(),k=b.dataset.a;if(!v)return;(S.extra[k]=S.extra[k]||[]).push(v);save();render(true)},
+ share:()=>{const t=[...S.diario].sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(x=>`${txtSem(x.fecha)} · ${nice(x.fecha)} · ${x.cat}\n${x.titulo||''}\n${x.texto}`).join('\n\n');if(navigator.share)navigator.share({title:'Informe de embarazo',text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('Copiado'))},
+ print:()=>print(),
+ ics:b=>{const e=S.eventos.find(x=>x.id===b.dataset.id),q=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&'),d=e.fecha.replace(/-/g,''),h=(e.hora||'09:00').replace(':','')+'00';
+  download('cita-embarazo.ics','text/calendar',`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Embarazo//ES\r\nBEGIN:VEVENT\r\nUID:${e.id}@embarazo\r\nDTSTAMP:${d}T000000Z\r\nDTSTART:${d}T${h}\r\nSUMMARY:${q(e.titulo)}\r\nDESCRIPTION:${q(e.nota)}\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:${q(e.titulo)}\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`);toast('Abrí el archivo descargado para agregarlo')},
+ exportar:()=>download('embarazo-copia-'+hoy()+'.json','application/json',JSON.stringify(S))
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){closeNow();return go(g.dataset.go,g.dataset.a||'')}const b=e.target.closest('[data-act]');if(b)A[b.dataset.act]?.(b)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.ck!==undefined){S.checks[d.ck]=t.checked;save()}
+ else if(d.toma){const l=S.tomas[hoy()]||[];S.tomas[hoy()]=t.checked?[...l,d.toma]:l.filter(x=>x!==d.toma);save()}
+ else if(d.q){S.preguntas.find(x=>x.id===d.q).ok=t.checked;save()}
+ else if(t.id==='imp'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);if(!o.cfg||!Array.isArray(o.diario))throw 0;if(!confirm('Esto reemplaza los datos de este celular. ¿Seguir?'))return;S={...JSON.parse(JSON.stringify(DEF)),...o,cfg:{...DEF.cfg,...o.cfg}};save();render();toast('Copia restaurada')}).catch(()=>toast('Ese archivo no es una copia válida'))}});
+$('#back').onclick=()=>history.back();
+
+/* aviso de instalación: 10 segundos */
+let prompt_=null,it;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const hide=()=>{$('#inst').hidden=true;clearTimeout(it)};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e});
+addEventListener('appinstalled',()=>{hide();toast('¡Instalada! Buscala en tu pantalla de inicio 💛')});
+if(!standalone){$('#inst').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#iBar').style.width='0%'));it=setTimeout(hide,10000)}
+$('#iNo').onclick=hide;
+$('#iSi').onclick=async()=>{hide();if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null}else modal(`<h2>Instalar a mano</h2><p><b>Android (Chrome):</b> tocá ⋮ arriba y elegí «Instalar app» o «Agregar a pantalla principal».</p><p><b>iPhone (Safari):</b> tocá Compartir y «Agregar a inicio».</p><div class="row"><button class="btn" data-act="cerrar">Entendido</button></div>`)};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.();
+openDB().then(load).then(()=>render());
+</script>
+</body>
+</html>
