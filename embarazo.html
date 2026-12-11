@@ -237,6 +237,14 @@ const ck=(k,t)=>`<label class="ck"><input type="checkbox" data-ck="${esc(k)}" ${
 const hijo=()=>esc(S.cfg.hijo||'el hijo mayor');
 const fotos=a=>a.length?`<div class="photos">${a.map(([src,k])=>`<img src="${esc(src)}" data-act="ver" data-k="${esc(k)}" alt="foto">`).join('')}</div>`:'';
 
+/* todo lo que tenga fecha se ve en la Agenda */
+function auto(f){const r=[];
+ S.diario.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📝',t:x.titulo||('Informe: '+x.cat),s:x.texto,e:'<button class="btn s" data-act="edit" data-f="diario" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
+ S.medidas.filter(x=>x.fecha===f).forEach(x=>r.push({i:'⚖️',t:'Control de mamá',s:[x.peso&&x.peso+' kg',x.pa&&'PA '+x.pa,x.sintomas].filter(Boolean).join(' · '),e:'<button class="btn s" data-act="edit" data-f="medida" data-id="'+esc(x.id)+'">Abrir</button>'}));
+ S.fotos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📷',t:'Foto: '+x.cat,s:x.nota,e:'<button class="btn s" data-act="edit" data-f="foto" data-id="'+esc(x.id)+'">Abrir</button>',im:[x.src]}));
+ S.gastos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'💰',t:'Gasto: '+x.concepto,s:'Bs '+x.monto,e:'<button class="btn s" data-act="edit" data-f="gasto" data-id="'+esc(x.id)+'">Abrir</button>'}));
+ const k=S.patadas.filter(x=>x===f).length;if(k)r.push({i:'🦶',t:'Pataditas: '+k,s:'',e:''});
+ return r}
 const V={
 inicio(){const d=Math.max(0,dias()),n=Math.floor(d/7),w=info(n),f=fpp(),falta=Math.max(0,280-d);
  const prox=S.eventos.filter(e=>e.fecha>=hoy()).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)).slice(0,3);
@@ -263,11 +271,13 @@ diario(a){const l=S.diario.filter(x=>!a||x.cat===a).sort((x,y)=>y.fecha.localeCo
 
 agenda(a){const sel=a||hoy(),d=day(sel),y=d.getFullYear(),m=d.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,last=new Date(y,m+1,0).getDate();
  let c=['L','M','M','J','V','S','D'].map(x=>`<b class="mut">${x}</b>`).join('')+'<span></span>'.repeat(first);
- for(let i=1;i<=last;i++){const f=iso(new Date(y,m,i)),ev=S.eventos.filter(e=>e.fecha===f);c+=`<button data-act="dia" data-a="${f}" class="${f===sel?'sel':''} ${f===hoy()?'hoy':''}">${i}<small>${ev.slice(0,3).map(e=>ICO[e.tipo]||'📌').join('')}</small></button>`}
+ for(let i=1;i<=last;i++){const f=iso(new Date(y,m,i)),ev=[...S.eventos.filter(e=>e.fecha===f).map(e=>ICO[e.tipo]||'📌'),...auto(f).map(x=>x.i)];c+=`<button data-act="dia" data-a="${f}" class="${f===sel?'sel':''} ${f===hoy()?'hoy':''}">${i}<small>${ev.slice(0,3).join('')}</small></button>`}
  const nav=k=>iso(new Date(y,m+k,1));const l=S.eventos.filter(e=>e.fecha===sel).sort((x,y)=>x.hora.localeCompare(y.hora));
  return ['Agenda',card('',`<div class="row" style="justify-content:space-between;margin:0 0 8px"><button class="btn s" data-act="dia" data-a="${nav(-1)}">‹</button><b>${d.toLocaleDateString('es-BO',{month:'long',year:'numeric'})}</b><button class="btn s" data-act="dia" data-a="${nav(1)}">›</button></div><div class="cal">${c}</div>`)
  +`<h2>${nice(sel)} · ${txtSem(sel)}</h2>`+add('evento','Anotar en este día',sel)
- +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p><div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):vacio('Sin anotaciones este día.'))
+ +(!l.length&&!auto(sel).length?vacio('Sin anotaciones este día.'):'')
+ +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p><div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):'')
+ +auto(sel).map(x=>card(x.i+' '+esc(x.t),`<p class="mut">Anotado automáticamente</p>${x.s?`<p style="white-space:pre-wrap">${esc(String(x.s).slice(0,300))}</p>`:''}${x.im?fotos(x.im.map(s=>[s,'x'])).replace(/data-act="ver" data-k="x"/g,''):''}<div class="row">${x.e}</div>`)).join('')
  +card('💊 Medicamentos y vitaminas diarias',S.meds.map(x=>`<p><b>${esc(x.nombre)}</b> ${esc(x.dosis)} ${esc(x.hora)} ${ed('med',x.id)}</p>`).join('')+`<button class="btn s" data-act="new" data-f="med">＋ Agregar</button><p class="mut">Nada de medicamentos sin indicación médica. La app no suena sola: para alarma usá «Pasar al calendario».</p>`)]},
 
 album(a){const l=S.fotos.filter(x=>!a||x.cat===a);return ['Fotos y estudios',add('foto','Agregar fotos')+chips(CATF,a,'album')+(l.length?card('',fotos(l.map(x=>[x.src,'f:'+x.id]))):vacio('Guarden aquí ecografías, análisis, recetas y fotos de la pancita.'))]},
