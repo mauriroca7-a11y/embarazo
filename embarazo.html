@@ -151,7 +151,7 @@ const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const nice=s=>day(s).toLocaleDateString('es-BO',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const hoy=()=>iso(new Date());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const DEF={cfg:{eco:'2026-12-10',sem:7,dia:1,mama:'',papa:'',hijo:'',bebe:'',tema:''},diario:[],eventos:[],meds:[],tomas:{},fotos:[],enlaces:[],contactos:[],medidas:[],preguntas:PREGUNTAS.map((t,i)=>({id:'p'+i,texto:t,resp:'',ok:false})),nombres:[],gastos:[],checks:{},extra:{},patadas:[],contr:[]};
+const DEF={cfg:{eco:'2026-12-10',sem:7,dia:1,pan0:'2026-12-12',mama:'',papa:'',hijo:'',bebe:'',tema:''},diario:[],eventos:[],meds:[],tomas:{},fotos:[],enlaces:[],contactos:[],medidas:[],preguntas:PREGUNTAS.map((t,i)=>({id:'p'+i,texto:t,resp:'',ok:false})),nombres:[],gastos:[],pancita:[],checks:{},extra:{},patadas:[],contr:[]};
 let S=JSON.parse(JSON.stringify(DEF)),db;
 
 /* almacenamiento en el celular (IndexedDB) */
@@ -223,7 +223,9 @@ const F={
  pregunta:id=>item('preguntas',id,'Pregunta para la ginecóloga',[['texto','Pregunta','area'],['resp','Respuesta','area'],['imgs','Fotos','fotos']],{},o=>!!o.texto),
  nombre:id=>item('nombres',id,'Nombre para el bebé',[['nombre','Nombre'],['sexo','Para','sel',['Niña','Niño','Cualquiera']],['significado','Significado'],['gusta','¿A quién le gusta?','sel',['A los dos','A mamá','A papá','Por pensar']],['imgs','Fotos','fotos']],{},o=>!!o.nombre),
  gasto:id=>item('gastos',id,'Gasto',[['concepto','Concepto'],['monto','Monto (Bs)','number'],['fecha','Fecha','date'],['imgs','Fotos','fotos']],{fecha:hoy()},o=>!!o.concepto),
- ajustes:()=>form('Ajustes',[['mama','Nombre de mamá'],['papa','Nombre de papá'],['hijo','Nombre del hijo mayor'],['bebe','Apodo del bebé'],['eco','Fecha de la ecografía','date'],['sem','Semanas en esa ecografía','number'],['dia','Días (0 a 6)','number'],['tema','Color','sel',['Lila','Amarillito','Celestito','Menta']]],{...S.cfg,tema:{amarillo:'Amarillito',celeste:'Celestito',menta:'Menta'}[S.cfg.tema]||'Lila'},o=>{if(!o.eco||!(+o.sem>=0&&+o.sem<=42)||!(+o.dia>=0&&+o.dia<=6)){toast('Revisá fecha, semanas y días');return false}o.sem=Math.floor(+o.sem);o.dia=Math.floor(+o.dia);o.tema={Amarillito:'amarillo',Celestito:'celeste',Menta:'menta'}[o.tema]||'';S.cfg=o})
+ pan:id=>{const c=S.pancita.find(x=>x.id===id);const fl=[['fecha','Fecha','date'],['nota','Nota (opcional)']];if(!c)fl.push(['imgs','Foto','fotos']);
+  form('Foto de pancita',fl,c||{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();if(c)return Object.assign(c,o);if(!o.imgs.length){toast('Tomá o elegí una foto');return false}o.imgs.forEach(src=>S.pancita.push({id:uid(),fecha:o.fecha,nota:o.nota,src}))},c&&(()=>S.pancita=S.pancita.filter(x=>x.id!==id)))},
+ ajustes:()=>form('Ajustes',[['mama','Nombre de mamá'],['papa','Nombre de papá'],['hijo','Nombre del hijo mayor'],['bebe','Apodo del bebé'],['pan0','Día 1 de las fotos de pancita','date'],['eco','Fecha de la ecografía','date'],['sem','Semanas en esa ecografía','number'],['dia','Días (0 a 6)','number'],['tema','Color','sel',['Lila','Amarillito','Celestito','Menta']]],{...S.cfg,tema:{amarillo:'Amarillito',celeste:'Celestito',menta:'Menta'}[S.cfg.tema]||'Lila'},o=>{if(!o.eco||!(+o.sem>=0&&+o.sem<=42)||!(+o.dia>=0&&+o.dia<=6)){toast('Revisá fecha, semanas y días');return false}o.pan0=o.pan0||S.cfg.pan0;o.sem=Math.floor(+o.sem);o.dia=Math.floor(+o.dia);o.tema={Amarillito:'amarillo',Celestito:'celeste',Menta:'menta'}[o.tema]||'';S.cfg=o})
 };
 
 /* vistas */
@@ -239,7 +241,9 @@ const hijo=()=>esc(S.cfg.hijo||'el hijo mayor');
 const fotos=a=>a.length?`<div class="photos">${a.map(([src,k])=>`<img src="${esc(src)}" data-act="ver" data-k="${esc(k)}" alt="foto">`).join('')}</div>`:'';
 
 /* todo lo que tenga fecha se ve en la Agenda */
+const dn=f=>{const n=Math.round((day(f)-day(S.cfg.pan0))/864e5)+1;return (n>=1?'Día '+n+' · ':'')+txtSem(f)};
 function auto(f){const r=[];
+ S.pancita.filter(x=>x.fecha===f).forEach(x=>r.push({i:'🤰',t:'Pancita · '+dn(f),s:x.nota,e:'<button class="btn s" data-act="edit" data-f="pan" data-id="'+esc(x.id)+'">Abrir</button>',im:[x.src]}));
  S.diario.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📝',t:x.titulo||('Informe: '+x.cat),s:x.texto,e:'<button class="btn s" data-act="edit" data-f="diario" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
  S.medidas.filter(x=>x.fecha===f).forEach(x=>r.push({i:'⚖️',t:'Control de mamá',s:[x.peso&&x.peso+' kg',x.pa&&'PA '+x.pa,x.sintomas].filter(Boolean).join(' · '),e:'<button class="btn s" data-act="edit" data-f="medida" data-id="'+esc(x.id)+'">Abrir</button>',im:(x.imgs||[]).slice(0,3)}));
  S.fotos.filter(x=>x.fecha===f).forEach(x=>r.push({i:'📷',t:'Foto: '+x.cat,s:x.nota,e:'<button class="btn s" data-act="edit" data-f="foto" data-id="'+esc(x.id)+'">Abrir</button>',im:[x.src]}));
@@ -252,7 +256,8 @@ inicio(){const d=Math.max(0,dias()),n=Math.floor(d/7),w=info(n),f=fpp(),falta=Ma
  const nom=[S.cfg.mama,S.cfg.papa].filter(Boolean).map(esc).join(' y ');
  return ['Embarazo 🍼',card('',`<div class="mut">${nom?'¡Hola, '+nom+'!':'¡Felicidades, van a ser papás!'}</div><img class="logo" src="icon-512.png" alt="Logo de Embarazo"><div class="big">${txtSem()}</div><p>${esc(S.cfg.bebe||'El bebé')} es como <b>${w[2]}</b> ${w[1]}</p><div class="bar"><i style="width:${Math.min(100,d/2.8)}%"></i></div><p class="mut">Trimestre ${tri(n)} · Faltan ${falta} días<br>Fecha probable: <b>${nice(f)}</b> (la doctora puede ajustarla)</p><button class="btn" data-go="semana" data-a="${Math.min(41,Math.max(4,n))}">Ver mi guía de esta semana</button>`,'hero')
  +`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button>`
- +`<div class="grid">${[['diario','📝','Informe'],['agenda','🗓️','Agenda'],['album','📷','Fotos'],['ejercicios','🧘‍♀️','Ejercicios'],['comida','🥗','Alimentación'],['salud','🩺','Salud'],['hijo','🧩','Hijo mayor'],['papa','👨','Soy papá'],['listas','✅','Listas'],['enlaces','🔗','Videos'],['contactos','📞','Contactos'],['mas','🎀','Más']].map(([p,i,t])=>`<button class="tile" data-go="${p}"><span>${i}</span>${t}</button>`).join('')}</div>`
+ +`<div class="grid">${[['diario','📝','Informe'],['agenda','🗓️','Agenda'],['album','📷','Fotos'],['pancita','🤰','Pancita'],['ejercicios','🧘‍♀️','Ejercicios'],['comida','🥗','Alimentación'],['salud','🩺','Salud'],['hijo','🧩','Hijo mayor'],['papa','👨','Soy papá'],['listas','✅','Listas'],['enlaces','🔗','Videos'],['contactos','📞','Contactos'],['nombres','🎀','Nombres'],['gastos','💰','Gastos'],['mas','➕','Más']].map(([p,i,t])=>`<button class="tile" data-go="${p}"><span>${i}</span>${t}</button>`).join('')}</div>`
+ +card('📸 Pancita de hoy',S.pancita.some(x=>x.fecha===hoy())?`<p>✅ Ya tienen la foto de hoy (${dn(hoy())}).</p><button class="btn s" data-go="pancita">Ver cómo crece</button>`:`<p>Todavía no hay foto de hoy.</p><div class="row"><button class="btn" data-act="new" data-f="pan">📸 Tomar foto</button><button class="btn s" data-go="pancita">Ver cómo crece</button></div>`)
  +card('💛 Para vos, papá, esta semana',`<p>${w[5]}</p>`)
  +card('💊 Hoy',S.meds.length?S.meds.map(m=>`<label class="ck"><input type="checkbox" data-toma="${esc(m.id)}" ${(S.tomas[hoy()]||[]).includes(m.id)?'checked':''}><span>${esc(m.nombre)} ${esc(m.dosis)} ${esc(m.hora)}</span></label>`).join(''):`<p class="mut">Agreguen las vitaminas que indique la doctora.</p><button class="btn s" data-act="new" data-f="med">＋ Agregar</button>`)
  +card('📅 Próximo',prox.length?prox.map(e=>`<p>${ICO[e.tipo]||'📌'} <b>${esc(e.titulo)}</b><br><span class="mut">${nice(e.fecha)} ${esc(e.hora)}</span></p>`).join(''):'<p class="mut">Nada agendado todavía.</p>')]},
@@ -280,6 +285,15 @@ agenda(a){const sel=a||hoy(),d=day(sel),y=d.getFullYear(),m=d.getMonth(),first=(
  +(l.length?l.map(e=>card(`${ICO[e.tipo]||'📌'} ${esc(e.titulo)}`,`<p class="mut">${esc(e.tipo)} ${esc(e.hora)}</p><p>${esc(e.nota)}</p>${gal('eventos',e)}<div class="row">${ed('evento',e.id)}<button class="btn s" data-act="ics" data-id="${esc(e.id)}">⏰ Pasar al calendario del celular</button></div>`)).join(''):'')
  +auto(sel).map(x=>card(x.i+' '+esc(x.t),`<p class="mut">Anotado automáticamente</p>${x.s?`<p style="white-space:pre-wrap">${esc(String(x.s).slice(0,300))}</p>`:''}${x.im?fotos(x.im.map(s=>[s,'x'])).replace(/data-act="ver" data-k="x"/g,''):''}<div class="row">${x.e}</div>`)).join('')
  +card('💊 Medicamentos y vitaminas diarias',S.meds.map(x=>`<p><b>${esc(x.nombre)}</b> ${esc(x.dosis)} ${esc(x.hora)} ${ed('med',x.id)}</p>${gal('meds',x)}`).join('')+`<button class="btn s" data-act="new" data-f="med">＋ Agregar</button><p class="mut">Nada de medicamentos sin indicación médica. La app no suena sola: para alarma usá «Pasar al calendario».</p>`)]},
+
+pancita(a){const l=[...S.pancita].sort((x,y)=>x.fecha.localeCompare(y.fecha));const hoyOk=l.some(x=>x.fecha===hoy());
+ const[A0,B0]=(a||'').split('|');const pa=l.find(x=>x.id===A0)||l[0],pb=l.find(x=>x.id===B0)||l[l.length-1];
+ const opt=s=>l.map(x=>`<option value="${esc(x.id)}" ${x.id===s.id?'selected':''}>${esc(dn(x.fecha))}</option>`).join('');
+ const n=new Set(l.map(x=>x.fecha)).size,tot=Math.max(n,Math.round((day(hoy())-day(S.cfg.pan0))/864e5)+1);
+ return ['Pancita 📸',card('',`<div class="emo">🤰</div><p class="big" style="font-size:22px">${n} de ${tot} días con foto</p><p class="mut">${hoyOk?'✅ Hoy ya está la foto':'Hoy todavía falta la foto'}</p><button class="btn w" data-act="new" data-f="pan">📸 Foto de hoy</button>${l.length>1?'<button class="btn s w" data-act="peli">▶ Ver como película</button>':''}`,'hero')
+ +(l.length>1?card('Antes y ahora',`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><select id="cA" class="inp" data-cmp="1">${opt(pa)}</select><img src="${esc(pa.src)}" style="width:100%;border-radius:14px;margin-top:6px" alt="antes"></div><div><select id="cB" class="inp" data-cmp="1">${opt(pb)}</select><img src="${esc(pb.src)}" style="width:100%;border-radius:14px;margin-top:6px" alt="ahora"></div></div>`):'')
+ +(l.length?card('Todas las fotos',`<div class="photos">${[...l].reverse().map(x=>`<div><img src="${esc(x.src)}" data-act="ver" data-k="p:${esc(x.id)}" alt="foto"><div class="mut" style="font-size:11px;text-align:center">${esc(dn(x.fecha).split(' · ')[0])}<br>${esc(x.fecha)}</div></div>`).join('')}</div>`):vacio('Empiecen hoy: será el Día 1.'))
+ +card('💡 Para que se compare bien',lis(['Pegada a la pared, de perfil (de lado)','Misma hora, por ejemplo al despertar','Misma ropa ajustada o sin ropa suelta','Celular a la altura del ombligo, siempre en el mismo lugar','Misma luz y mismos pies marcados en el piso']))]},
 
 album(a){const l=S.fotos.filter(x=>!a||x.cat===a);return ['Fotos y estudios',add('foto','Agregar fotos')+chips(CATF,a,'album')+(l.length?card('',fotos(l.map(x=>[x.src,'f:'+x.id]))):vacio('Guarden aquí ecografías, análisis, recetas y fotos de la pancita.'))]},
 
@@ -331,9 +345,12 @@ const A={
  edit:b=>F[b.dataset.f](b.dataset.id),
  filtro:b=>swap(b.dataset.a),
  dia:b=>swap(b.dataset.a),
- ver:b=>{const p=b.dataset.k.split(':'),t=p[0],col=t==='f'?'fotos':t==='d'?'diario':p[1],id=t==='c'?p[2]:p[1],i=t==='c'?p[3]:p[2];const x=S[col]?.find(x=>x.id===id);if(!x)return;
-  modal(`<img class="full" src="${esc(b.src)}" alt="foto"><p>${esc(x.nota||x.titulo||x.concepto||x.nombre||'')}</p>${x.fecha?`<p class="mut">${nice(x.fecha)} · ${txtSem(x.fecha)}</p>`:''}<div class="row"><button class="btn" data-act="cerrar">Cerrar</button>${t==='f'?ed('foto',id):`<button class="btn d" data-act="quitar" data-col="${col}" data-id="${esc(id)}" data-i="${esc(i)}">Quitar foto</button>`}</div>`)},
+ ver:b=>{const p=b.dataset.k.split(':'),t=p[0],col=t==='f'?'fotos':t==='d'?'diario':t==='p'?'pancita':p[1],id=t==='c'?p[2]:p[1],i=t==='c'?p[3]:p[2];const x=S[col]?.find(x=>x.id===id);if(!x)return;
+  modal(`<img class="full" src="${esc(b.src)}" alt="foto"><p>${esc(x.nota||x.titulo||x.concepto||x.nombre||'')}</p>${x.fecha?`<p class="mut">${nice(x.fecha)} · ${t==='p'?dn(x.fecha):txtSem(x.fecha)}</p>`:''}<div class="row"><button class="btn" data-act="cerrar">Cerrar</button>${t==='f'?ed('foto',id):t==='p'?ed('pan',id):`<button class="btn d" data-act="quitar" data-col="${col}" data-id="${esc(id)}" data-i="${esc(i)}">Quitar foto</button>`}</div>`)},
  quitar:b=>{if(!confirm('¿Quitar esta foto?'))return;S[b.dataset.col].find(x=>x.id===b.dataset.id).imgs.splice(+b.dataset.i,1);save();cerrar();render(true)},
+ peli:()=>{const l=[...S.pancita].sort((a,b)=>a.fecha.localeCompare(b.fecha));if(l.length<2)return;let i=0;
+  modal(`<img id="peliImg" class="full" src="${esc(l[0].src)}" alt="pancita"><p id="peliTxt" class="mut" style="text-align:center">${esc(dn(l[0].fecha))}</p><div class="row"><button class="btn" data-act="cerrar">Cerrar</button></div>`);
+  const t=setInterval(()=>{const im=$('#peliImg');if(!im)return clearInterval(t);i=(i+1)%l.length;im.src=l[i].src;$('#peliTxt').textContent=dn(l[i].fecha)},700)},
  patada:()=>{S.patadas.push(hoy());save();render(true)},
  menos:()=>{const i=S.patadas.lastIndexOf(hoy());if(i>-1)S.patadas.splice(i,1);save();render(true)},
  contr:()=>{const c=S.contr[0];if(c&&!c.fin)c.fin=Date.now();else S.contr.unshift({ini:Date.now()});save();render(true)},
@@ -349,6 +366,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(d.ck!==undefined){S.checks[d.ck]=t.checked;save()}
  else if(d.toma){const l=S.tomas[hoy()]||[];S.tomas[hoy()]=t.checked?[...l,d.toma]:l.filter(x=>x!==d.toma);save()}
+ else if(d.cmp!==undefined){swap($('#cA').value+'|'+$('#cB').value)}
  else if(d.q){S.preguntas.find(x=>x.id===d.q).ok=t.checked;save()}
  else if(t.id==='imp'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);if(!o.cfg||!Array.isArray(o.diario))throw 0;if(!confirm('Esto reemplaza los datos de este celular. ¿Seguir?'))return;S={...JSON.parse(JSON.stringify(DEF)),...o,cfg:{...DEF.cfg,...o.cfg}};save();render();toast('Copia restaurada')}).catch(()=>toast('Ese archivo no es una copia válida'))}});
 $('#back').onclick=()=>history.back();
