@@ -60,11 +60,53 @@ nav button span{display:block;font-size:22px}nav button.on{background:var(--soft
 @media (orientation:landscape) and (max-height:600px){body{padding-bottom:62px}nav button span{display:inline;margin-right:4px;font-size:18px}.grid{grid-template-columns:repeat(6,1fr)}header{border-radius:0;padding-top:6px;padding-bottom:6px}}
 @media(min-width:800px){.grid{grid-template-columns:repeat(6,1fr)}.cols{columns:2;column-gap:12px}.cols .card{break-inside:avoid}}
 @media print{header,nav,.btn,.chips,#inst{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
+.bbwrap{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff 0,#FFE3EC 55%,#F7C9DA 100%);box-shadow:inset 0 0 0 3px #fff8,0 6px 18px #4a416022;margin-bottom:10px}
+#bbcv{width:100%;height:min(58vh,430px);display:block;touch-action:none;cursor:grab}
+.bbtag{position:absolute;left:12px;top:10px;background:#fffd;border-radius:14px;padding:4px 10px;font-weight:800;font-size:14px}
+.bbtag2{position:absolute;right:14px;top:8px;font-size:30px}
+.bbhint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#7a4a60;opacity:.85;pointer-events:none}
+.bbctl{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.bbctl input[type=range]{flex:1;accent-color:var(--acc);height:32px;min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.stats div{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--mut)}
+.art{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:10px;font:inherit;color:var(--ink);box-shadow:0 3px 12px #4a416012}
+.art b{display:block;font-size:16px;margin:5px 0 2px}.art small{color:var(--mut);font-size:12px}
+.pill{display:inline-block;background:var(--soft);border-radius:12px;padding:2px 9px;font-size:11px;font-weight:800}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-bottom:6px}
+.hs .art{flex:0 0 76%;scroll-snap-align:start;margin:0;background:var(--soft);box-shadow:none}
+.artx p{margin-bottom:10px;font-size:16.5px;line-height:1.75}.artx ul.t{margin-bottom:12px;font-size:16.5px;line-height:1.7}
+.mood{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{border:0;background:var(--bg);border-radius:14px;padding:10px 6px;font:inherit;color:var(--ink);min-width:48px}
+.opt.on{background:var(--acc);font-weight:800}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.drops{font-size:25px;letter-spacing:1px;line-height:1.4}
+.num{font-size:54px;font-weight:800;line-height:1.1}.num small{font-size:20px;color:var(--mut)}
+svg.ch text{font-size:10px;fill:#7F6A96}
+.tag{display:inline-block;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:800;background:var(--acc)}
+@media (orientation:landscape) and (max-height:600px){#bbcv{height:68vh}}
+
+.bbctl input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:34px}
+.bbctl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:6px;background:#E3D3F5}
+.bbctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--acc);margin-top:-9px;border:3px solid #fff;box-shadow:0 2px 6px #0004}
+.bbctl input[type=range]::-moz-range-track{height:8px;border-radius:6px;background:#E3D3F5}
+.bbctl input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid #fff}
+
+#lg{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:flex;justify-content:center;padding:calc(18px + env(safe-area-inset-top)) 16px 30px}
+.lgbox{width:100%;max-width:420px;margin:auto}
+.lgbox h1{text-align:center;font-size:28px;margin-bottom:2px}
+.lgbox form{margin:10px 0}
+.lgbox label{display:block;font-size:13px;font-weight:700;margin-top:10px}
+.lgbox input{width:100%;font:inherit;padding:12px;border:2px solid #e8e3ef;border-radius:12px;margin-top:3px;background:#fff;color:var(--ink)}
+.lgbox .btn{margin-top:12px}.lgbox p{margin:8px 0}
+.lgerr{color:#B3261E;font-weight:700;font-size:14px;min-height:20px}
+#sync{border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:17px;flex:none}
+#sync[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="inst" hidden><b>📲 Instalar en el dispositivo</b><div class="mut">Tené Embarazo en tu pantalla de inicio.</div><div class="row"><button class="btn" id="iSi">Instalar</button><button class="btn s" id="iNo">Rechazar</button></div><div class="bar"><i id="iBar" style="width:100%;transition:width 10s linear"></i></div></div>
-<header><button id="back" aria-label="Atrás">‹</button><h1 id="title">Embarazo</h1></header>
+<header><button id="back" aria-label="Atrás">‹</button><h1 id="title">Embarazo</h1><button id="sync" data-go="cuenta" hidden aria-label="Nube">☁️</button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="toast"></div>
@@ -154,13 +196,13 @@ const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const nice=s=>day(s).toLocaleDateString('es-BO',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const hoy=()=>iso(new Date());
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const DEF={cfg:{eco:'2026-12-10',sem:7,dia:1,pan0:'2026-12-12',mama:'',papa:'',hijo:'',bebe:'',tema:''},diario:[],eventos:[],meds:[],tomas:{},fotos:[],enlaces:[],contactos:[],medidas:[],preguntas:PREGUNTAS.map((t,i)=>({id:'p'+i,texto:t,resp:'',ok:false})),nombres:[],gastos:[],pancita:[],pend:[],checks:{},extra:{},patadas:[],contr:[]};
-let S=JSON.parse(JSON.stringify(DEF)),db;
+const DEF={cfg:{eco:'2026-12-10',sem:7,dia:1,pan0:'2026-12-12',mama:'',papa:'',hijo:'',bebe:'',tema:''},diario:[],eventos:[],meds:[],tomas:{},fotos:[],enlaces:[],contactos:[],medidas:[],preguntas:PREGUNTAS.map((t,i)=>({id:'p'+i,texto:t,resp:'',ok:false})),nombres:[],gastos:[],pancita:[],pend:[],misLect:[],lect:{log:[],fav:{}},checks:{},extra:{},patadas:[],contr:[],art:{leido:{},fav:{}},dia:{}};
+let S=JSON.parse(JSON.stringify(DEF)),db,SKEY='s';
 
 /* almacenamiento en el celular (IndexedDB) */
 function openDB(){return new Promise(ok=>{try{const r=indexedDB.open('embarazo-app',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>ok()}catch(e){ok()}})}
-function load(){return new Promise(ok=>{if(!db)return ok();const r=db.transaction('k').objectStore('k').get('s');r.onsuccess=()=>{if(r.result)S={...S,...r.result,cfg:{...S.cfg,...r.result.cfg}};ok()};r.onerror=()=>ok()})}
-function save(){if(!db)return toast('⚠️ Este navegador no permite guardar');const t=db.transaction('k','readwrite');t.objectStore('k').put(S,'s');t.onerror=t.onabort=()=>toast('⚠️ No se pudo guardar. Revisá el espacio del celular')}
+function load(){return new Promise(ok=>{S=JSON.parse(JSON.stringify(DEF));if(!db)return ok();const r=db.transaction('k').objectStore('k').get(SKEY);r.onsuccess=()=>{if(r.result)S={...S,...r.result,cfg:{...S.cfg,...r.result.cfg}};ok()};r.onerror=()=>ok()})}
+function save(){if(!db)return toast('⚠️ Este navegador no permite guardar');S._ts=Date.now();const t=db.transaction('k','readwrite');t.objectStore('k').put(S,SKEY);cloudDirty();t.onerror=t.onabort=()=>toast('⚠️ No se pudo guardar. Revisá el espacio del celular')}
 let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2800)}
 
 /* edad gestacional */
@@ -202,7 +244,7 @@ function form(title,fields,val,onsave,ondel){
   if(onsave(o)===false){b.disabled=false;return}save();cerrar();render()};
  if(ondel)$('#del').onclick=()=>{if(confirm('¿Borrar?')){ondel();save();cerrar();render()}};
 }
-function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};i.onerror=no;i.src=u})}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u})}
 /* crear/editar un elemento de una lista */
 function item(col,id,title,fields,def,fix){const cur=S[col].find(x=>x.id===id);
  form(title,fields,cur||def,o=>{if(o.imgs)o.imgs=[...(cur?.imgs||[]),...o.imgs];if(fix&&fix(o,cur)===false)return false;if(cur)Object.assign(cur,o);else S[col].unshift({id:uid(),...o})},cur&&(()=>S[col]=S[col].filter(x=>x.id!==id)))}
@@ -215,6 +257,679 @@ const CATF=['Ecografía','Laboratorio','Receta','Pancita','Familia','Otro'];
 const CATE=['YouTube','TikTok','Artículo','Hijo mayor','Ejercicios','Alimentación','Parto y lactancia','Otro'];
 const CATC=['Ginecóloga','Pediatra','Hospital / clínica','Laboratorio','Farmacia','Ambulancia','Familia','Terapeuta del niño','Otro'];
 
+const LECT=[
+{id:'c1',k:'Cuento',t:'La luciérnaga que quería ser estrella',x:`Había una vez una luciérnaga pequeñita que vivía en el borde de un camino. Todas las noches miraba el cielo y suspiraba: —Ojalá yo fuera una estrella.
+
+Una noche, un grillo le dijo: —Pero si ya brillas.
+—Yo brillo poquito —contestó ella—. Las estrellas alumbran todo el cielo.
+
+Esa misma noche, un niño se perdió en el camino. No veía nada y tenía un poco de miedo. De pronto vio una lucecita que subía y bajaba entre las hojas. La siguió, paso a paso, hasta llegar a su casa.
+
+Desde entonces, la luciérnaga ya no quiso ser estrella. Había aprendido que una luz chiquita también sirve, sobre todo cuando alguien la necesita.
+
+Y colorín colorado, este cuento se ha acabado.`},
+{id:'r1',k:'Reflexión',t:'Hoy alcanza con lo que sos',x:`Hay días en que una mamá se siente cansada, con sueño o con dudas. Hoy quiero recordarte algo sencillo: no tenés que hacerlo todo perfecto. Tu bebé no necesita una madre perfecta; necesita una mamá presente y cariñosa.
+
+Cuando respirás hondo, tu cuerpo se relaja, y eso te hace bien a vos y a tu bebé. Cuando descansás, también estás cuidando. Cuando pedís ayuda, estás siendo sabia.
+
+Antes de seguir con el día, poné una mano sobre tu panza y decí en voz baja: «Estoy haciendo lo mejor que puedo, y es suficiente».
+
+Respirá tres veces, despacio. Ya está. Seguí con tu día.`},
+{id:'l1',k:'Carta al bebé',t:'Hola, bebé',x:`Hola, bebé. Soy mamá. Todavía no nos conocemos, pero ya te queremos mucho.
+
+Hoy sos muy pequeño y estás creciendo cada día. Aunque no te veamos, sabemos que estás ahí, y eso nos llena de alegría.
+
+Te cuento cómo es tu familia. Tu papá te espera con muchas ganas. Tu hermano mayor tiene su manera especial de querer, y va a ser parte de tu vida. En esta casa hay risas, abrazos y mucho amor.
+
+Te voy a leer todos los días para que conozcas mi voz. Cuando nazcas la vas a reconocer, y vas a saber que estás en casa.
+
+Crecé tranquilo, que aquí te esperamos.`},
+{id:'f1',k:'Fe',t:'Una oración para esta noche',x:`Señor, gracias por esta noche y por la vida que crece. Gracias por este bebé que todavía no vemos, pero que tú ya conoces.
+
+Cuida mi cuerpo, cuida mi corazón y cuida a mi familia. Dame calma cuando tenga miedo, descanso cuando esté cansada y alegría en las cosas pequeñas.
+
+Bendice a mi esposo, bendice a mi hijo y bendice a este niño o niña que viene en camino. Que crezca sano, que se sienta amado y que algún día te conozca.
+
+Hoy descanso confiando en ti. Amén.`},
+{id:'p1',k:'Poema',t:'Canción de cuna para esta noche',x:`Duerme, mi chiquito, que la noche ya llegó,
+la luna te cuida y yo también.
+El viento va despacito, no quiere despertarte,
+y todas las estrellas te cantan, ven, ven.
+
+Duerme, mi chiquito, que mañana hay sol,
+y un día nuevo te viene a buscar.
+Mientras tanto, aquí dentro,
+con mi voz y con mi abrazo,
+te llevo muy tranquilo, sin prisa, a soñar.`},
+{id:'c2',k:'Cuento',t:'El osito que no quería dormir',x:`Era la hora de dormir y el osito Teo no tenía sueño. —Quiero jugar un ratito más —dijo.
+
+Su mamá osa le sonrió. —Mira por la ventana. ¿Qué ves?
+—La luna.
+—Ella ya se puso su pijama de luz —dijo mamá osa—. Y los pajaritos ya guardaron la cabeza bajo el ala. Hasta el río susurra más bajito.
+
+Teo bostezó. Se acurrucó. Escuchó el viento, el grillo y el latido tranquilo de su mamá.
+
+—Mamá, ¿mañana también sale el sol?
+—Siempre, mi osito.
+
+Con esa respuesta, Teo cerró los ojitos y soñó con miel, con ríos y con un abrazo grande. Buenas noches, pequeño.`},
+{id:'r2',k:'Reflexión',t:'El arte de esperar',x:`Esperar no es perder el tiempo. Cada día que pasa, tu bebé forma algo nuevo: un dedito, un latido más fuerte, una curiosidad más.
+
+Los árboles tardan años en dar sombra y nadie los apura. Las semillas trabajan bajo la tierra sin que nadie las vea. Así también crece tu bebé: en silencio y a su ritmo.
+
+Si hoy sentís ansiedad por saber cómo será su carita, su voz o su carácter, recordá que ya habrá tiempo. Por ahora disfrutá lo que sí tenés: la ilusión, los planes, la compañía de tu esposo y esta costumbre tranquila de leerle cada día.
+
+La espera también es parte de la historia.`},
+{id:'l2',k:'Carta al bebé',t:'Tu hermano',x:`Querido bebé: vas a tener un hermano mayor. Tiene seis años y una manera muy suya de ver el mundo. Lo vas a querer tal como es.
+
+A veces necesita su tiempo, su calma y su lugar tranquilo. Con paciencia vas a aprender a leer sus gestos, y él va a aprender los tuyos. Su cariño llega a su manera, y cuando llega, es inmenso.
+
+Nos estamos preparando juntos para tu llegada, con pasos pequeños y mucho amor.
+
+Un día los vamos a ver jugar, cada uno a su estilo, y ese será uno de los días más lindos de nuestra familia.`},
+{id:'f2',k:'Fe',t:'Conocido desde antes de nacer',x:`El Salmo 139 habla de que Dios nos conoce desde antes de nacer: sabe cómo fuimos formados y cuida cada detalle de nuestra vida. Es una idea hermosa para esta etapa.
+
+Aunque tu bebé todavía es muy pequeño, no es un desconocido para Dios. Tiene un nombre en su corazón, un propósito y un lugar en esta familia. Y vos no estás sola cuidándolo.
+
+Abrí tu Biblia y leé ese salmo completo, despacio y en voz alta, para que el bebé escuche la Palabra con tu voz. Después, cerrá los ojos y agradecé por la vida que se está formando.`},
+{id:'p2',k:'Poema',t:'Crece despacito',x:`Crece despacito, pequeño,
+no tengas apuro, que aquí hay lugar.
+Primero un latido, después una mano,
+mañana una risa que va a llegar.
+
+Crece despacito, mi vida,
+que cada semana es un regalo más.
+Yo te voy contando lo que pasa afuera:
+el sol, la lluvia y la gente que te va a amar.`},
+{id:'c3',k:'Cuento',t:'La tortuga y la lluvia',x:`En lo profundo de la selva vivía una tortuga llamada Mora, muy lenta pero muy sabia. Un día comenzó a llover fuerte y todos los animales corrieron a esconderse.
+
+El mono trepó a la copa más alta. El tucán voló a su nido. La tortuga, en cambio, sonrió: ya llevaba su casita encima.
+
+—¡Qué suerte! —dijeron los demás—. ¿Cómo no te mojás?
+—Me mojo un poquito —respondió Mora—. Pero sé que la lluvia pasa. Y que después huele a tierra fresca y nacen flores nuevas.
+
+Cuando la tormenta terminó, salió un arcoíris. Los animales se asomaron y vieron que la tortuga ya los esperaba con una sonrisa.
+
+—Algunas cosas buenas llegan despacio —dijo—. Pero llegan.`},
+{id:'r3',k:'Reflexión',t:'Descansar también es cuidar',x:`A veces sentimos culpa por descansar, como si cada minuto tuviera que servir para algo. Pero en el embarazo, el descanso es trabajo: tu cuerpo está haciendo algo enorme sin que lo notes.
+
+Hoy permitite parar un momento. Sentate con los pies en alto, tomá un vaso de agua y quedate unos minutos en silencio. No hace falta hacer nada más.
+
+Si la casa está desordenada o hay cosas pendientes, van a esperar. Tu bebé, en cambio, se alegra de que te cuides, porque cada vez que descansás, le das un lugar más tranquilo para crecer.
+
+Hoy, descansar también es cuidar.`},
+{id:'l3',k:'Carta al bebé',t:'Tu papá',x:`Bebé, quiero contarte de tu papá. El día que supo que venías, se llenó de alegría. Desde entonces piensa en vos, se pregunta cómo serás y se imagina el día en que te conozca.
+
+Va a ser un papá que te cuide, que te acompañe y que aprenda contigo. Va a cometer errores como cualquiera, pero va a intentar siempre estar cerca.
+
+Cuando escuches una voz grave y suave que te habla, esa es la de tu papá. También te estaba esperando.
+
+Cuando llegues, tendrás dos brazos para abrazarte: los de mamá y los de papá.`},
+{id:'f3',k:'Fe',t:'Una bendición para el bebé',x:`Que tu corazón lata fuerte y sano.
+Que crezcas sin prisa y sin miedo.
+Que tengas una familia que te cuide y te enseñe a amar.
+Que encuentres en esta casa un lugar de paz.
+Que aprendas a confiar, a perdonar y a dar gracias.
+Que cuando abras los ojos por primera vez, veas rostros llenos de amor.
+Y que a lo largo de tu vida sepas que fuiste esperado, deseado y bendecido desde antes de nacer.
+
+Que Dios te guarde y te acompañe siempre, pequeño. Amén.`},
+{id:'c4',k:'Cuento',t:'El pajarito que aprendió a cantar',x:`Un pajarito acababa de salir del huevo. Miraba a todos lados y escuchaba cantos de todos los colores. —¿Yo también sabré cantar? —preguntó.
+
+—Claro —dijo mamá pájaro—. Pero primero hay que escuchar.
+
+Todas las mañanas, el pajarito se quedaba quieto en la rama. Escuchó el viento, el agua, las hojas y a otros pájaros. Una mañana abrió el pico y salió un sonido chiquito: ¡pi!
+
+—¡Cantaste! —dijeron todos.
+—Fue muy poquito.
+—Todos empezamos con un poquito.
+
+Con los días, el sonido se hizo más largo, y después más bonito. Así aprendió el pajarito: escuchando mucho y animándose un poco cada día.`},
+{id:'r4',k:'Reflexión',t:'Las pequeñas cosas',x:`En esta etapa, las pequeñas cosas son las que más valen: una sonrisa de tu esposo, una comida rica, un rato de sol, unas pataditas suaves cuando lleguen, una canción tranquila en casa.
+
+Muchas veces pensamos que lo importante será el gran día del nacimiento. Y sí lo será. Pero el camino hasta ese día también cuenta, y está hecho de momentos sencillos que no se repiten.
+
+Hoy buscá tres cosas pequeñas que te hayan hecho bien. Decilas en voz alta, para vos y para tu bebé.
+
+Así se va construyendo una historia feliz: con pequeños detalles que se guardan en el corazón.`},
+{id:'l4',k:'Carta al bebé',t:'Los sonidos de tu casa',x:`Bebé, te voy a contar cómo suena tu casa. Hay pasos que van y vienen, puertas que se abren, agua que corre y a veces una olla en la cocina.
+
+Hay voces que te hablan: la mía, la de tu papá, y a veces la de tu hermano, que tiene sus sonidos favoritos.
+
+Algunos ruidos son fuertes, otros suaves. Ninguno te asusta, porque siempre hay una voz tranquila cerca de vos.
+
+Cuando nazcas, todos esos sonidos van a sonar un poco más claros, y entenderás que son los sonidos de un lugar donde te quieren.`},
+{id:'f4',k:'Fe',t:'Gracias por hoy',x:`Antes de terminar el día, pensá en tres cosas por las que podés dar gracias: una de tu cuerpo, una de tu familia y una de este bebé que viene en camino.
+
+Puede ser algo muy simple: haber podido comer bien, haber conversado con tu esposo, haber sentido tranquilidad un rato.
+
+Y después decí en voz alta: «Gracias, Señor, por este día, por esta vida y por lo que viene. Pongo en tus manos mis miedos y mis ilusiones. Amén».
+
+Dar gracias no cambia lo que pasó hoy, pero sí cambia cómo lo guardamos.`},
+{id:'c5',k:'Cuento',t:'La nube que no sabía llover',x:`Había una nubecita blanca a la que todas las demás le decían: —Ya es hora de que llueva.
+
+—Es que no sé cómo —respondía ella, un poco triste.
+
+Un día pasó volando un viento amigo. —No tienes que saber —dijo—. Solo tienes que soltar un poquito de lo que llevas dentro.
+
+La nubecita se animó y soltó una gota. Luego otra. Y otra. Abajo, las flores levantaron la cabeza. Un campo seco se volvió verde, y los niños salieron a saltar en los charcos.
+
+La nubecita se sintió ligera y feliz. Había aprendido algo importante: a veces nos da miedo hacer lo que nos toca, pero al empezar, todo se vuelve más fácil.`},
+{id:'r5',k:'Reflexión',t:'Cuando aparece el miedo',x:`Es normal que durante el embarazo aparezcan preguntas y miedos: ¿saldrá todo bien?, ¿estaré lista?, ¿cómo será con mi otro hijo? Cada embarazo trae sus propias dudas, aunque ya hayas pasado por uno.
+
+Tener miedo no significa que algo vaya mal. Significa que te importa mucho.
+
+Cuando venga el miedo, no lo pelees. Respirá, escribí lo que sentís y compartilo con tu esposo, con tu médica o con alguien de confianza. Los miedos hablados pesan menos.
+
+Y recordá que no estás sola: hay controles, personas y una familia que te acompañan. Poco a poco, un día a la vez.`},
+{id:'l5',k:'Carta al bebé',t:'Lo que soñamos para vos',x:`Bebé, a veces soñamos con vos. Soñamos con el día en que te tengamos en brazos, con tu primera sonrisa y con tus primeros pasos.
+
+No sabemos todavía cómo serás. No importa si te gusta la música, los libros, los animales o el fútbol. Queremos conocerte tal como sos y acompañarte en todo lo que te haga feliz.
+
+Nuestro mayor sueño es que te sientas querido siempre. Que cuando tengas miedo, sepas dónde volver. Que cuando seas grande, recuerdes que en casa hubo amor.
+
+Por eso te leo hoy: para que vayas sintiendo desde ahora que sos esperado.`},
+{id:'f5',k:'Fe',t:'Descansar en Dios',x:`Jesús invitó a los cansados a acercarse a él para encontrar descanso. Hoy esa invitación es para vos.
+
+Quizás estés cansada por el cuerpo, por los cambios o por las preguntas que todavía no tienen respuesta. No tenés que resolverlo todo esta noche.
+
+Poné tus manos sobre tu panza y decí en voz baja: «Señor, te entrego este embarazo, mi cuerpo y mi familia. Ayúdame a confiar. Amén».
+
+Después respirá hondo y dejá que el silencio haga su parte. Dios cuida lo que ya cuidó hasta aquí, y seguirá cuidando lo que viene.`},
+{id:'c6',k:'Cuento',t:'El pez chiquito del río',x:`En un río grande vivía un pez muy chiquito, tan chiquito que los demás ni lo veían. —Soy demasiado pequeño —pensaba.
+
+Un día, el río se llenó de hojas y se tapó un canal por donde pasaban todos los peces. Los grandes no podían pasar. Pero el pez chiquito sí. Nadó entre las ramas, empujó una hoja y abrió el camino.
+
+—¡Gracias, pequeño! —dijeron los peces.
+
+El pez chiquito sonrió. Entendió que ser pequeño no es lo mismo que ser poco importante. Cada uno tiene su lugar, su tamaño y su momento para ayudar.
+
+Desde ese día, nadó muy contento, sabiendo que valía mucho tal como era.`},
+{id:'r6',k:'Reflexión',t:'Una familia que crece',x:`Cuando una familia crece, cambia el ritmo de la casa. Hay nuevos horarios, nuevos espacios y nuevas formas de cuidar. Al principio puede sentirse como un movimiento grande, y está bien sentirlo así.
+
+Si ya tenés un hijo, él también va a tener su propio camino para adaptarse. Cada niño necesita su tiempo, su rutina y mucha paciencia. Prepararlo de a poco, con calma y con repetición, ayuda a que el cambio sea más suave.
+
+Hoy pensá en un gesto pequeño para tu familia: un abrazo, una frase amable, un ratito de juego.
+
+Las familias no se hacen grandes solo con la llegada de alguien: se hacen grandes con los gestos de cada día.`},
+{id:'l6',k:'Carta al bebé',t:'Cuando nazcas',x:`Bebé, cuando nazcas, el mundo te va a parecer muy grande. Habrá luces, voces y sonidos nuevos. Quizás llores, y está bien.
+
+Pero ahí vas a escuchar una voz que ya conocés: la mía. Vas a sentir mi abrazo, mi calor y el ritmo de mi corazón, ese que escuchaste todo este tiempo.
+
+Y vas a saber que no llegaste a un lugar extraño, sino a un lugar que te estaba esperando.
+
+Mientras tanto, seguí creciendo tranquilo. Yo te sigo leyendo, te sigo cantando y te sigo cuidando. Nos vemos pronto.`},
+{id:'c7',k:'Cuento',t:'El zorrito y la linterna',x:`Un zorrito tenía miedo a la oscuridad. Cada noche pedía a su mamá: —Deja la luz encendida.
+
+Un día, su abuelo le regaló una linterna pequeña. —Cuando tengas miedo, enciéndela —dijo.
+
+Esa noche, el zorrito la encendió y vio que su cuarto era el mismo de siempre: su cama, su manta, su peluche. Lo único que había cambiado era la luz.
+
+Se rió bajito. Apagó la linterna y escuchó los sonidos de la noche: el grillo, el viento, el reloj. Eran amigos que no había notado.
+
+Desde entonces, el zorrito durmió tranquilo, sabiendo que la oscuridad no es mala, solo es un cuarto sin luz.`},
+{id:'r7',k:'Reflexión',t:'Gracias, cuerpo',x:`Tu cuerpo está haciendo algo extraordinario: está construyendo una vida. Y lo hace sin que se lo pidas, sin horarios y sin descanso.
+
+Hoy te invito a agradecerle. Pasá la mano por tu panza y decile: «Gracias por cuidarnos». Gracias por cada latido, por cada respiración y por cada cambio.
+
+Es posible que haya días en que te duela la espalda, te canses o no te reconozcas. Aun así, tu cuerpo sigue trabajando por vos y por tu bebé.
+
+Tratalo con cariño: descansá cuando lo pida, alimentalo bien y hablale con ternura. Un cuerpo agradecido se siente más tranquilo.`},
+{id:'c8',k:'Cuento',t:'La semilla que esperaba',x:`Una semillita dormía bajo la tierra. —¿Cuándo voy a crecer? —preguntaba.
+
+La lombriz, que pasaba por ahí, le respondió: —Todavía no es tu momento.
+
+La semillita esperó. Llegó la lluvia y se mojó. Llegó el sol y se calentó. Poco a poco, algo se movió dentro de ella: una raíz chiquita que se estiraba hacia abajo y un brotecito hacia arriba.
+
+Un día, el brotecito asomó la cabeza y vio el cielo. —¡Qué grande es el mundo! —dijo.
+
+Y entendió que no había estado dormida, sino preparándose. Todo ese tiempo, la espera había sido parte de su crecimiento.`},
+{id:'c9',k:'Cuento',t:'Nico y su rincón tranquilo',x:`Nico tenía un lugar favorito en su casa: un rincón tranquilo con almohadones y su manta azul. Cuando había mucho ruido, se sentaba ahí y respiraba despacio.
+
+Un día, la familia le contó que iba a llegar un bebé. —¿Va a llorar? —preguntó Nico.
+—A veces —dijo papá—. Pero siempre vas a tener tu rincón.
+
+Cuando el bebé llegó, hubo días con mucho ruido. Nico se iba a su rincón, descansaba y volvía cuando se sentía listo. Poco a poco, se acostumbró a mirar al bebé desde lejos, después de cerca, y un día le tocó la manito.
+
+El bebé le agarró el dedo. Nico sonrió. Había descubierto que su rincón seguía ahí, y que ahora tenía a alguien más para querer a su manera.`},
+{id:'c10',k:'Cuento',t:'El gato que contaba estrellas',x:`Un gato negro se subía al techo cada noche a contar estrellas. —Una, dos, tres... —susurraba.
+
+Pero siempre se quedaba dormido antes de terminar. Una noche, una estrella fugaz le guiñó el ojo. —¿Por qué las cuentas? —preguntó.
+—Para no sentirme solo —dijo el gato.
+—Pero si estamos todas aquí contigo. No tienes que contarnos: solo mirarnos.
+
+El gato se acurrucó y miró el cielo sin contar. Sintió que las estrellas lo cuidaban, y que la noche era grande pero amable.
+
+Con un bostezo largo, cerró los ojos. Y mientras dormía, el cielo siguió brillando, para que él no estuviera nunca solo.`}
+];
+const LCATS=['Cuento','Reflexión','Carta al bebé','Fe','Poema','Mi lectura'];
+const parseN=t=>t.trim().split('\n').map(l=>{const[a,b,c]=l.split('|');return{n:a.trim(),m:b.trim(),v:+c}});
+const NOMS={
+'Niña':parseN(`Abigail|Alegría del padre|2
+Adela|Noble|2
+Adelina|Noble|2
+Adriana|De la ciudad de Adria|1
+Agustina|Venerable, majestuosa|2
+Águeda|Buena|3
+Alba|Amanecer, blanca|1
+Alejandra|Defensora de la humanidad|1
+Alexa|Defensora (forma corta de Alejandra)|2
+Alicia|De noble linaje|1
+Alina|Noble|2
+Alondra|Ave cantora|2
+Ámbar|Resina fósil dorada|2
+Amanda|Digna de ser amada|1
+Amelia|Trabajadora, laboriosa|1
+Amparo|Protección, refugio|2
+Ana|Llena de gracia|1
+Anabel|Gracia y belleza|1
+Anahí|Flor del ceibo (guaraní)|3
+Andrea|Valiente, fuerte|1
+Ángela|Mensajera|1
+Angélica|Como un ángel|1
+Antonella|Forma italiana de Antonia|1
+Antonia|Inestimable, digna de elogio|2
+Araceli|Altar del cielo|2
+Ariadna|Muy santa|2
+Ariana|Muy pura, muy santa|2
+Ariela|Leona de Dios|3
+Aurora|Amanecer|1
+Azucena|Flor blanca, lirio|2
+Bárbara|Extranjera|2
+Beatriz|La que hace feliz|1
+Belén|Casa del pan|1
+Berenice|Portadora de victoria|3
+Bernardita|Fuerte como un oso|3
+Bianca|Blanca|2
+Blanca|Blanca, pura|1
+Brígida|Fuerte, elevada|3
+Brisa|Viento suave|2
+Bruna|Morena|3
+Camila|Servidora del templo|1
+Candela|Luz, vela|2
+Carla|Mujer libre|1
+Karla|Mujer libre|2
+Carmen|Jardín del monte Carmelo|1
+Carolina|Mujer libre y fuerte|1
+Catalina|Pura|1
+Cecilia|Patrona de la música (origen latino)|2
+Celeste|Del cielo|1
+Celia|Celestial|2
+Cielo|Cielo|2
+Clara|Brillante, clara|1
+Clementina|Clemente, bondadosa|3
+Claudia|De la familia Claudia|1
+Consuelo|Consuelo, alivio|2
+Constanza|Constante, firme|2
+Cora|Doncella|3
+Cristina|Seguidora de Cristo|1
+Dafne|Laurel|2
+Daniela|Dios es mi juez|1
+Débora|Abeja|2
+Delfina|Delfín, de Delfos|2
+Diana|Divina, luminosa|1
+Dolores|Dolor (en honor a la Virgen)|2
+Dora|Regalo|3
+Dulce|Dulce|1
+Edith|Próspera en la lucha|3
+Elena|Antorcha, luz|1
+Eliana|Dios ha respondido|2
+Elisa|Mi Dios es juramento|2
+Elizabeth|Mi Dios es juramento|1
+Elsa|Forma corta de Elisabet|2
+Emilia|Afable, trabajadora|1
+Emma|Universal, entera|1
+Esmeralda|Piedra preciosa verde|2
+Esperanza|Esperanza|2
+Ester|Estrella|1
+Estefanía|Coronada|2
+Estela|Estrella|2
+Eugenia|Bien nacida|3
+Eulalia|Bien hablada|3
+Eva|Vida|1
+Fabiola|De la familia Fabia|2
+Fátima|Nombre árabe de la hija del profeta Mahoma|2
+Felicia|Feliz, afortunada|2
+Fernanda|Valiente, audaz|1
+Fiorella|Florecita (italiano)|3
+Flor|Flor|1
+Florencia|Floreciente|1
+Francisca|Libre|1
+Gabriela|Fortaleza de Dios|1
+Gala|Elegancia|2
+Gema|Piedra preciosa|2
+Georgina|Agricultora|3
+Gisela|Promesa|3
+Gloria|Fama, honor|1
+Graciela|Llena de gracia|1
+Guadalupe|Río de lobos (árabe)|2
+Heidi|De noble linaje|3
+Hilda|Batalla|3
+Illari|Amanecer, resplandor (quechua)|3
+Ingrid|Hermosa|3
+Irene|Paz|1
+Iris|Arco iris|2
+Irma|Entera, universal|2
+Isabel|Mi Dios es juramento|1
+Isabella|Mi Dios es juramento|1
+Isadora|Regalo de Isis|3
+Ivana|Dios es misericordioso|2
+Jacqueline|Forma femenina francesa de Jacobo|3
+Jade|Piedra preciosa|2
+Jazmín|Flor aromática|2
+Jimena|Que Dios escucha|2
+Josefina|Que Dios aumente|2
+Juana|Dios es misericordioso|1
+Judith|Alabada|2
+Julia|Joven|1
+Juliana|Joven, de la familia Julia|2
+Julieta|Joven|1
+Karen|Pura|2
+Karina|Pura|2
+Kiara|Luminosa (variante de Clara)|2
+Killa|Luna (quechua)|3
+Laura|Laurel|1
+Lea|Esposa de Jacob en la Biblia|3
+Leticia|Alegría|2
+Lidia|Natural de Lidia|2
+Lilian|Lirio|2
+Liliana|Lirio|1
+Liz|Forma corta de Elizabeth|2
+Lola|Forma cariñosa de Dolores|2
+Lorena|De Lorena (Francia)|2
+Lourdes|De la ciudad de Lourdes|2
+Lucía|Luz|1
+Luciana|Luz|1
+Lucrecia|Ganancia, riqueza|3
+Luisa|Guerrera famosa|1
+Luna|Luna|1
+Luz|Luz|1
+Magdalena|De Magdala|2
+Maite|Amada (vasco)|2
+Manuela|Dios con nosotros|2
+Mara|Amarga|3
+Marcela|Dedicada a Marte|2
+Margarita|Perla|1
+María|Amada, elegida|1
+Mariana|María y Ana|1
+Maribel|María hermosa|2
+Marina|Del mar|1
+Marta|Señora, ama de casa|1
+Martina|Dedicada a Marte|1
+Melissa|Abeja|2
+Mercedes|Misericordias, gracia|2
+Micaela|¿Quién como Dios?|2
+Milagros|Milagros|2
+Mía|Forma de María|2
+Miranda|Digna de admirar|2
+Mireya|Admirable|3
+Mónica|Única, sola|2
+Montserrat|Monte aserrado|3
+Nadia|Esperanza|2
+Natalia|Nacimiento, Navidad|1
+Nayeli|Te quiero (zapoteco)|3
+Nayra|Ojo (quechua y aymara)|3
+Nicole|Pueblo victorioso|2
+Nieves|Nieve|3
+Noelia|Navidad|2
+Noemí|Dulzura, placer|2
+Nora|Honor|2
+Ñusta|Princesa (quechua)|3
+Ofelia|Ayuda|3
+Olga|Santa|3
+Olivia|Olivo, paz|1
+Paloma|Paloma|2
+Pamela|Toda dulzura (griego)|3
+Paola|Pequeña|1
+Patricia|De noble familia|1
+Paula|Pequeña|1
+Pía|Piadosa|3
+Pilar|Columna|2
+Priscila|Antigua, venerable|3
+Rafaela|Dios ha sanado|2
+Ramona|Protectora sabia|3
+Raquel|Oveja|2
+Rebeca|Esposa de Isaac en la Biblia|2
+Regina|Reina|2
+Renata|Renacida|2
+Rita|Perla|2
+Rocío|Gotas de agua de la mañana|1
+Romina|Romana|2
+Rosa|Rosa|1
+Rosario|Corona de rosas|2
+Ruth|Compañera fiel|2
+Salomé|Paz|3
+Sandra|Defensora de la humanidad|1
+Sara|Princesa|1
+Sarai|Mi princesa|3
+Selena|Luna|3
+Silvia|De la selva|2
+Simona|Que ha sido escuchada|3
+Sofía|Sabiduría|1
+Soledad|Soledad|2
+Sonia|Sabia|2
+Sumaq|Hermosa (quechua)|3
+Susana|Lirio|2
+Tamara|Palmera|3
+Tania|Forma de Tatiana|2
+Teresa|Nombre griego de significado discutido|2
+Trinidad|Trinidad|2
+Úrsula|Osita|3
+Uriela|Dios es mi luz|3
+Valentina|Valiente, sana|1
+Valeria|Fuerte, valiente|1
+Vanessa|Mariposa (griego)|2
+Vera|Fe, verdad|3
+Verónica|Portadora de victoria|2
+Victoria|Victoria|1
+Violeta|Violeta|2
+Virginia|Pura, virgen|2
+Vivian|Viva|2
+Wara|Estrella (quechua)|3
+Wayra|Viento (quechua)|3
+Ximena|Que Dios escucha|2
+Yamila|Bella (árabe)|3
+Yasmín|Jazmín|2
+Yolanda|Flor de violeta|2
+Zaida|Afortunada (árabe)|3
+Zoe|Vida|1`),
+'Niño':parseN(`Aarón|Hermano de Moisés en la Biblia|2
+Abdiel|Siervo de Dios|3
+Abel|Aliento, soplo|2
+Abraham|Padre de multitudes|2
+Adán|Hombre de la tierra|2
+Adolfo|Lobo noble|3
+Adrián|De la ciudad de Adria|1
+Agustín|Venerable|1
+Alberto|Noble y brillante|1
+Alejandro|Defensor de la humanidad|1
+Alexis|Defensor|2
+Alfredo|Consejero sabio|2
+Alonso|Noble y dispuesto|2
+Álvaro|Guardián|2
+Amadeo|Que ama a Dios|3
+Amaru|Serpiente sabia (quechua)|3
+Andrés|Valiente, viril|1
+Ángel|Mensajero|1
+Anthony|Inestimable|2
+Antonio|Inestimable|1
+Ariel|León de Dios|2
+Armando|Hombre de guerra|2
+Arturo|Rey legendario, significado discutido|2
+Augusto|Venerable, majestuoso|2
+Axel|Padre de la paz|3
+Baltazar|Dios protege al rey|3
+Bastián|Forma corta de Sebastián|1
+Bautista|El que bautiza|3
+Benjamín|Hijo predilecto|1
+Bernardo|Fuerte como un oso|2
+Bruno|Moreno, de coraza|2
+Camilo|Servidor del templo|2
+Carlos|Hombre libre|1
+César|Emperador|2
+Claudio|De la familia Claudia|2
+Cristian|Seguidor de Cristo|1
+Cristóbal|Portador de Cristo|2
+Dante|Perseverante, resistente|2
+Daniel|Dios es mi juez|1
+Darío|El que posee riqueza|3
+David|Amado|1
+Diego|Instruido|1
+Domingo|Del Señor|2
+Dylan|Hijo del mar|2
+Edgar|Lanza afortunada|3
+Eduardo|Guardián de la riqueza|1
+Efraín|Fructífero|3
+Elián|Dios ha respondido|3
+Elías|Mi Dios es Yahvé|2
+Eliseo|Dios es salvación|3
+Emanuel|Dios con nosotros|1
+Emiliano|Trabajador|2
+Emilio|Rival, trabajador|2
+Enrique|Señor de la casa|1
+Enzo|Señor de la casa|2
+Erick|Gobernante eterno|2
+Ernesto|Luchador serio|2
+Esaú|Peludo|3
+Esteban|Coronado|2
+Eugenio|Bien nacido|3
+Ezequiel|Dios fortalece|2
+Fabián|De la familia Fabia|2
+Fabricio|Artesano|3
+Facundo|Elocuente|3
+Federico|Príncipe pacífico|2
+Felipe|Amante de los caballos|1
+Félix|Feliz|2
+Fernando|Audaz, valiente|1
+Francisco|Libre|1
+Gabriel|Fortaleza de Dios|1
+Gael|Generoso|2
+Gamaliel|Recompensa de Dios|3
+Gaspar|Tesorero|3
+Genaro|Consagrado a Jano|3
+Gerardo|Lanza fuerte|3
+Germán|Hermano|2
+Gerson|Extranjero|3
+Gilberto|Brillante promesa|3
+Gonzalo|Guerrero preparado|2
+Gregorio|Vigilante|2
+Guillermo|Protector decidido|1
+Héctor|El que sostiene|2
+Hernán|Audaz, viajero|3
+Hernando|Audaz|3
+Hugo|Inteligente|2
+Humberto|Gigante brillante|3
+Ian|Forma escocesa de Juan|2
+Ignacio|Fogoso|2
+Iker|Mensajero (vasco)|2
+Illari|Amanecer, resplandor (quechua)|3
+Inti|Sol (quechua)|3
+Isaac|Risa|2
+Isaías|Dios es salvación|2
+Ismael|Dios escucha|3
+Israel|El que lucha con Dios|2
+Iván|Dios es misericordioso|2
+Jaime|Forma de Santiago|2
+Javier|Casa nueva|2
+Jeremías|Dios exalta|3
+Jerónimo|Nombre sagrado|3
+Jesús|Dios salva|1
+Joaquín|Dios establecerá|2
+Joel|Yahvé es Dios|2
+Jonás|Paloma|3
+Jonatán|Don de Dios|2
+Jorge|Agricultor|1
+José|Dios añadirá|1
+Josué|Dios es salvación|2
+Juan|Dios es misericordioso|1
+Julián|Joven|2
+Julio|Joven|2
+Justo|Justo|3
+Kevin|Gentil, amable|2
+Lautaro|Halcón veloz (mapuche)|3
+Lázaro|Dios ayuda|3
+Leandro|Hombre león|3
+Leonardo|León valiente|1
+León|León|2
+Leopoldo|Pueblo valiente|3
+Liam|Protector decidido (forma de Guillermo)|2
+Lionel|Pequeño león|3
+Lisandro|Liberador|3
+Lorenzo|Laureado|2
+Lucas|Luminoso|1
+Luciano|Luz|2
+Luis|Guerrero famoso|1
+Manuel|Dios con nosotros|1
+Marcelo|Dedicado a Marte|2
+Marcos|Dedicado a Marte|1
+Mario|Varón|2
+Martín|Dedicado a Marte|1
+Mateo|Don de Dios|1
+Matías|Don de Dios|1
+Mauricio|Moreno|1
+Mauro|Moreno|3
+Maximiliano|El más grande|2
+Miguel|¿Quién como Dios?|1
+Moisés|Salvado de las aguas|2
+Nahuel|Jaguar (mapuche)|3
+Natanael|Don de Dios|3
+Nehemías|Dios consuela|3
+Nelson|Campeón|3
+Nicolás|Victorioso del pueblo|1
+Noé|Descanso|2
+Octavio|Octavo|3
+Oliver|Olivo|2
+Orlando|Fama de la tierra|3
+Óscar|Lanza divina|2
+Oswaldo|Poder divino|3
+Pablo|Pequeño|1
+Pascual|De Pascua|3
+Patricio|Noble|2
+Pedro|Piedra|1
+Rafael|Dios ha sanado|1
+Ramiro|Consejero ilustre|3
+Ramón|Protector sabio|2
+Raúl|Lobo sabio|2
+Renato|Renacido|3
+Ricardo|Poderoso en la lucha|1
+Roberto|Fama brillante|1
+Rodrigo|Rico en gloria|1
+Rolando|Fama de la tierra|3
+Rómulo|De Roma|3
+Rubén|Mirad, un hijo|3
+Rumi|Piedra (quechua)|3
+Salomón|Pacífico|3
+Salvador|Que salva|2
+Samuel|Dios ha escuchado|1
+Santiago|Santo Jacobo|1
+Santino|Santo|2
+Saúl|Pedido a Dios|3
+Sebastián|Venerable|1
+Sergio|Guardián|2
+Simón|Dios ha escuchado|2
+Tadeo|Corazón valiente|3
+Teo|Forma corta de Teodoro|2
+Teodoro|Regalo de Dios|2
+Thiago|Forma de Santiago|1
+Tobías|Dios es bueno|3
+Tomás|Gemelo|1
+Ulises|Héroe de la Odisea|3
+Uriel|Dios es mi luz|3
+Valentín|Valiente|2
+Vicente|Vencedor|2
+Víctor|Vencedor|1
+Walter|Jefe del ejército|3
+Wayra|Viento (quechua)|3
+Wilfredo|Desea la paz|3
+Xavier|Casa nueva|2
+Yago|Forma de Santiago|3
+Yair|Dios ilumina|3
+Zacarías|Dios recuerda|3`)};
+let DIC={s:'Niña',l:'',n:0,q:''};
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const dicList=()=>{const q=norm(DIC.q.trim());const l=NOMS[DIC.s].filter(x=>(!DIC.l||norm(x.n)[0].toUpperCase()===DIC.l)&&(!DIC.n||x.v===DIC.n)&&(!q||norm(x.n).includes(q)||norm(x.m).includes(q))).sort((a,b)=>a.n.localeCompare(b.n,'es'));
+ const mine=new Set(S.nombres.filter(x=>x.sexo===DIC.s).map(x=>norm(x.nombre)));
+ return `<p class="mut">${l.length} nombres</p>`+(l.length?l.map(x=>`<div class="card" style="padding:12px"><b style="font-size:17px">${esc(x.n)}</b> <span class="mut">· ${['','muy usado','poco común','raro'][x.v]}</span><br>${esc(x.m)}<div class="row">${mine.has(norm(x.n))?'<span class="mut">✓ Ya está en tu lista</span>':`<button class="btn s" data-act="addn" data-n="${esc(x.n)}" data-m="${esc(x.m)}">＋ Agregar a mis nombres</button>`}</div></div>`).join(''):'<p class="mut">No hay nombres con ese filtro.</p>')};
 const AREAP=['Salud y controles','Papeles y trámites','Compras del bebé','Casa y preparativos','Hijo mayor','Matrimonio','Trabajo y economía','Espiritual','Otro'];
 const F={
  diario:(id,cat)=>item('diario',id,'Informe',[['fecha','Fecha','date'],['cat','Tema','sel',CATD],['animo','¿Cómo estamos?','sel',ANIMO],['titulo','Título'],['texto','Lo que pasó','area'],['nuevas','Agregar fotos','fotos']],{fecha:hoy(),cat:cat||'Emocional'},(o,c)=>{if(!o.texto&&!o.titulo&&!o.nuevas.length){toast('Escribí algo primero');return false}o.imgs=[...(c?.imgs||[]),...o.nuevas];delete o.nuevas;o.fecha=o.fecha||hoy()}),
@@ -228,6 +943,7 @@ const F={
  pregunta:id=>item('preguntas',id,'Pregunta para la ginecóloga',[['texto','Pregunta','area'],['resp','Respuesta','area'],['imgs','Fotos','fotos']],{},o=>!!o.texto),
  nombre:id=>item('nombres',id,'Nombre para el bebé',[['nombre','Nombre'],['sexo','Para','sel',['Niña','Niño','Cualquiera']],['significado','Significado'],['gusta','¿A quién le gusta?','sel',['A los dos','A mamá','A papá','Por pensar']],['imgs','Fotos','fotos']],{},o=>!!o.nombre),
  gasto:id=>item('gastos',id,'Gasto',[['concepto','Concepto'],['monto','Monto (Bs)','number'],['fecha','Fecha','date'],['imgs','Fotos','fotos']],{fecha:hoy()},o=>!!o.concepto),
+ lect:id=>item('misLect',id,'Mi lectura',[['titulo','Título'],['cat','Tipo','sel',LCATS],['texto','Texto (o dónde leerlo: libro, página, enlace)','area'],['imgs','Fotos','fotos']],{cat:'Mi lectura'},o=>{if(!o.titulo||!o.texto){toast('Falta el título o el texto');return false}}),
  pend:id=>item('pend',id,'Pendiente',[['texto','¿Qué hay que hacer?','area'],['area','Área','sel',AREAP],['fecha','Para cuándo (opcional)','date'],['imgs','Fotos','fotos']],{area:AREAP[0]},(o,c)=>{if(!o.texto){toast('Escribí el pendiente');return false}if(!c){o.hecho=false;o.fechaHecho=''}}),
  pan:id=>{const c=S.pancita.find(x=>x.id===id);const fl=[['fecha','Fecha','date'],['nota','Nota (opcional)']];if(!c)fl.push(['imgs','Foto','fotos']);
   form('Foto de pancita',fl,c||{fecha:hoy()},o=>{o.fecha=o.fecha||hoy();if(c)return Object.assign(c,o);if(!o.imgs.length){toast('Tomá o elegí una foto');return false}o.imgs.forEach(src=>S.pancita.push({id:uid(),fecha:o.fecha,nota:o.nota,src}))},c&&(()=>S.pancita=S.pancita.filter(x=>x.id!==id)))},
@@ -254,7 +970,10 @@ const fotos=a=>a.length?`<div class="photos">${a.map(([src,k])=>`<img src="${esc
 
 /* todo lo que tenga fecha se ve en la Agenda */
 const dn=f=>{const n=Math.round((day(f)-day(S.cfg.pan0))/864e5)+1;return (n>=1?'Día '+n+' · ':'')+txtSem(f)};
-function auto(f){const r=[];
+const lecAll=()=>[...LECT,...S.misLect.map(x=>({id:x.id,t:x.titulo,k:x.cat||'Mi lectura',x:x.texto,mia:1,imgs:x.imgs}))];
+const lecHoy=()=>LECT[dias()%LECT.length];
+function auto(f){const r=[];const _d=xdia(f);if(_d.agua||_d.sueno||_d.animo||_d.mov)r.push({i:'🌤️',t:'Mi día',s:[_d.agua&&'💧 '+_d.agua+' vasos',_d.sueno&&'😴 '+_d.sueno+' h',_d.mov&&'🚶‍♀️ '+_d.mov+' min',_d.animo].filter(Boolean).join(' · '),e:'<button class="btn s" data-go="dia">Abrir</button>'});Object.entries(AR().leido).filter(([,fd])=>fd===f).forEach(([id])=>{const a=ARTS.find(y=>y[0]===id);if(a)r.push({i:'📚',t:'Artículo leído: '+a[1],s:a[2],e:'<button class="btn s" data-go="art" data-a="'+id+'">Abrir</button>'})});
+ S.lect.log.filter(x=>x.f===f).forEach(x=>r.push({i:'📖',t:'Lectura: '+(lecAll().find(y=>y.id===x.id)?.t||'lectura'),s:'',e:'<button class="btn s" data-go="lectura" data-a="'+esc(x.id)+'">Abrir</button>'}));
  S.pancita.filter(x=>x.fecha===f).forEach(x=>r.push({i:'🤰',t:'Pancita · '+dn(f),s:x.nota,e:'<button class="btn s" data-act="edit" data-f="pan" data-id="'+esc(x.id)+'">Abrir</button>',im:[x.src]}));
  S.pend.filter(x=>x.hecho&&x.fechaHecho===f).forEach(x=>r.push({i:'✅',t:'Cumplido: '+x.texto,s:x.area,e:'<button class="btn s" data-go="pend">Ver pendientes</button>',im:(x.imgs||[]).slice(0,3)}));
  S.pend.filter(x=>!x.hecho&&x.fecha===f).forEach(x=>r.push({i:'📌',t:'Pendiente: '+x.texto,s:x.area,e:'<button class="btn s" data-go="pend">Ver pendientes</button>'}));
@@ -270,9 +989,10 @@ inicio(){const d=Math.max(0,dias()),n=Math.floor(d/7),w=info(n),f=fpp(),falta=Ma
  const nom=[S.cfg.mama,S.cfg.papa].filter(Boolean).map(esc).join(' y ');
  return ['Embarazo 🍼',card('',`<div class="mut">${nom?'¡Hola, '+nom+'!':'¡Felicidades, van a ser papás!'}</div><img class="logo" src="${LOGO}" alt="Logo de Embarazo"><div class="big">${txtSem()}</div><p>${esc(S.cfg.bebe||'El bebé')} es como <b>${w[2]}</b> ${w[1]}</p><div class="bar"><i style="width:${Math.min(100,d/2.8)}%"></i></div><p class="mut">Trimestre ${tri(n)} · Faltan ${falta} días<br>Fecha probable: <b>${nice(f)}</b> (la doctora puede ajustarla)</p><button class="btn" data-go="semana" data-a="${Math.min(41,Math.max(4,n))}">Ver mi guía de esta semana</button>`,'hero')
  +`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button>`
- +`<div class="grid">${[['diario','📝','Informe'],['agenda','🗓️','Agenda'],['album','📷','Fotos'],['pancita','🤰','Pancita'],['pend','📝','Pendientes'],['ejercicios','🧘‍♀️','Ejercicios'],['comida','🥗','Alimentación'],['salud','🩺','Salud'],['hijo','🧩','Hijo mayor'],['papa','👨','Soy papá'],['listas','✅','Listas'],['enlaces','🔗','Videos'],['contactos','📞','Contactos'],['nombres','🎀','Nombres'],['gastos','💰','Gastos'],['preguntas','❓','Preguntas'],['hitos','🌟','Momentos'],['mas','➕','Más']].map(([p,i,t])=>`<button class="tile" data-go="${p}"><span>${i}</span>${t}</button>`).join('')}</div>`
- +card('📸 Pancita de hoy',S.pancita.some(x=>x.fecha===hoy())?`<p>✅ Ya tienen la foto de hoy (${dn(hoy())}).</p><button class="btn s" data-go="pancita">Ver cómo crece</button>`:`<p>Todavía no hay foto de hoy.</p><div class="row"><button class="btn" data-act="new" data-f="pan">📸 Tomar foto</button><button class="btn s" data-go="pancita">Ver cómo crece</button></div>`)
+ +`<div class="grid">${[['diario','📝','Informe'],['agenda','🗓️','Agenda'],['album','📷','Fotos'],['pancita','🤰','Pancita'],['pend','📝','Pendientes'],['lectura','📖','Lectura'],['semanas','🌱','Semanas'],['bebe3d','🧬','Bebé 3D'],['arts','📚','Artículos'],['peso','⚖️','Mi peso'],['dia','💧','Mi día'],['ruta','🩺','Controles'],['consejos','💡','Consejos'],['ejercicios','🧘‍♀️','Ejercicios'],['comida','🥗','Alimentación'],['salud','🩺','Salud'],['hijo','🧩','Hijo mayor'],['papa','👨','Soy papá'],['listas','✅','Listas'],['enlaces','🔗','Videos'],['contactos','📞','Contactos'],['nombres','🎀','Nombres'],['gastos','💰','Gastos'],['preguntas','❓','Preguntas'],['hitos','🌟','Momentos'],['mas','➕','Más']].map(([p,i,t])=>`<button class="tile" data-go="${p}"><span>${i}</span>${t}</button>`).join('')}</div>`
+ +homeX()+card('📸 Pancita de hoy',S.pancita.some(x=>x.fecha===hoy())?`<p>✅ Ya tienen la foto de hoy (${dn(hoy())}).</p><button class="btn s" data-go="pancita">Ver cómo crece</button>`:`<p>Todavía no hay foto de hoy.</p><div class="row"><button class="btn" data-act="new" data-f="pan">📸 Tomar foto</button><button class="btn s" data-go="pancita">Ver cómo crece</button></div>`)
  +card('📝 Pendientes',(()=>{const t=S.pend.filter(x=>!x.hecho).sort((x,y)=>(x.fecha||'9999').localeCompare(y.fecha||'9999')).slice(0,3);return (t.length?t.map(x=>`<p>• ${esc(x.texto)} <span class="mut">${esc(x.area)}</span></p>`).join(''):'<p class="mut">Nada pendiente 🎉</p>')+'<div class="row"><button class="btn" data-act="new" data-f="pend">＋ Anotar</button><button class="btn s" data-go="pend">Ver todos</button></div>'})())
+ +card('📖 Lectura de hoy',`<p><b>${esc(lecHoy().t)}</b><br><span class="mut">${esc(lecHoy().k)}</span></p>${S.lect.log.some(x=>x.f===hoy())?'<p>✅ Hoy ya le leyeron al bebé</p>':''}<button class="btn" data-go="lectura">📖 Leer ahora</button>`)
  +card('💛 Para vos, papá, esta semana',`<p>${w[5]}</p>`)
  +card('💊 Hoy',S.meds.length?S.meds.map(m=>`<label class="ck"><input type="checkbox" data-toma="${esc(m.id)}" ${(S.tomas[hoy()]||[]).includes(m.id)?'checked':''}><span>${esc(m.nombre)} ${esc(m.dosis)} ${esc(m.hora)}</span></label>`).join(''):`<p class="mut">Agreguen las vitaminas que indique la doctora.</p><button class="btn s" data-act="new" data-f="med">＋ Agregar</button>`)
  +card('📅 Próximo',prox.length?prox.map(e=>`<p>${ICO[e.tipo]||'📌'} <b>${esc(e.titulo)}</b><br><span class="mut">${nice(e.fecha)} ${esc(e.hora)}${e.lugar?' · 📍 '+esc(e.lugar):''}</span></p>`).join(''):'<p class="mut">Nada agendado todavía.</p>')]},
@@ -280,7 +1000,7 @@ inicio(){const d=Math.max(0,dias()),n=Math.floor(d/7),w=info(n),f=fpp(),falta=Ma
 semanas(){const n=semDe();return ['Semana a semana',`<div class="grid">${W.map(w=>`<button class="tile" data-go="semana" data-a="${w[0]}" ${w[0]===n?'style="outline:3px solid var(--acc)"':''}><span>${w[1]}</span>Sem ${w[0]}</button>`).join('')}</div>`]},
 semana(a){const w=info(+a),n=w[0];return ['Semana '+n,
  `<div class="row" style="margin:0 0 10px">${n>4?`<button class="btn s" data-go="semana" data-a="${n-1}">‹ Sem ${n-1}</button>`:''}${n<41?`<button class="btn s" data-go="semana" data-a="${n+1}">Sem ${n+1} ›</button>`:''}</div>`
- +card('',`<div class="emo">${w[1]}</div><p>Tamaño aproximado: <b>${w[2]}</b> · Trimestre ${tri(n)}</p>`,'hero')
+ +card('',`<div class="emo">${w[1]}</div><p>Tamaño aproximado: <b>${w[2]}</b> · Trimestre ${tri(n)}</p><button class="btn s" data-go="bebe3d" data-a="${n}">🧬 Ver en 3D</button>`,'hero')
  +`<div class="cols">`+card('👶 Qué pasa con el bebé',`<p>${w[3]}</p>`)+card('🤰 Qué puede sentir ella',`<p>${w[4]}</p><p class="mut">Cada embarazo es distinto.</p>`)
  +card('💞 Qué hacer con tu esposa',ck('s'+n+'a',w[5]))+card('🔭 Para la próxima semana',ck('s'+n+'b',w[6]))
  +card('🧩 Con '+hijo(),`<p>${DANTE[n%DANTE.length][0]}: ${DANTE[n%DANTE.length][1]}</p>`)
@@ -310,6 +1030,16 @@ pancita(a){const l=[...S.pancita].sort((x,y)=>x.fecha.localeCompare(y.fecha));co
  +(l.length?card('Todas las fotos',`<div class="photos">${[...l].reverse().map(x=>`<div><img src="${esc(x.src)}" data-act="ver" data-k="p:${esc(x.id)}" alt="foto"><div class="mut" style="font-size:11px;text-align:center">${esc(dn(x.fecha).split(' · ')[0])}<br>${esc(x.fecha)}</div></div>`).join('')}</div>`):vacio('Empiecen hoy: será el Día 1.'))
  +card('💡 Para que se compare bien',lis(['Pegada a la pared, de perfil (de lado)','Misma hora, por ejemplo al despertar','Misma ropa ajustada o sin ropa suelta','Celular a la altura del ombligo, siempre en el mismo lugar','Misma luz y mismos pies marcados en el piso']))]},
 
+lectura(a){const L=lecAll(),r=L.find(x=>x.id===a)||lecHoy(),hecho=S.lect.log.some(x=>x.f===hoy()&&x.id===r.id),fav=S.lect.fav[r.id],dd=new Set(S.lect.log.map(x=>x.f)).size,min=Math.max(1,Math.round(r.x.split(/\s+/).length/120));
+ return ['Lectura 📖',card('',`<p class="mut">${esc(r.k)} · unos ${min} min en voz alta</p><h2 style="font-size:21px">${esc(r.t)}</h2><p style="white-space:pre-wrap;font-size:17px;line-height:1.8">${esc(r.x)}</p>${r.mia?gal('misLect',r)+'<div class="row">'+ed('lect',r.id)+'</div>':''}`)
+ +`<button class="btn w" data-act="leer" data-id="${esc(r.id)}">${hecho?'✅ Ya la leímos hoy (tocá para quitar)':'✅ Ya se la leímos al bebé'}</button><div class="row" style="margin:0 0 12px"><button class="btn s" data-act="fav" data-id="${esc(r.id)}">${fav?'⭐ Favorita':'☆ Favorita'}</button><button class="btn s" data-act="otra">🔀 Otra lectura</button><button class="btn s" data-go="lecturas">📚 Ver todas</button></div>`
+ +card('📈 Su hábito de lectura',`<p>Llevan <b>${dd}</b> ${dd===1?'día':'días'} leyendo y <b>${S.lect.log.length}</b> ${S.lect.log.length===1?'lectura':'lecturas'}.</p>`)
+ +card('💡 Cómo leerle al bebé',lis(['Leé en voz alta, despacio y con tono suave: 5 a 10 minutos alcanzan','Mejor a la misma hora cada día, por ejemplo antes de dormir','Los oídos del bebé se forman hacia la semana 18 y desde la 24 a 25 ya responde a los sonidos; leer desde ahora crea el hábito','Papá y el hermano mayor también pueden leer: así reconocerá todas las voces de casa','No importa que no entienda: lo que recibe es tu voz, el ritmo y la calma']))]},
+
+lecturas(a){const L=lecAll().filter(x=>!a||x.k===a);
+ return ['Todas las lecturas',add('lect','Agregar mi lectura')+chips(LCATS,a,'lecturas')+L.map(x=>{const n=S.lect.log.filter(y=>y.id===x.id).length;return card(esc(x.t),`<p class="mut">${esc(x.k)}${n?' · leída '+n+(n===1?' vez':' veces'):''}${S.lect.fav[x.id]?' · ⭐':''}</p><button class="btn s" data-go="lectura" data-a="${esc(x.id)}">Leer</button>`)}).join('')
+ +card('🔎 Para buscar más',lis(['Cuentos de Hans Christian Andersen, de los hermanos Grimm y de Perrault','Fábulas de Esopo: son cortas y con enseñanza','Rondas y poemas de Gabriela Mistral para niños','Poemas de Rubén Darío','Los Salmos, leídos en voz alta (por ejemplo el 23, el 91 y el 139)','Cuentos cortos de la biblioteca o librería de su barrio']))]},
+
 pend(a){const P=S.pend.filter(x=>!a||x.area===a);const todo=P.filter(x=>!x.hecho).sort((x,y)=>(x.fecha||'9999').localeCompare(y.fecha||'9999')),done=P.filter(x=>x.hecho).sort((x,y)=>y.fechaHecho.localeCompare(x.fechaHecho));
  const row=x=>`<label class="ck"><input type="checkbox" data-pend="${esc(x.id)}" ${x.hecho?'checked':''}><span>${esc(x.texto)}<br><small class="mut">${esc(x.area)}${x.fecha&&!x.hecho?' · para el '+nice(x.fecha)+(x.fecha<hoy()?' ⚠️ vencido':''):''}${x.hecho?' · cumplido el '+nice(x.fechaHecho):''}</small></span></label>${gal('pend',x)}<div class="row" style="margin:0 0 6px">${ed('pend',x.id)}</div>`;
  return ['Pendientes',add('pend','Nuevo pendiente',a)+chips(AREAP,a,'pend')
@@ -326,7 +1056,7 @@ comida(){return ['Alimentación',`<div class="cols">${Object.entries(COMIDA).map
 
 salud(){const m=[...S.medidas].sort((a,b)=>b.fecha.localeCompare(a.fecha));const k=S.patadas.filter(x=>x===hoy()).length;
  return ['Salud',`<button class="btn d w" data-go="alarma">🚨 Señales de alarma</button><button class="btn s w" data-go="preguntas">❓ Preguntas para la ginecóloga</button>`
- +card('⚖️ Peso, presión y síntomas',`<button class="btn" data-act="new" data-f="medida">＋ Registrar</button>`+m.map(x=>`<p style="margin-top:8px"><b>${nice(x.fecha)}</b> (${txtSem(x.fecha)})<br>${x.peso?esc(x.peso)+' kg · ':''}${x.pa?'PA '+esc(x.pa):''} ${esc(x.sintomas)}<br>${ed('medida',x.id)}</p>${gal('medidas',x)}`).join(''))
+ +card('⚖️ Peso, presión y síntomas',`<button class="btn" data-act="new" data-f="medida">＋ Registrar</button> <button class="btn s" data-go="peso">📈 Ver gráfico</button>`+m.map(x=>`<p style="margin-top:8px"><b>${nice(x.fecha)}</b> (${txtSem(x.fecha)})<br>${x.peso?esc(x.peso)+' kg · ':''}${x.pa?'PA '+esc(x.pa):''} ${esc(x.sintomas)}<br>${ed('medida',x.id)}</p>${gal('medidas',x)}`).join(''))
  +card('🦶 Pataditas (desde la semana 28)',`<div class="big">${k} hoy</div><div class="row"><button class="btn" data-act="patada">＋ Patadita</button><button class="btn s" data-act="menos">Deshacer</button></div><p class="mut">Si se mueve menos de lo habitual, consulten de inmediato, sin esperar a completar un número.</p>`)
  +card('⏱️ Contracciones',`<button class="btn" data-act="contr">${S.contr[0]&&!S.contr[0].fin?'⏹ Terminó':'▶ Empezó'}</button>${S.contr.slice(0,8).map((c,i)=>{const p=S.contr[i+1];return `<p>${new Date(c.ini).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'})} · ${c.fin?'duró '+Math.round((c.fin-c.ini)/1000)+' s':'en curso…'}${p?' · cada '+Math.round((c.ini-p.ini)/60000)+' min':''}</p>`}).join('')}${S.contr.length?'<button class="btn s" data-act="limpiar">Borrar registro</button>':''}<p class="mut">Orientación: cada 5 min, de 1 min, durante 1 hora, es momento de ir (antes si la doctora lo indicó, o antes de la semana 37).</p>`)]},
 
@@ -346,9 +1076,17 @@ enlaces(a){const l=S.enlaces.filter(x=>!a||x.cat===a);return ['Videos y enlaces'
 
 contactos(a){const L=S.contactos.filter(c=>!a||c.tipo===a);return ['Contactos',add('contacto','Nuevo contacto')+chips(CATC,a,'contactos')+(L.length?L.map(c=>{const t=String(c.tel).replace(/\D/g,'');return card(esc(c.nombre),`<p class="mut">${esc(c.tipo)} · ${esc(c.tel)}</p><p>${esc(c.nota)}</p>${c.dir?`<p>📍 ${esc(c.dir.length>60?c.dir.slice(0,57)+'…':c.dir)}</p>`:''}${gal('contactos',c)}<div class="row">${c.dir?lug({dir:c.dir}):''}${t?`<a class="btn" href="tel:${esc(c.tel)}">📞 Llamar</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${t.length===8?'591'+t:t}">💬 WhatsApp</a>`:''}${ed('contacto',c.id)}</div>`)}).join(''):vacio('Ginecóloga, clínica, ambulancia, laboratorio, familia, terapeutas.'))]},
 
-mas(){return ['Más',[['preguntas','❓ Preguntas para la ginecóloga'],['nombres','🎀 Nombres del bebé'],['gastos','💰 Gastos y presupuesto'],['hitos','🌟 Momentos especiales']].map(([p,t])=>`<button class="btn s w" data-go="${p}">${t}</button>`).join('')+`<button class="btn s w" data-act="new" data-f="ajustes">⚙️ Ajustes (nombres, fecha, color)</button>`
+mas(){return ['Más',[['preguntas','❓ Preguntas para la ginecóloga'],['nombres','🎀 Nombres del bebé'],['gastos','💰 Gastos y presupuesto'],['hitos','🌟 Momentos especiales']].map(([p,t])=>`<button class="btn s w" data-go="${p}">${t}</button>`).join('')+`<button class="btn s w" data-go="cuenta">☁️ Mi cuenta y copia en la nube</button><button class="btn s w" data-act="new" data-f="ajustes">⚙️ Ajustes (nombres, fecha, color)</button>`
  +card('💾 Copia de seguridad',`<p>Todo se guarda <b>solo en este celular</b>. Descarguen una copia seguido y guárdenla en Drive o WhatsApp. Esa copia también sirve para pasar los datos a otro celular (reemplaza lo que haya allí).</p><div class="row"><button class="btn" data-act="exportar">⬇️ Descargar copia</button><label class="btn s">⬆️ Restaurar<input type="file" id="imp" accept=".json,application/json" hidden></label></div>`)]},
-nombres(){return ['Nombres',add('nombre','Proponer nombre')+S.nombres.map(n=>card(esc(n.nombre),`<p class="mut">${esc(n.sexo)} · ${esc(n.gusta)}</p><p>${esc(n.significado)}</p>${gal('nombres',n)}${ed('nombre',n.id)}`)).join('')]},
+nombres(a){const L=S.nombres.filter(n=>!a||n.sexo===a);
+ const sec=(s,ic,t)=>{const l=L.filter(n=>n.sexo===s).sort((x,y)=>x.nombre.localeCompare(y.nombre,'es'));return l.length?`<h2 style="margin:10px 4px 6px">${ic} ${t} · ${l.length}</h2>`+l.map(n=>card(esc(n.nombre),`<p class="mut">${esc(n.gusta)}</p><p>${esc(n.significado)}</p>${gal('nombres',n)}${ed('nombre',n.id)}`)).join(''):''};
+ return ['Nombres',`<button class="btn w" data-go="dic">📖 Diccionario de nombres</button>`+add('nombre','Proponer un nombre')+chips(['Niña','Niño','Cualquiera'],a,'nombres')+sec('Niña','👧','Niñas')+sec('Niño','👦','Niños')+sec('Cualquiera','🌈','Cualquiera')+(L.length?'':vacio('Todavía no hay nombres. Agregá uno o mirá el diccionario.'))]},
+dic(){const Ls=[...new Set(NOMS[DIC.s].map(x=>norm(x.n)[0].toUpperCase()))].sort();
+ return ['Diccionario de nombres',`<div class="chips"><button class="chip ${DIC.s==='Niña'?'on':''}" data-act="dics" data-v="Niña">👧 Niñas</button><button class="chip ${DIC.s==='Niño'?'on':''}" data-act="dics" data-v="Niño">👦 Niños</button></div>`
+ +`<input class="inp" id="dicq" placeholder="🔎 Buscar nombre o significado" value="${esc(DIC.q)}" style="margin-bottom:10px">`
+ +`<div class="chips">${['Todas',...Ls].map(x=>`<button class="chip ${(DIC.l||'Todas')===x?'on':''}" data-act="dicl" data-v="${x==='Todas'?'':x}">${x}</button>`).join('')}</div>`
+ +`<div class="chips">${[[0,'Todos'],[1,'Muy usados'],[2,'Poco comunes'],[3,'Raros']].map(([v,t])=>`<button class="chip ${DIC.n===v?'on':''}" data-act="dicn" data-v="${v}">${t}</button>`).join('')}</div>`
+ +`<div id="dicList">${dicList()}</div>`]},
 gastos(){const t=S.gastos.reduce((s,g)=>s+(+g.monto||0),0);return ['Gastos',card('',`<p class="mut">Total</p><div class="big">Bs ${t.toLocaleString('es-BO')}</div>`,'hero')+add('gasto','Anotar gasto')+S.gastos.map(g=>card('',`<p><b>${esc(g.concepto)}</b> · Bs ${esc(g.monto)}<br><span class="mut">${g.fecha?nice(g.fecha):''}</span></p>${gal('gastos',g)}${ed('gasto',g.id)}`)).join('')]},
 hitos(){return ['Momentos especiales',card('',['El día que nos enteramos','Primera ecografía','Escuchamos su corazón','Contamos a la familia','Se lo contamos al hijo mayor','Supimos el sexo','Primera patadita','Elegimos su nombre','Preparamos su espacio','¡Nació!'].map(x=>ck('hito'+x,x)).join(''))+add('diario','Escribir un recuerdo')]}
 };
@@ -373,6 +1111,13 @@ const A={
  peli:()=>{const l=[...S.pancita].sort((a,b)=>a.fecha.localeCompare(b.fecha));if(l.length<2)return;let i=0;
   modal(`<img id="peliImg" class="full" src="${esc(l[0].src)}" alt="pancita"><p id="peliTxt" class="mut" style="text-align:center">${esc(dn(l[0].fecha))}</p><div class="row"><button class="btn" data-act="cerrar">Cerrar</button></div>`);
   const t=setInterval(()=>{const im=$('#peliImg');if(!im)return clearInterval(t);i=(i+1)%l.length;im.src=l[i].src;$('#peliTxt').textContent=dn(l[i].fecha)},700)},
+ leer:b=>{const id=b.dataset.id,i=S.lect.log.findIndex(x=>x.f===hoy()&&x.id===id);if(i>-1)S.lect.log.splice(i,1);else S.lect.log.push({f:hoy(),id});save();render(true)},
+ fav:b=>{S.lect.fav[b.dataset.id]=!S.lect.fav[b.dataset.id];save();render(true)},
+ otra:()=>{const L=lecAll(),cur=route.a||lecHoy().id;let n;do{n=L[Math.floor(Math.random()*L.length)].id}while(L.length>1&&n===cur);swap(n)},
+ dics:b=>{DIC.s=b.dataset.v;DIC.l='';render(true)},
+ dicl:b=>{DIC.l=b.dataset.v;render(true)},
+ dicn:b=>{DIC.n=+b.dataset.v;render(true)},
+ addn:b=>{S.nombres.unshift({id:uid(),nombre:b.dataset.n,sexo:DIC.s,significado:b.dataset.m,gusta:'Por pensar'});save();toast('Agregado a tu lista ✅');$('#dicList').innerHTML=dicList()},
  patada:()=>{S.patadas.push(hoy());save();render(true)},
  menos:()=>{const i=S.patadas.lastIndexOf(hoy());if(i>-1)S.patadas.splice(i,1);save();render(true)},
  contr:()=>{const c=S.contr[0];if(c&&!c.fin)c.fin=Date.now();else S.contr.unshift({ini:Date.now()});save();render(true)},
@@ -392,7 +1137,1031 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  else if(d.pend){const x=S.pend.find(y=>y.id===d.pend);if(x){x.hecho=t.checked;x.fechaHecho=t.checked?hoy():'';save();render(true)}}
  else if(d.q){S.preguntas.find(x=>x.id===d.q).ok=t.checked;save()}
  else if(t.id==='imp'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);if(!o.cfg||!Array.isArray(o.diario))throw 0;if(!confirm('Esto reemplaza los datos de este celular. ¿Seguir?'))return;S={...JSON.parse(JSON.stringify(DEF)),...o,cfg:{...DEF.cfg,...o.cfg}};save();render();toast('Copia restaurada')}).catch(()=>toast('Ese archivo no es una copia válida'))}});
+document.addEventListener('input',e=>{if(e.target.id==='dicq'){DIC.q=e.target.value;$('#dicList').innerHTML=dicList()}});
 $('#back').onclick=()=>history.back();
+
+/* ===== ARTÍCULOS: [id, título, categoría, semana desde, semana hasta, texto] ===== */
+const ACATS=['Síntomas','Alimentación','Movimiento','Emociones','Pareja y papá','Controles','Cuidados','Bebé','Preparativos','Parto'];
+const ARTS=[
+['a01','Náuseas matutinas: qué ayuda de verdad','Síntomas',4,16,`Las náuseas suelen empezar hacia la semana 5 o 6 y, en la mayoría de las mujeres, mejoran entre la 12 y la 16. Pueden darse a cualquier hora, no solo de mañana.
+
+• Comer poquito y seguido: algo cada 2 o 3 horas, para no estar nunca con el estómago vacío.
+• Dejar unas galletas de agua o pan tostado junto a la cama y comer una antes de levantarse.
+• Tomar líquidos en pequeños sorbos, mejor lejos de las comidas. Probar agua fría, con limón o con jengibre.
+• Evitar olores fuertes, grasas y fritos. Ventilar la cocina.
+• Descansar: el cansancio las empeora.
+
+Si no logra retener ni líquidos durante 24 horas, adelgaza, orina muy poco o muy oscuro, o se marea al pararse, consulten el mismo día: puede ser hiperémesis y se trata. No tomen ningún medicamento para las náuseas sin indicación médica.
+
+Para vos, papá: cociná vos lo que tenga olor fuerte, y no tomes a mal si hoy rechaza lo que ayer le encantaba.`],
+
+['a02','Cansancio y sueño: por qué pasa y qué hacer','Síntomas',4,14,`En los primeros meses el cuerpo trabaja a toda máquina: sube la progesterona (que da sueño), crece la placenta y aumenta el volumen de sangre. Por eso el cansancio puede ser enorme aunque «no haga nada».
+
+• Dormir más temprano y aceptar siestas cortas de 20 a 30 minutos.
+• Bajar el ritmo sin culpa: dejar para después lo que no sea urgente.
+• Comer cada pocas horas, con proteínas y algo de hierro (lentejas, carne bien cocida, espinaca).
+• Caminar unos minutos al aire libre suele dar más energía que quedarse quieta.
+• Repartir tareas de la casa.
+
+Si además hay palidez, mareos, falta de aire o latidos muy fuertes, pidan un hemograma: la anemia es frecuente en el embarazo y se corrige.
+
+El segundo trimestre suele traer más energía. Mientras tanto, es normal que el cuerpo pida descanso.`],
+
+['a03','Acidez y ardor de estómago','Síntomas',14,41,`Con el embarazo se relaja la válvula entre el estómago y el esófago, y más adelante el útero empuja el estómago hacia arriba. El resultado es ese ardor que sube por el pecho, sobre todo de noche.
+
+• Comidas más chicas y más seguidas, comiendo despacio.
+• No acostarse hasta 2 o 3 horas después de cenar.
+• Dormir con la cabecera un poco elevada o con una almohada extra bajo los hombros.
+• Reducir lo muy picante, graso, el café, el chocolate y las gaseosas, si le caen mal.
+• Ropa suelta en la cintura.
+
+Antiácidos y otros remedios: solo los que indique su médica. Consulten si el ardor no cede, si hay vómitos fuertes o si aparece dolor intenso arriba del estómago junto con dolor de cabeza o hinchazón repentina (puede ser una señal de preeclampsia).`],
+
+['a04','Estreñimiento, gases e hinchazón','Síntomas',5,41,`La progesterona enlentece el intestino, y el hierro de las vitaminas puede empeorarlo. Es muy común y tiene arreglo.
+
+• Fibra a diario: frutas con cáscara, verduras, avena, legumbres, pan integral, quinua.
+• Mucha agua (8 a 10 vasos) repartida en el día.
+• Moverse: una caminata de 20 a 30 minutos ayuda al intestino.
+• Ir al baño cuando el cuerpo avisa, sin aguantar y sin pujar con fuerza.
+• Un vaso de agua tibia en ayunas, ciruelas o papaya, si le caen bien.
+
+No tomen laxantes ni purgantes por su cuenta. Si el hierro es el culpable, la médica puede cambiar la dosis o la presentación. Consulten si hay sangre en las heces, dolor fuerte o varios días sin evacuar a pesar de todo.`],
+
+['a05','Dolor de espalda y de cadera','Síntomas',16,41,`El peso de la panza cambia el centro de gravedad y las hormonas aflojan las articulaciones de la pelvis. El dolor lumbar y en la cadera es de los más frecuentes.
+
+• Cuidar la postura: espalda larga, hombros relajados, pies firmes.
+• Calzado cómodo y estable, sin taco alto.
+• Dormir de lado con una almohada entre las rodillas y otra bajo la panza.
+• Compresas tibias (no calientes) en la zona, 15 minutos.
+• Ejercicios suaves: gato-vaca en cuatro apoyos, báscula de pelvis, natación o caminata.
+• Una faja de maternidad puede aliviar en el tercer trimestre.
+• Al levantar algo, doblar las rodillas y no la cintura.
+
+Pidan consulta si el dolor viene con fiebre, ardor al orinar, sangrado, o si aparece como cólicos regulares que van y vienen.
+
+Para vos, papá: un masaje suave en la zona lumbar al final del día vale oro.`],
+
+['a06','Calambres en las piernas','Síntomas',20,41,`Los calambres de pantorrilla, sobre todo de noche, son comunes en el segundo y tercer trimestre. No siempre se sabe la causa exacta: influyen la circulación, el peso extra y el cansancio muscular.
+
+• Estirar las pantorrillas antes de dormir: apoyar las manos en la pared y llevar una pierna atrás con el talón en el piso, 30 segundos cada lado.
+• Caminar un rato en el día y no estar mucho tiempo quieta.
+• Tomar suficiente agua.
+• Cuando llega el calambre: estirar la pierna y llevar los dedos del pie hacia la rodilla, y masajear.
+• Si quieren probar magnesio o calcio como suplemento, consúltenlo antes.
+
+Atención: si una pierna se pone hinchada, roja, caliente y dolorosa de un solo lado (no solo un calambre), consulten el mismo día, porque podría ser una trombosis.`],
+
+['a07','Piel, estrías y picazón','Cuidados',14,41,`La piel cambia: manchas oscuras en la cara (melasma), una línea oscura en el vientre, más sensibilidad y, en muchas mujeres, estrías.
+
+• Hidratar la piel todos los días, sobre todo vientre, pechos y caderas, con una crema simple. Ayuda con la picazón, aunque las estrías dependen mucho de la genética.
+• Protector solar todos los días y sombrero: el sol oscurece las manchas.
+• Baños tibios, no muy calientes.
+• Ropa de algodón y suelta.
+• Evitar productos con retinoides o ciertos ácidos sin consultar a la médica.
+
+Muchas manchas se aclaran después del parto.
+
+Ojo con esto: una picazón intensa en las palmas de las manos y las plantas de los pies, que empeora de noche, sobre todo en el tercer trimestre, hay que consultarla pronto. Puede ser colestasis del embarazo y requiere análisis.`],
+
+['a08','Antojos y aversiones','Síntomas',5,20,`Que de pronto rechace su comida favorita y desee algo raro es muy común. Los olores se vuelven más intensos, el gusto cambia y las hormonas hacen su parte.
+
+• Los antojos de alimentos normales no son un problema: se pueden cumplir con moderación, buscando versiones lo más nutritivas posible.
+• Si rechaza carnes o verduras, ofrecer otras fuentes: huevo bien cocido, legumbres, lácteos, frutas.
+• Anotar qué le cae bien en cada momento y tenerlo en casa.
+
+Una cosa distinta es el deseo de comer cosas que no son comida: tierra, hielo en exceso, almidón crudo, cal. Se llama pica y se asocia, entre otras cosas, con falta de hierro. Cuéntenselo a la médica sin vergüenza.
+
+Y una creencia para soltar: no, un antojo sin cumplir no «marca» al bebé.`],
+
+['a09','Qué comer en cada trimestre','Alimentación',4,41,`No hace falta «comer por dos»: hace falta comer mejor. Las necesidades de calorías casi no cambian en el primer trimestre y suben solo unas 300 a 450 por día en el segundo y tercero.
+
+• Armar el plato con verduras de colores, una proteína (huevo, pollo, pescado cocido, carne magra, legumbres), un cereal o tubérculo (quinua, arroz, papa, choclo) y una fruta de postre.
+• Lácteos pasteurizados o alternativas con calcio, 2 o 3 porciones al día.
+• Grasas buenas: palta, aceite de oliva, frutos secos.
+• Agua como bebida principal.
+• 3 comidas y 2 o 3 colaciones chicas.
+
+Primer trimestre: lo importante es el ácido fólico y tolerar lo que caiga bien. Segundo: más hierro y calcio. Tercero: comidas más chicas y frecuentes, porque el estómago tiene menos lugar.
+
+La dieta concreta y los suplementos los define su médica o nutricionista, según su peso y sus análisis.`],
+
+['a10','Alimentos que conviene evitar, y por qué','Alimentación',4,41,`La mayoría de las restricciones tienen que ver con infecciones que pueden afectar al bebé (toxoplasmosis, listeriosis, salmonelosis) o con sustancias que no son seguras.
+
+• Carne, pollo y huevos: siempre bien cocidos. Nada de carne cruda o jugosa, ni huevo crudo (cuidado con mayonesas y postres caseros).
+• Pescados y mariscos: cocidos. Evitar ceviche y crudos. Evitar los peces grandes con mucho mercurio (tiburón, pez espada).
+• Lácteos y quesos: solo pasteurizados. Los embutidos, fríos, solo si se calientan bien.
+• Frutas y verduras: lavarlas muy bien y pelar lo que se pueda.
+• Alcohol: ninguno. No se conoce una cantidad segura.
+• Café y té: moderar, hasta unos 200 mg de cafeína por día (más o menos 2 tazas de café).
+• Hierbas e infusiones: algunas no están probadas como seguras en el embarazo (por ejemplo mate de coca y otras hierbas medicinales). Consulten antes.
+
+Contra la toxoplasmosis: usar guantes para la tierra y no limpiar el arenero del gato.`],
+
+['a11','Ácido fólico, hierro, calcio: lo esencial','Alimentación',4,41,`Algunos nutrientes pesan más durante el embarazo. Las dosis siempre las indica el médico, pero conviene saber para qué sirve cada uno.
+
+• Ácido fólico (vitamina B9): ayuda a que se forme bien el tubo neural, que da origen al cerebro y a la médula. Importa sobre todo en las primeras semanas.
+• Hierro: la sangre aumenta y el bebé acumula reservas. Su falta causa anemia y cansancio. Se absorbe mejor con vitamina C (limón, naranja) y peor con té o café en la misma comida.
+• Calcio: para los huesos del bebé. Si no alcanza con la dieta, el cuerpo lo toma de los huesos de mamá.
+• Yodo y vitamina D: se evalúan según cada caso.
+• Omega 3 (DHA): pescados cocidos de bajo mercurio, nueces.
+
+Tomen solo los suplementos indicados: más no es mejor. Algunas vitaminas en exceso, como la A, pueden hacer daño. Si hay náuseas con las pastillas, probar tomarlas de noche o con comida y preguntar por otra presentación.`],
+
+['a12','Calor, agua y embarazo','Cuidados',4,41,`Con el embarazo el cuerpo produce más calor y se deshidrata más fácil, algo muy a tener en cuenta en climas cálidos.
+
+• Tomar unos 8 a 10 vasos de agua al día. Una buena señal es que la orina sea clara o amarillo pálido.
+• Salir a la calle temprano o al atardecer. Evitar el sol fuerte del mediodía.
+• Ropa liviana de algodón, colores claros y sombrero.
+• Descansar a la sombra o con ventilador, con los pies un poco elevados.
+• Bañarse con agua tibia. Evitar jacuzzi y saunas, que suben demasiado la temperatura.
+
+Señales de que hay que parar y refrescarse: mareo, dolor de cabeza fuerte, náuseas, piel muy caliente y seca o, al contrario, muy sudada y fría, latidos muy rápidos. Si no mejora en poco rato, consultar.
+
+La hinchazón leve de pies al final del día es común. Si es repentina o en la cara y las manos, hay que avisar.`],
+
+['a13','Ejercicio seguro: qué sí y qué no','Movimiento',6,41,`Si no hay complicaciones, moverse es bueno para ella y para el bebé: mejora el ánimo, el sueño, la espalda y ayuda con el peso. En general se recomiendan unos 150 minutos de actividad moderada por semana, repartidos en varios días. Siempre preguntando antes a la médica.
+
+Sí:
+• Caminar, nadar, bicicleta fija, yoga y pilates para embarazadas, ejercicios de fuerza suaves.
+• Regla de la charla: tiene que poder hablar mientras se mueve.
+
+Mejor evitar:
+• Deportes de contacto o con riesgo de caídas.
+• Ejercicio muy intenso, o en calor extremo.
+• Estar mucho rato acostada boca arriba después del primer trimestre.
+• Buceo y alturas a las que no está acostumbrada.
+
+Pará y consultá si hay sangrado, pérdida de líquido, mareo, dolor de pecho, falta de aire que no se explica, dolor de cabeza fuerte, contracciones regulares o si el bebé se mueve menos.
+
+Los ejercicios de la sección «Ejercicios» de esta app están pensados por trimestre.`],
+
+['a14','Respirar y relajarse: preparación para el parto','Movimiento',20,41,`Aprender a respirar y relajarse sirve para el embarazo, para el parto y para el posparto. Se puede practicar unos 10 minutos al día, juntos.
+
+• Respiración abdominal: sentarse cómoda, una mano en el pecho y otra en la panza. Inhalar por la nariz 4 tiempos haciendo subir la panza y exhalar por la boca 6 tiempos. Repetir 10 veces.
+• Relajación progresiva: ir apretando y soltando cada parte del cuerpo, de los pies a la cara.
+• Pelota de pilates: balancear la cadera suavemente.
+• Suelo pélvico: ejercicios de Kegel (contraer como para cortar el pis, sostener 5 segundos y soltar), 10 repeticiones varias veces al día.
+• Posturas de parto: a cuatro apoyos, de cuclillas con apoyo, de pie abrazada a la pareja.
+
+Para vos, papá: practicá con ella, aprendé a masajear la espalda baja durante una contracción y a recordarle la respiración con voz tranquila. Eso se vuelve muy valioso el día del parto.`],
+
+['a15','Dormir mejor durante el embarazo','Cuidados',14,41,`El sueño se complica por la panza, las ganas de orinar, el reflujo y los calambres. Se puede mejorar bastante.
+
+• Dormir de lado, con las rodillas flexionadas. En el tercer trimestre se recomienda dormir de lado más que boca arriba. Si se despierta boca arriba, no pasa nada: se acomoda de nuevo.
+• Una almohada larga entre las piernas y otra que sostenga la panza.
+• Cenar liviano y temprano, y tomar más líquidos durante el día que de noche.
+• Horario regular: acostarse y levantarse a la misma hora.
+• Pantallas fuera de la cama una hora antes. Cuarto oscuro y fresco.
+• Baño tibio, lectura tranquila o la lectura en voz alta al bebé como ritual.
+• Siestas cortas si hay sueño de día.
+
+Si hay ronquidos nuevos y fuertes, pausas al respirar, o dolor de cabeza matutino, coméntenlo con la médica.`],
+
+['a16','Emociones en el embarazo: la montaña rusa','Emociones',4,41,`Pasar de la alegría al llanto en minutos es normal. Las hormonas, el cansancio, los miedos y los cambios del cuerpo y de la vida se mezclan.
+
+• Cada trimestre trae su ritmo: el primero suele ser el más sensible; el segundo, más estable; el tercero, con ansiedad por el parto y la llegada.
+• Nombrar lo que se siente («hoy estoy con miedo») ya alivia.
+• Salir a caminar, hablar con una amiga, escribir en el informe de la app.
+• Dormir y comer bien: el mal humor mejora mucho con eso.
+• Pedir ayuda concreta, sin esperar a que el otro adivine.
+• Reducir noticias y redes que angustian.
+
+Muchas parejas se preocupan por el dinero, el trabajo, la salud del bebé o cómo será todo con los hijos mayores. Hablarlo en un horario tranquilo, una vez por semana, evita que se acumule.
+
+Todo esto es normal, y cuando pesa demasiado se puede pedir ayuda (ver el artículo siguiente).`],
+
+['a17','Cuando la tristeza o la ansiedad pesan demasiado','Emociones',4,41,`Alrededor de una de cada siete mujeres tiene depresión o ansiedad durante el embarazo o después del parto, y también les puede pasar a los papás. No es debilidad ni falta de amor: es una condición de salud que tiene tratamiento.
+
+Conviene consultar si, durante más de dos semanas:
+• Hay tristeza casi todo el día, o nada da ilusión.
+• Hay preocupación constante que no se puede frenar, ataques de pánico o pensamientos que dan miedo y se repiten.
+• Cambia mucho el sueño o el apetito, o hay culpa y sensación de inutilidad.
+• Cuesta cumplir con las actividades diarias.
+
+Qué hacer: contárselo a la médica, a la pareja o a alguien de confianza, y buscar un psicólogo o psiquiatra. Hay terapias y, cuando hace falta, medicación compatible con el embarazo y la lactancia, decidida con un profesional.
+
+Si aparecen pensamientos de hacerse daño o de no querer seguir viviendo, no esperen: pidan ayuda ya, llamen a emergencias o vayan a una guardia, y que alguien se quede acompañando.`],
+
+['a18','Cómo acompañarla: guía práctica para papás','Pareja y papá',4,41,`Acompañar no es solo ir a las ecografías, aunque eso suma mucho. Es estar presente en lo cotidiano.
+
+• Informate: leé esta app juntos, andá a los controles y anotá las dudas para la médica.
+• Escuchá sin arreglar. Muchas veces ella necesita que la escuchen, no una solución.
+• Tomá la iniciativa en la casa: comida, compras, limpieza, el cuidado del hijo mayor. Que no tenga que pedirlo.
+• Cuidá lo físico: masaje de pies y espalda, ayudarla a levantarse, acompañarla a caminar.
+• Cuidá lo emocional: un mensaje cariñoso al día, abrazos, paciencia con los cambios de humor.
+• Participá del vínculo con el bebé: hablarle, leerle, poner la mano en la panza.
+• Prepará lo práctico: papeles, bolso, transporte al hospital, quién cuida a tu hijo.
+• Cuidate vos también: dormí, comé y hablá con alguien de confianza.
+
+Pequeñas acciones constantes valen más que un gran gesto aislado.`],
+
+['a19','Los papás también sienten','Pareja y papá',4,41,`Aunque el cuerpo cambie en ella, el embarazo también remueve cosas en el papá: ilusión, orgullo, pero también miedo, presión económica, dudas sobre si va a ser buen padre, celos o sensación de quedar al margen.
+
+• Es normal sentirse así, y es más común de lo que se habla.
+• Algunos papás tienen síntomas «de acompañamiento» (náuseas, aumento de peso, insomnio). Se llama síndrome de couvade y pasa solo.
+• Hablarlo con la pareja y con otro papá de confianza ayuda mucho.
+• Tomar un rato por día para uno mismo, sin culpa.
+• Si algo aprieta, como el trabajo o la plata, armar un plan concreto con números.
+• Ir creando el vínculo con el bebé desde ya: voz, lectura, ecografías, la patadita.
+
+Si hay tristeza persistente, irritabilidad fuerte o ansiedad, los papás también pueden pedir ayuda profesional. Un papá cuidado cuida mejor.`],
+
+['a20','Pareja e intimidad durante el embarazo','Pareja y papá',4,41,`En un embarazo sin complicaciones, tener relaciones sexuales es seguro: el bebé está protegido por el líquido amniótico y el útero. El deseo, eso sí, sube y baja según el trimestre, y eso es normal en los dos.
+
+• Hablar de lo que cada uno siente y quiere, sin presión.
+• Probar posiciones cómodas, de lado o con ella arriba, sobre todo cuando la panza crece.
+• La intimidad no es solo sexo: caricias, masajes, tiempo a solas, citas tranquilas.
+• Cuidar la higiene y evitar relaciones con riesgo de infecciones.
+
+Consulten a la médica antes si hay sangrado, pérdida de líquido, placenta previa, riesgo de parto prematuro, cuello uterino corto o si les dijo que lo evitaran. También si después de una relación hay dolor fuerte, sangrado o contracciones.
+
+Mantener el vínculo de pareja durante estos meses es un regalo para el bebé que viene.`],
+
+['a21','Ruta de controles prenatales','Controles',4,41,`Cada embarazo tiene su propio plan, pero esta es la línea general. Su médica lo ajusta según cada caso.
+
+• Primera consulta: apenas se confirme, hacia las 6 a 10 semanas. Historia clínica, análisis de sangre y de orina.
+• Visitas: en general una por mes hasta la semana 28, cada 2 semanas hasta la 36 y semanal después.
+• Semanas 11 a 14: ecografía de translucencia nucal y, si se ofrece, pruebas de detección.
+• Semanas 18 a 22: ecografía morfológica.
+• Semanas 24 a 28: prueba de glucosa.
+• Semana 28: si es Rh negativo, inmunoglobulina anti-D.
+• Semanas 27 a 36: vacuna dTpa.
+• Semanas 35 a 37: cultivo vaginal y rectal para estreptococo del grupo B.
+• Final: revisar el plan de parto y las señales de inicio.
+
+En la sección «Controles» de la app hay una lista para ir marcando lo que ya hicieron.`],
+
+['a22','Las ecografías: qué se ve en cada una','Controles',6,41,`• Primer trimestre (6 a 10 semanas): confirma que el embarazo está en el útero, que hay latido y calcula la fecha probable de parto. Se mide el embrión de la cabeza a la rabadilla.
+• Semanas 11 a 14: se mide la translucencia nucal (un pliegue en la nuca) y se revisa la anatomía básica. Junto con análisis de sangre ayuda a calcular probabilidades de ciertas condiciones. No es un diagnóstico.
+• Semanas 18 a 22 (morfológica): se revisan con detalle el cerebro, el corazón, la columna, los riñones, los miembros, la cara, la placenta y el líquido. Muchas veces se puede ver el sexo.
+• Tercer trimestre (28 a 36): crecimiento, posición del bebé, placenta y líquido amniótico, si la médica lo indica.
+• Doppler: se usa cuando hace falta mirar la circulación de la placenta y el bebé.
+
+Llevar la lista de preguntas, pedir fotos o videos si quieren y guardarlos en la sección «Fotos». Los resultados los explica siempre su médica.`],
+
+['a23','Chagas y embarazo: por qué piden el examen','Controles',5,20,`En Bolivia el Chagas es frecuente, y por eso el examen de sangre para Chagas forma parte de los controles prenatales. La infección la produce un parásito (Trypanosoma cruzi) y muchas personas la tienen sin saberlo, porque durante años no da síntomas.
+
+• Si la mamá tiene Chagas, hay una probabilidad baja (alrededor de 1 de cada 20 o menos) de que se lo pase al bebé durante el embarazo.
+• El tratamiento con medicamentos antiparasitarios no se da durante el embarazo y se indica después del parto, cuando es posible.
+• Al bebé se le hacen controles: un examen al nacer y otro más adelante, según indique el pediatra. Si tiene Chagas y se detecta temprano, tiene altas posibilidades de curarse.
+• En general se puede amamantar. Lo definen con su médica.
+
+Lo más importante: hacerse el examen, no tener miedo y seguir las indicaciones. El diagnóstico a tiempo permite proteger al bebé.`],
+
+['a24','Dengue y embarazo: prevención y cuándo consultar','Cuidados',4,41,`En zonas cálidas del país el dengue circula, sobre todo en temporada de lluvias. En el embarazo conviene prevenirlo y consultar rápido.
+
+Prevención:
+• Eliminar agua estancada: baldes, neumáticos, macetas, botellas.
+• Mosquiteros y mallas en puertas y ventanas.
+• Ropa clara y de manga larga en horas de más mosquitos.
+• Repelentes registrados con DEET, picaridin o IR3535, aplicados según la etiqueta.
+
+Si hay fiebre, dolor de cuerpo, dolor detrás de los ojos o manchas, consultar el mismo día. No automedicarse: evitar ibuprofeno, aspirina y diclofenaco, que no son para el dengue ni para el embarazo salvo indicación. Para la fiebre, la médica indicará qué tomar.
+
+Señales de alarma que requieren emergencia: dolor abdominal fuerte, vómitos persistentes, sangrado de encías o nariz, somnolencia o irritabilidad, dificultad para respirar, muy poca orina, manos y pies fríos.
+
+Cualquier fiebre en el embarazo hay que consultarla.`],
+
+['a25','Diabetes gestacional: la prueba de glucosa','Controles',22,30,`Es un aumento del azúcar en sangre que aparece durante el embarazo y suele desaparecer después del parto. Se busca entre las semanas 24 y 28 con la prueba de tolerancia a la glucosa (se toma una bebida con azúcar y se mide la sangre). Si hay factores de riesgo, se puede hacer antes.
+
+Factores de riesgo: sobrepeso, antecedentes familiares de diabetes, diabetes gestacional en un embarazo anterior, un bebé previo muy grande, edad mayor de 35.
+
+Si da positiva, no es motivo de pánico:
+• Se ajusta la alimentación (menos azúcares y harinas refinadas, más fibra y proteínas, comidas repartidas).
+• Se camina y se hace ejercicio suave.
+• Se mide el azúcar en casa y, a veces, se necesita insulina.
+• Se hacen más controles y ecografías de crecimiento.
+
+Bien controlada, la gran mayoría de los embarazos termina bien. Después del parto se repite el control para confirmar que se normalizó.`],
+
+['a26','Preeclampsia: señales que no se ignoran','Controles',20,41,`La preeclampsia es una complicación de la presión arterial que puede aparecer después de las 20 semanas, o incluso después del parto. Se detecta con los controles, por eso no hay que faltar a ninguno.
+
+Consultar el mismo día, sin esperar el próximo control, si hay:
+• Dolor de cabeza fuerte que no se va con descanso.
+• Visión borrosa, luces o manchas.
+• Dolor en la boca del estómago o debajo de las costillas, del lado derecho.
+• Hinchazón repentina de cara, manos o pies.
+• Náuseas o vómitos intensos que aparecen tarde en el embarazo.
+• Aumento de peso muy rápido en pocos días.
+• Presión de 140/90 o más medida dos veces.
+
+Si hay convulsiones, desmayo, dificultad para respirar o sangrado abundante: emergencia inmediata.
+
+Tienen más riesgo quienes tuvieron preeclampsia antes, hipertensión, diabetes, embarazos múltiples o primer embarazo. La médica puede indicar medidas de prevención.`],
+
+['a27','Vacunas durante el embarazo','Controles',14,41,`Vacunarse en el embarazo protege a la mamá y, a través de los anticuerpos, también al recién nacido durante sus primeros meses.
+
+• dTpa (difteria, tétanos y tos convulsa): entre las semanas 27 y 36 de cada embarazo. Protege al bebé contra la tos convulsa, que es grave en los primeros meses.
+• Influenza (gripe): en cualquier trimestre, durante la temporada.
+• COVID-19: según el esquema vigente y las indicaciones de su médica.
+• Otras vacunas pueden indicarse según el riesgo: hepatitis B, por ejemplo.
+
+No se aplican durante el embarazo las vacunas de virus vivos, como sarampión-rubéola-paperas (triple viral) y varicela. Si no estaba inmunizada, se vacunará después del parto.
+
+El esquema exacto depende del país y del centro de salud. Pregunten en el control cuáles les corresponden y registren las fechas en la app. Los papás y quienes convivan con el bebé también conviene que tengan sus vacunas al día.`],
+
+['a28','Cómo sentir y contar los movimientos del bebé','Bebé',18,41,`Las primeras pataditas se sienten como burbujitas o aleteos, entre las semanas 16 y 25. En el primer embarazo suele ser más tarde. A medida que crece, los movimientos son más claros.
+
+• Cada bebé tiene su ritmo: períodos de sueño de 20 a 40 minutos y otros más activos.
+• Suele moverse más cuando ella descansa, después de comer o por la noche.
+• A partir de la semana 28 se recomienda prestar atención: sentarse o acostarse de lado, una vez al día, y contar los movimientos. Con 10 movimientos en 2 horas o menos, está todo bien.
+• Si tarda más, tomar algo dulce, cambiar de posición y volver a contar.
+
+Consultar el mismo día si notan que se mueve claramente menos de lo habitual, o si no logran llegar a los 10 movimientos en 2 horas. No esperen a mañana ni «a ver si se mueve».
+
+En la sección «Salud» de la app hay un contador de pataditas.`],
+
+['a29','Lo que oye y siente el bebé','Bebé',16,41,`Los oídos del bebé se forman hacia la semana 18 y, entre las semanas 23 y 25, ya reacciona a sonidos. Dentro del útero escucha, amortiguados, el latido de mamá, su respiración, su digestión y sobre todo su voz.
+
+• Hablarle con tono suave todos los días: contarle cómo fue el día, cantarle, decirle su nombre.
+• Leerle en voz alta, de 5 a 10 minutos. La app trae una lectura por día.
+• Música tranquila a volumen normal. No poner auriculares ni parlantes pegados a la panza.
+• Evitar ruidos muy fuertes de forma sostenida.
+• Hablarle desde el papá también: la voz grave se escucha bien, y después de nacer muchos bebés reconocen y se calman con voces que oyeron.
+• El tacto: caricias suaves en la panza, y esperar su respuesta con una patadita.
+
+Después del nacimiento, los bebés suelen preferir la voz de su mamá y los cuentos o canciones que escucharon durante el embarazo.`],
+
+['a30','Prepararlo para ser hermano mayor','Preparativos',4,41,`La llegada de un bebé es un gran cambio para un niño. Anticipar y mantener sus rutinas ayuda mucho, y es especialmente importante si el hijo mayor es sensible a los cambios o es autista.
+
+• Avisarle con tiempo, con palabras simples y concretas, usando los apoyos que ya le sirven: dibujos, pictogramas, cuentos sociales, fotos de la ecografía.
+• Repetir poco a poco, sin sobrecargar: un dato por vez.
+• Mantener horarios y rutinas de comidas, baño y sueño lo más estables posible.
+• Hacerlo parte: elegir un regalo para el bebé, ayudar a armar la cuna, ponerle la mano a la panza.
+• Practicar con un muñeco: cargar, mecer, hablar bajito, y también cómo se hace cuando el bebé llora.
+• Visitar con tiempo el lugar del parto, o mirar fotos, y dejar claro quién lo cuidará ese día.
+• Anticipar ruidos, visitas y cambios sensoriales, con un rincón tranquilo para él.
+• Asegurarle un rato a solas con papá o mamá todos los días.
+
+Es normal ver pequeños retrocesos. Si tiene terapeutas, coordinen con ellos.`],
+
+['a31','La habitación y las compras: lo que de verdad hace falta','Preparativos',20,36,`Hay muchas cosas «imprescindibles» en las tiendas, pero lo básico es poco.
+
+• Un lugar seguro para dormir: cuna o moisés con colchón firme y sábana ajustada. Sin almohadas, peluches ni mantas sueltas. Siempre boca arriba.
+• Ropa: 6 a 8 bodies, pijamas, gorros, medias y una abrigadora. Un tamaño de recién nacido y otro de 0 a 3 meses: crecen muy rápido.
+• Pañales y toallitas, o pañales de tela, con crema para la zona del pañal.
+• Bañera pequeña, toallas con capucha, jabón neutro.
+• Termómetro, aspirador nasal, tijerita de bebé y gasas.
+• Si tienen auto: asiento de seguridad para el viaje del hospital a casa.
+• Algo para cargarlo: portabebé o fular.
+• Para ella: sostenes de lactancia, discos, ropa cómoda y toallas femeninas posparto.
+
+Lo usado en buen estado, y los regalos, ahorran mucho. Lo demás se compra cuando se vea que hace falta. La sección «Listas» tiene una lista para marcar.`],
+
+['a32','El bolso para el hospital','Preparativos',30,38,`Conviene tenerlo listo desde la semana 35, junto a la puerta, y que el papá sepa dónde está.
+
+Documentos:
+• Carnet prenatal, cédula de identidad, análisis y ecografías, datos del seguro si tienen.
+
+Para ella:
+• Ropa cómoda, camisón abierto adelante para amamantar, chinelas y medias.
+• Toallas femeninas posparto, ropa interior descartable o cómoda.
+• Artículos de aseo, labial hidratante, elásticos para el pelo.
+• Cargador del celular, una botella de agua y algo para picar.
+
+Para el bebé:
+• 2 o 3 conjuntos, gorro, medias, mantita, pañales y ropa para la salida.
+
+Para el papá:
+• Muda de ropa, cargador, algo de comer y efectivo para imprevistos.
+
+Dejen listo un plan: transporte al hospital (y una alternativa), quién cuida al hijo mayor, quién avisa a la familia. La sección «Listas» tiene el checklist.`],
+
+['a33','Contracciones: ¿de verdad o de práctica?','Parto',28,41,`Desde el segundo trimestre el útero practica con las contracciones de Braxton Hicks. No son el parto, pero se parecen.
+
+De práctica (Braxton Hicks):
+• Irregulares, no se acercan entre sí.
+• No aumentan en intensidad.
+• Se calman al cambiar de posición, tomar agua, descansar o darse un baño tibio.
+
+De trabajo de parto:
+• Regulares, cada vez más seguidas y más fuertes.
+• No cesan con el reposo.
+• Suelen sentirse en la parte baja de la panza y la espalda.
+
+Regla útil: cada 5 minutos, durante 1 minuto, durante 1 hora. Si tienen un parto de riesgo o viven lejos, la médica puede indicar ir antes.
+
+Ir de inmediato si hay: contracciones regulares antes de la semana 37; pérdida de líquido, aunque sea poca; sangrado vaginal; dolor continuo e intenso; menos movimientos del bebé; o cualquier duda. Es mejor consultar de más que de menos.`],
+
+['a34','Plan de parto y dónde nacer','Parto',24,38,`El plan de parto es un papel breve con tus preferencias y las de ella, que se conversa con la médica. No es un contrato: el parto puede cambiar según lo que pase, y lo primero es la seguridad de los dos.
+
+Para pensar:
+• Dónde nacerá: centro con atención las 24 horas, cerca de la casa, con respuesta ante urgencias y atención del recién nacido.
+• Quién la acompañará y qué papel tendrá el papá.
+• Manejo del dolor: respiración, movimiento, agua tibia, anestesia epidural u otras opciones.
+• Parto vaginal o cesárea: cuándo se indica cada uno y qué pasa si se necesita.
+• Contacto piel con piel apenas nazca, pinzamiento tardío del cordón y lactancia en la primera hora, si todo va bien.
+• Vacunas y controles del recién nacido.
+
+Pregunten con tiempo por costos, documentos, visitas y qué hacer si el parto empieza de madrugada. Guarden las respuestas en «Preguntas».`],
+
+['a35','El papá en el parto: cómo ayudar','Pareja y papá',30,41,`Estar presente es mucho, pero se puede estar mejor preparado.
+
+• Antes: conocé el lugar, el camino y el plan. Llevá el bolso y los documentos.
+• Comé y tomá agua. El parto puede durar muchas horas, y también necesitás energía.
+• Tu voz calma: recordale respirar, repetile que lo está haciendo muy bien y avisá si ves que necesita algo.
+• Sé su voz: si ella no puede, preguntá al equipo, pedí que expliquen y colaborá con lo que ella quería.
+• Ayudá con el cuerpo: masaje en la espalda baja, compresas, sostenerla en las posiciones.
+• No te lo tomes personal: puede enojarse, gritar o pedirte cosas contradictorias. Es el dolor.
+• Si te mareás, sentate o salí un momento. Está bien.
+• Después: piel con piel con el bebé, y cuidá a la mamá, que también se agotó.
+
+Y acordate de que no tenés que hacerlo perfecto: tenés que estar.`],
+
+['a36','Lactancia: prepararse antes de que nazca','Preparativos',24,41,`La leche materna aporta nutrientes y defensas, y se recomienda de forma exclusiva durante los primeros 6 meses si es posible. Aunque es natural, no siempre sale fácil: se aprende.
+
+• Informarse antes: videos, charlas o una consejera de lactancia. Ver cómo se agarra bien el pecho.
+• Los primeros días sale calostro, poquito y espeso, que es justo lo que el bebé necesita.
+• Pedir piel con piel en la primera hora.
+• Amamantar a demanda: 8 a 12 veces al día al principio.
+• Un buen agarre no duele. Si duele, pedir ayuda sin esperar.
+• No hace falta «preparar» los pezones.
+• Comer bien y tomar agua, sin dietas.
+
+Los papás ayudan acercando al bebé, trayendo agua, haciéndolo eructar, cambiándolo y cuidando el descanso de ella.
+
+Si por algún motivo no es posible amamantar, hay alternativas seguras, y la decisión se acompaña sin culpa.`],
+
+['a37','Mitos y verdades del embarazo','Cuidados',4,41,`• «Hay que comer por dos»: falso. Se come mejor, no el doble.
+• «No se pueden levantar los brazos porque se enreda el cordón»: falso.
+• «La forma de la panza dice si es niño o niña»: falso. Depende de la musculatura y la posición del bebé.
+• «El café está totalmente prohibido»: no. Se modera (unos 200 mg de cafeína por día).
+• «No se puede hacer ejercicio»: falso. En general conviene, con indicación.
+• «El sexo está prohibido»: no, salvo indicación médica.
+• «Los antojos sin cumplir marcan al bebé»: falso.
+• «Cortarse el pelo o teñirse hace daño»: no hay evidencia de daño con cortes y, para tintes, la exposición es baja.
+• «Un eclipse o una luna llena afectan al bebé»: falso.
+
+Ante cualquier consejo de familia o redes, la mejor pregunta es: ¿qué dice mi médica? Y ante la duda, mejor consultarlo.`],
+
+['a38','Trabajo, viajes y rutina','Cuidados',8,36,`Muchas mujeres trabajan casi hasta el final, y algunas necesitan ajustar el ritmo.
+
+• Hacer pausas, no estar muchas horas de pie ni muy sentada: moverse cada hora.
+• Evitar cargar peso y la exposición a químicos o humo.
+• Informarse sobre licencia, horarios de controles y derechos laborales de maternidad y paternidad.
+• Planificar el ahorro y el presupuesto con tiempo (la app tiene la sección «Gastos»).
+
+Viajes:
+• El momento más cómodo suele ser entre las semanas 14 y 28.
+• Consultar antes de viajar, sobre todo lejos, en avión o a zonas de altura, o con riesgo de enfermedades como dengue.
+• Llevar el carnet prenatal y cuidar la hidratación.
+• En viajes largos, parar cada 2 horas para caminar y ponerse el cinturón de seguridad bien ubicado, por debajo de la panza.
+• Evitar viajar cerca de la fecha del parto.
+
+Si hay riesgo de parto prematuro o complicaciones, no viajar sin indicación de la médica.`],
+
+['a39','Los primeros meses: el «cuarto trimestre»','Preparativos',34,41,`Los primeros tres meses de vida son un período de adaptación para el bebé y para toda la familia. Conviene prepararse.
+
+• El bebé duerme mucho, pero en tandas cortas de 2 a 4 horas, también de noche. Es normal.
+• Mama de 8 a 12 veces por día. Llora para comunicar hambre, sueño, gases o necesidad de contacto, y brazos no «malcrían».
+• Mamá se recupera: sangrado posparto normal durante semanas, cansancio, cambios de humor. Pedir ayuda.
+• «Baby blues»: tristeza, llanto y sensibilidad en las primeras dos semanas son frecuentes. Si dura más o es muy intenso, consultar.
+• Controles del bebé: primera visita pediátrica a los pocos días del alta, y luego los controles y vacunas del calendario.
+• Los papás: turnarse en la noche, hacer piel con piel, bañarlo, y cuidar a la mamá.
+• Reducir visitas al principio.
+• Armar una red: familia, amigos, comidas congeladas.
+
+Pidan ayuda urgente si hay fiebre en el bebé, no come, está muy dormido o respira con dificultad, y si ella tiene fiebre, sangrado abundante o mal olor.`],
+
+['a40','Señales de alarma: cuándo consultar de inmediato','Controles',4,41,`Hay que consultar de inmediato (o ir a emergencias) si hay:
+
+• Sangrado vaginal.
+• Pérdida de líquido.
+• Dolor abdominal fuerte o constante.
+• Fiebre de 38 °C o más.
+• Dolor de cabeza intenso, visión borrosa o hinchazón repentina.
+• Vómitos que no cesan o no puede tomar líquidos.
+• Ardor al orinar o dolor en la zona lumbar con fiebre.
+• Contracciones regulares antes de las 37 semanas.
+• Disminución clara de los movimientos del bebé.
+• Un dolor de pierna, hinchada y roja de un solo lado.
+• Falta de aire repentina o dolor de pecho.
+• Pensamientos de hacerse daño.
+
+Un poco de flujo, calambres leves, cansancio, gases, hinchazón leve, dolor de espalda y mareos al pararse rápido suelen ser parte del embarazo, pero si hay dudas, es mejor llamar.
+
+Tener a mano el teléfono de la médica y del hospital, y el plan de cómo llegar, da tranquilidad. Guárdenlos en «Contactos».`],
+];
+
+/* ===== datos: medidas por semana, consejos, curiosidades, ruta de controles ===== */
+/* [semana, cm, gramos] aprox. (cabeza-rabadilla hasta la 20, cabeza-pies desde la 21) */
+const MED=[[4,.2,0],[5,.3,0],[6,.6,0],[7,1,0],[8,1.6,1],[9,2.3,2],[10,3.1,4],[11,4.1,7],[12,5.4,14],[13,7.4,23],[14,8.7,43],[15,10.1,70],[16,11.6,100],[17,13,140],[18,14.2,190],[19,15.3,240],[20,16.4,300],[21,26.7,360],[22,27.8,430],[23,28.9,501],[24,30,600],[25,34.6,660],[26,35.6,760],[27,36.6,875],[28,37.6,1005],[29,38.6,1153],[30,39.9,1319],[31,41.1,1502],[32,42.4,1702],[33,43.7,1918],[34,45,2146],[35,46.2,2383],[36,47.4,2622],[37,48.6,2859],[38,49.8,3083],[39,50.7,3288],[40,51.2,3462],[41,51.7,3597]];
+
+const CONSEJOS=[
+['🏃‍♀️','Actividad','Una caminata de 20 minutos, a un ritmo en el que puedas conversar, es uno de los mejores ejercicios del embarazo.'],
+['🏃‍♀️','Actividad','Estirá la espalda y las pantorrillas unos minutos antes de dormir: ayuda con los calambres y con el sueño.'],
+['🏃‍♀️','Actividad','Probá hoy el «gato-vaca» en cuatro apoyos: 10 repeticiones lentas alivian la espalda.'],
+['🏃‍♀️','Actividad','Los ejercicios de suelo pélvico (Kegel) se pueden hacer en cualquier lugar: 10 repeticiones, varias veces al día.'],
+['🏃‍♀️','Actividad','Si hoy estás muy cansada, un paseo corto vale más que nada. Moverse da energía.'],
+['🏃‍♀️','Actividad','Subir escaleras despacio y con el pasamanos es buen ejercicio. Evitá apurarte.'],
+['🏃‍♀️','Actividad','Rotá los hombros y el cuello cada hora si pasás mucho tiempo sentada.'],
+['🏃‍♀️','Actividad','Una pelota de pilates ayuda a mover la cadera y a aliviar la zona lumbar. Probá balancearte 5 minutos.'],
+['🏃‍♀️','Actividad','Nadar o caminar en el agua alivia el peso de la panza. Si pueden, es un gran plan.'],
+['🏃‍♀️','Actividad','Respirá profundo 10 veces: inhalá 4 tiempos, exhalá 6. Es práctica para el parto y calma los nervios.'],
+['🥗','Alimentación','Armá tu plato con colores: cuantos más colores de verduras y frutas, más variedad de nutrientes.'],
+['🥗','Alimentación','Tomá agua con frecuencia: unos 8 a 10 vasos al día. Dejá una botella a la vista.'],
+['🥗','Alimentación','Comer poquito y seguido ayuda con las náuseas, con la acidez y con la energía.'],
+['🥗','Alimentación','Sumá fuentes de hierro: lentejas, carne bien cocida, espinaca. Con un poco de limón se absorben mejor.'],
+['🥗','Alimentación','Las legumbres y la quinua dan proteína, fibra y hierro. Una buena base para el almuerzo.'],
+['🥗','Alimentación','Lavá muy bien las frutas y verduras, y cociná bien las carnes y los huevos.'],
+['🥗','Alimentación','Una fruta de colación es mejor que algo ultraprocesado. Tené siempre fruta lavada a la mano.'],
+['🥗','Alimentación','Si hay acidez, evitá acostarte justo después de comer y cenar más liviano.'],
+['🥗','Alimentación','Los lácteos pasteurizados son una buena fuente de calcio. Revisá la etiqueta del queso.'],
+['🥗','Alimentación','Frutos secos, palta y aceite de oliva aportan grasas buenas para el desarrollo del cerebro del bebé.'],
+['🥗','Alimentación','El desayuno cuenta: proteína más fibra (huevo con pan integral, avena con fruta) da energía por más horas.'],
+['💤','Descanso','Acostate de lado con una almohada entre las rodillas. Tu espalda te lo va a agradecer.'],
+['💤','Descanso','Una siesta de 20 a 30 minutos puede cambiarte la tarde. Sin culpa.'],
+['💤','Descanso','Apagá las pantallas una hora antes de dormir y bajá la luz de la casa.'],
+['💤','Descanso','Si te despertás de madrugada, no mires el celular: respirá lento y volvé a dormir.'],
+['💤','Descanso','Poné los pies en alto 15 minutos al final del día para aliviar la hinchazón.'],
+['💤','Descanso','Dormir bien es parte de cuidar al bebé. Pedí ayuda para tener tiempo de descanso.'],
+['🧠','Ánimo','Escribir unas líneas en el informe de hoy ayuda a ordenar lo que sentís.'],
+['🧠','Ánimo','Está permitido tener días de llanto sin motivo. Las hormonas y el cansancio lo explican. Contalo.'],
+['🧠','Ánimo','Salí unos minutos al aire libre y a la luz del día. Mejora el ánimo y el sueño.'],
+['🧠','Ánimo','Hablale al bebé 5 minutos hoy: contale cómo estuvo tu día. También te calma a vos.'],
+['🧠','Ánimo','Si algo te preocupa, anotalo en «Preguntas» para llevárselo a la médica. Lo anotado pesa menos.'],
+['🧠','Ánimo','Hacé algo solo para disfrutar: música, un baño tibio, una película, un paseo.'],
+['🧠','Ánimo','Compará menos: cada embarazo y cada cuerpo son distintos.'],
+['🧠','Ánimo','Si la tristeza o la ansiedad llevan más de dos semanas, pedí ayuda profesional. Es frecuente y tiene tratamiento.'],
+['💞','Pareja','Hoy tomense 10 minutos solos, sin pantallas, para preguntarse cómo están de verdad.'],
+['💞','Pareja','Escriban juntos una pregunta o un deseo sobre el bebé y guárdenlo en el informe.'],
+['💞','Pareja','Una cita simple, como un helado o un paseo, también cuida el vínculo.'],
+['💞','Pareja','Repartan las tareas de la semana en una lista. Ver el reparto evita conflictos.'],
+['💞','Pareja','Tomen una foto juntos hoy. Dentro de unos años van a querer verla.'],
+['💞','Pareja','Hablen de cómo se imaginan los primeros meses con el bebé: turnos, ayuda, descansos.'],
+['👨','Papá','Hoy hacele un masaje en los pies o en la espalda baja, sin que lo pida.'],
+['👨','Papá','Cociná vos o pedí la comida de hoy. Un descanso de la cocina es un regalo.'],
+['👨','Papá','Poné la mano en la panza y hablale al bebé un ratito. Tu voz grave se oye bien.'],
+['👨','Papá','Preguntale cómo se siente y esperá la respuesta completa, sin interrumpir.'],
+['👨','Papá','Revisá con ella la próxima cita médica y ofrecete a acompañarla. Anotá las preguntas.'],
+['👨','Papá','Preparate: revisá la lista del bolso del hospital y el plan para llegar, aunque falte mucho.'],
+['👨','Papá','Dedicale a tu hijo mayor un rato a solas hoy. También necesita sentirse especial.'],
+['👨','Papá','Cuidate: dormí, comé bien y hablá con alguien de confianza si sentís presión.'],
+['🩺','Salud','Anotá hoy cualquier síntoma o pregunta para la próxima consulta. Tu médica lo agradece.'],
+['🩺','Salud','Tomá tus vitaminas a la misma hora todos los días. Un recordatorio en la agenda ayuda.'],
+['🩺','Salud','Contá hoy las pataditas con calma, sobre todo desde la semana 28. Hay un contador en «Salud».'],
+['🩺','Salud','Cuidá la higiene bucal: las encías sangran más en el embarazo. Visitá al dentista si hace falta.'],
+['🩺','Salud','Cualquier fiebre en el embarazo se consulta. No te automediques.'],
+['🩺','Salud','Con el calor, tomá más agua y evitá el sol del mediodía.'],
+['🩺','Salud','Revisá que tus vacunas del embarazo estén al día. Preguntá en tu próximo control.'],
+['🩺','Salud','Midete la presión si te lo indicaron y anotá los valores en «Mi peso».'],
+];
+
+const SABIAS=[
+'El corazón del bebé late entre 110 y 160 veces por minuto, mucho más rápido que el de un adulto.',
+'A partir de la semana 8 o 9, el bebé ya mueve brazos y piernas, aunque mamá todavía no lo siente.',
+'Hacia la semana 18 se forman los oídos, y a las 24 o 25 semanas el bebé ya reacciona a los sonidos.',
+'Las huellas dactilares empiezan a formarse en el primer trimestre y quedan marcadas durante el segundo. Son únicas.',
+'El bebé traga líquido amniótico y hace pis dentro del útero. Esto ayuda a desarrollar sus riñones y su sistema digestivo.',
+'Algunos bebés tienen hipo dentro de la panza. Se siente como pequeños saltitos rítmicos.',
+'La sangre de mamá aumenta cerca de un 40 o 50 % durante el embarazo.',
+'El sabor de lo que comés pasa en parte al líquido amniótico, y el bebé lo va conociendo.',
+'Hacia el final del embarazo el bebé puede reaccionar a una luz fuerte sobre la panza.',
+'El útero pasa de pesar unos 60 gramos a cerca de 1 kilo al final del embarazo.',
+'La placenta es un órgano que se forma solo para el embarazo: alimenta, oxigena y protege al bebé.',
+'El cordón umbilical mide aproximadamente 50 centímetros al final del embarazo.',
+'Hacia el final del embarazo, los bebés duermen cerca del 90 % del tiempo dentro del útero.',
+'Los recién nacidos reconocen la voz de su mamá, y los cuentos y canciones que escucharon durante el embarazo les resultan familiares.',
+'El cerebro del bebé crece muy rápido durante todo el embarazo, sobre todo en el último trimestre.',
+'Hacia la semana 12 ya se han formado todos los órganos principales. De ahí en adelante, crecen y maduran.',
+'El bebé puede chuparse el dedo antes de nacer.',
+'Los huesos del bebé son blandos al principio y se van endureciendo con el calcio que recibe de mamá.',
+'Las uñas del bebé empiezan a formarse en el primer trimestre y, al nacer, a veces ya tiene que cortárselas.',
+'Con el embarazo, el corazón de mamá late un poco más rápido, y bombea más sangre cada minuto.',
+'Los pulmones del bebé son de los últimos órganos en madurar. Hacia la semana 34 a 36 están casi listos.',
+'El bebé responde a las caricias en la panza: muchas veces contesta con un movimiento.',
+'Hacia la semana 14 a 16 las papilas gustativas del bebé ya funcionan.',
+'Un bebé nace con cerca de 300 huesos, muchos más que un adulto (206). Algunos se van fusionando con el tiempo.',
+'El líquido amniótico se renueva por completo varias veces al día.',
+'A lo largo del embarazo, el cuerpo de mamá produce unas hormonas que preparan el pecho para la lactancia.',
+'Las lágrimas y el llanto emocional del embarazo son comunes y tienen mucho que ver con las hormonas.',
+'La cabeza del bebé representa cerca de un cuarto de su largo total al nacer.',
+'El sentido del tacto es el primero en desarrollarse: la zona de los labios responde desde las primeras semanas.',
+'La grasa del bebé aumenta mucho en el último trimestre: es lo que le ayudará a mantener la temperatura al nacer.',
+'Los papás también se transforman: durante el embarazo y después del nacimiento, algunos niveles hormonales de los papás cambian.',
+'La fecha probable de parto es una estimación: solo cerca del 5 % de los bebés nacen justo ese día.',
+'Cantarle al bebé también puede ayudar a calmar a mamá.',
+'Al nacer, los bebés ven con más claridad a unos 25 centímetros, que es más o menos la distancia a la cara de quien lo carga.',
+'El hipo del bebé en el vientre es normal y no le molesta.',
+'Los movimientos del bebé son una buena señal de bienestar: aprender sus ritmos es parte del embarazo.',
+'Dentro del útero el bebé se da vuelta muchas veces. Hacia el final suele acomodarse con la cabeza hacia abajo.',
+'La tos convulsa es peligrosa en recién nacidos, por eso se vacuna a mamá durante el embarazo y así le pasa defensas al bebé.',
+'El latido del bebé puede escucharse con un ecógrafo desde las 6 semanas, y con un estetoscopio especial a partir del segundo trimestre.',
+];
+
+/* [semana desde, hasta, título, detalle] */
+const RUTA=[
+[4,10,'Primera consulta prenatal','Confirmar el embarazo, historia clínica, indicaciones de ácido fólico y vitaminas, y pedir los análisis.'],
+[6,12,'Análisis de laboratorio del primer trimestre','Hemograma, grupo y factor Rh, glucosa, orina, VIH, sífilis, hepatitis B, toxoplasmosis, rubéola y Chagas (en Bolivia). La lista exacta la define la médica.'],
+[6,10,'Primera ecografía (datación)','Confirma latido, ubicación y fecha probable de parto.'],
+[11,14,'Ecografía de translucencia nucal','Se mide un pliegue en la nuca y se revisa la anatomía básica. Puede combinarse con análisis de sangre.'],
+[14,28,'Control mensual','Peso, presión, altura uterina y latidos. Llevar la lista de preguntas.'],
+[18,22,'Ecografía morfológica','Revisión detallada de los órganos y el desarrollo. A veces se puede conocer el sexo.'],
+[24,28,'Prueba de glucosa','Descarta diabetes gestacional. Se toma una bebida con azúcar y se miden los niveles en sangre.'],
+[24,28,'Análisis de control del segundo trimestre','Hemograma para ver anemia y, si corresponde, repetir exámenes de infecciones. Si es Rh negativo, anticuerpos.'],
+[28,28,'Inmunoglobulina anti-D (si es Rh negativo)','Se aplica hacia la semana 28 y otra vez después del parto si el bebé es Rh positivo.'],
+[27,36,'Vacuna dTpa','Protege al recién nacido contra la tos convulsa. Preguntar por la gripe y otras según el esquema.'],
+[28,36,'Controles cada 2 semanas','A partir de la semana 28 la frecuencia sube. Se vigilan presión, crecimiento y movimientos del bebé.'],
+[28,32,'Ecografía de crecimiento (si la indican)','Evalúa tamaño, posición, placenta y líquido.'],
+[30,36,'Plan de parto y lugar de nacimiento','Conversarlo con la médica, conocer el hospital o clínica, costos y documentos.'],
+[32,36,'Curso de preparación al parto','Respiración, posturas, señales del parto y primeros cuidados del bebé.'],
+[35,37,'Cultivo de estreptococo del grupo B','Hisopado vaginal y rectal. Si es positivo, se indica antibiótico durante el parto.'],
+[35,38,'Bolso del hospital y transporte listos','Revisar documentos, ropa, plan para llegar y quién cuidará al hijo mayor.'],
+[36,41,'Controles semanales','Posición del bebé, cuello del útero, señales de inicio del parto.'],
+[38,41,'Estar atentos a las señales del parto','Contracciones regulares, pérdida de líquido, sangrado o menos movimientos: consultar sin esperar.'],
+];
+
+/* ================= EXTRAS: bebé 3D, artículos, peso, mi día, consejos, controles ================= */
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const AR=()=>(S.art=S.art||{leido:{},fav:{}});
+const XD=()=>(S.dia=S.dia||{});
+const xdia=f=>XD()[f||hoy()]||{};
+const semHoy=()=>clamp(semDe(),4,41);
+function ip(p,x){if(x<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(x<=p[i][0]){const[a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/(c-a)}return p[p.length-1][1]}
+
+/* ---------- visor 3D del bebé (dibujo propio, sin librerías) ---------- */
+const BB={n:0,yaw:-.55,pit:.1,auto:true,drag:false,raf:0,last:0,parts:[],R:1,cv:null,spr:null,sk:'',bub:Array.from({length:16},(_,i)=>({x:Math.random(),y:Math.random(),r:2+Math.random()*5,s:.02+Math.random()*.04}))};
+function bbBuild(n){
+ const P=[],hr=ip([[4,.30],[8,.24],[12,.19],[20,.16],[30,.145],[40,.135]],n),
+  th=ip([[4,3.7],[8,3.4],[12,3.05],[20,2.75],[30,2.55],[40,2.4]],n),R=1/th,
+  tm=ip([[4,.9],[12,1],[20,1.12],[30,1.35],[40,1.55]],n),
+  prof=[[0,.42],[.05,.92],[.10,1],[.16,.9],[.22,.5],[.30,.7],[.44,.78],[.58,.7],[.74,.5],[.9,.26],[1,.12]];
+ const sp=t=>{const f=(t-.5)*th,c=Math.cos(f),s=Math.sin(f);return{p:[-R*c,-R*s,0],T:[s,-c,0],N:[c,s,0]}};
+ const rad=t=>hr*ip(prof,t)*(t>.2?tm:1);
+ const add=(p,r,c=0)=>P.push({x:p[0],y:p[1],z:p[2],r,c});
+ const ad=(a,b,k=1)=>a.map((x,i)=>x+b[i]*k),mul=(a,k)=>a.map(x=>x*k);
+ const norm=v=>{const m=Math.hypot(v[0],v[1],v[2])||1;return v.map(x=>x/m)};
+ const chain=(pts,rs,c)=>{for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),st=Math.max(2,Math.ceil(L/(.17*rs[i])));for(let s=0;s<=st;s++){const u=s/st;add([lerp(a[0],b[0],u),lerp(a[1],b[1],u),lerp(a[2],b[2],u)],lerp(rs[i],rs[i+1],u),c)}}};
+ /* columna: cabeza, cuello, tronco, cola */
+ for(let t=0;t<=1;){const q=sp(t),r=rad(t);add(q.p,r);t+=Math.max(.0022,.15*r)}
+ const tl=Math.max(0,(9.5-n)/5.5);
+ if(tl>0){const q=sp(1);for(let s=.08;s<=1;s+=.08){add(ad(ad(q.p,q.T,.2*tl*s),q.N,.07*tl*s*s),hr*.13*(1-s*.65))}}
+ /* cara */
+ const hc=sp(.10),F=hc.N,U=[-hc.T[0],-hc.T[1],0],Hp=hc.p,pt=(a,b,c)=>[Hp[0]+F[0]*a*hr+U[0]*b*hr,Hp[1]+F[1]*a*hr+U[1]*b*hr,c*hr];
+ add(pt(.3,.42,0),hr*.55);add(pt(.62,-.2,0),hr*.5);
+ if(n>=9)add(pt(1.02,-.02,0),hr*.15,4);if(n>=13)add(pt(.92,-.4,0),hr*.075,5);if(n>=20)[1,-1].forEach(sg=>add(pt(.62,-.12,sg*.72),hr*.24,0));
+ const eye=n<10?.09:.065,ec=n<10?1:5;
+ [1,-1].forEach(sg=>{add(pt(.64,.28,sg*.78),hr*eye,ec);if(n>=9)add(pt(-.1,0,sg*.93),hr*.17,0)});
+ /* brazos y piernas */
+ const lm=ip([[5,0],[6,.04],[7,.08],[8,.13],[9,.17],[10,.21],[12,.27],[16,.33],[20,.37],[30,.40],[40,.41]],n);
+ if(lm>0){const rl=Math.max(.008,lm*.15),al=lm,ll=lm*(1+.3*clamp((n-12)/12,0,1));
+  [1,-1].forEach(sg=>{const B=[0,0,sg];
+   const q=sp(.27),r=rad(.27),S0=ad(ad(q.p,q.N,r*.55),B,r*.8),
+    u1=norm(ad(ad(mul(q.T,.45),q.N,.6),B,.35)),u2=norm(ad(ad(mul(q.T,-.7),q.N,.55),B,-.25)),
+    E=ad(S0,u1,al*.5),W=ad(E,u2,al*.4);
+   chain([S0,E,W],[rl*.95,rl*.8,rl*.6],0);
+   const hp=ad(W,u2,al*.07);add(hp,rl*.75,4);
+   if(n>=10){for(let k=-1;k<=1;k++)add(ad(ad(hp,u2,al*.11),q.T,k*rl*.42),rl*.23,4)}else add(ad(hp,u2,al*.05),rl*.5,4);
+   const q2=sp(.8),r2=rad(.8),H0=ad(ad(q2.p,q2.N,r2*.45),B,r2*.8),
+    v1=norm(ad(ad(mul(q2.T,-.85),q2.N,.55),B,.25)),v2=norm(ad(ad(mul(q2.T,.8),q2.N,.25),B,-.1)),
+    K=ad(H0,v1,ll*.5),An=ad(K,v2,ll*.45),v3=norm(ad(mul(q2.T,.2),q2.N,.8));
+   chain([H0,K,An],[rl*1.15,rl*.9,rl*.6],0);
+   const ft=ad(An,v3,ll*.07);add(ft,rl*.72,4);
+   if(n>=11){for(let k=-1;k<=1;k++)add(ad(ad(ft,v3,ll*.07),q2.T,k*rl*.4),rl*.22,4)}
+  })}
+ /* cordón y saco vitelino */
+ const qc=sp(.5),rc=rad(.5),a0=ad(qc.p,qc.N,rc*.92);
+ if(n>=6){for(let i=0;i<=44;i++){const u=i/44;add([a0[0]+qc.N[0]*.3*u+qc.T[0]*.05*u,a0[1]+qc.N[1]*.3*u+qc.T[1]*.05*u,.16*Math.sin(u*3.2)+.02*Math.sin(u*14)],.014,3)}}
+ if(n<=10){const yr=.05*clamp((11-n)/6,.25,1);add(ad(a0,qc.N,yr*1.6),yr,2)}
+ /* centrar y encuadrar */
+ let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ P.forEach(q=>{[q.x,q.y,q.z].forEach((v,i)=>{mn[i]=Math.min(mn[i],v-q.r);mx[i]=Math.max(mx[i],v+q.r)})});
+ const c=mn.map((v,i)=>(v+mx[i])/2);let Rb=0;
+ P.forEach(q=>{q.x-=c[0];q.y-=c[1];q.z-=c[2];Rb=Math.max(Rb,Math.hypot(q.x,q.y,q.z)+q.r)});
+ BB.parts=P;BB.R=Rb;
+}
+const BUF={w:0,h:0};
+function bbPal(n){const t=clamp((n-6)/30,0,1);return[[lerp(240,248,t),lerp(124,184,t),lerp(108,168,t)],[40,18,22],[250,205,110],[238,150,172],[lerp(246,252,t),lerp(160,204,t),lerp(140,186,t)],[206,112,104]]}
+function bbSprites(n){BB.pal=bbPal(n)}
+function bufInit(w,h){BUF.w=w;BUF.h=h;BUF.z=new Float32Array(w*h);BUF.zb=new Float32Array(w*h);BUF.c=new Uint8Array(w*h);BUF.off=document.createElement('canvas');BUF.off.width=w;BUF.off.height=h;BUF.og=BUF.off.getContext('2d');BUF.id=BUF.og.createImageData(w,h)}
+const LX=-.38,LY=.58,LZ=.72,LN=Math.hypot(LX,LY,LZ),HX=LX/LN,HY=LY/LN,HZ=(LZ/LN)+1,HN=Math.hypot(HX,HY,HZ);
+function bbRender(bw,bh){
+ if(BUF.w!==bw||BUF.h!==bh)bufInit(bw,bh);
+ const Z=BUF.z,ZB=BUF.zb,C=BUF.c,NEG=-1e9;Z.fill(NEG);C.fill(255);
+ const cy=Math.cos(BB.yaw),sy=Math.sin(BB.yaw),cp=Math.cos(BB.pit),sp=Math.sin(BB.pit),Rb=BB.R,d=4.6*Rb,u=.40*Math.min(bw,bh)/Rb;
+ for(const q of BB.parts){const x=q.x*cy+q.z*sy,z=-q.x*sy+q.z*cy,y2=q.y*cp-z*sp,z2=q.y*sp+z*cp,k=d/(d-z2),bx=bw/2+x*u*k,by=bh/2-y2*u*k,r=q.r*u*k,zp=z2*u*1.0,r2=r*r;
+  const x0=Math.max(0,Math.floor(bx-r)),x1=Math.min(bw-1,Math.ceil(bx+r)),y0=Math.max(0,Math.floor(by-r)),y1=Math.min(bh-1,Math.ceil(by+r));
+  for(let yy=y0;yy<=y1;yy++){const dy=yy+.5-by,dy2=dy*dy;for(let xx=x0;xx<=x1;xx++){const dx=xx+.5-bx,e=r2-dx*dx-dy2;if(e>0){const zz=zp+Math.sqrt(e),i=yy*bw+xx;if(zz>Z[i]){Z[i]=zz;C[i]=q.c}}}}}
+ /* suavizar profundidad solo dentro de la figura */
+ for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const i=y*bw+x,z=Z[i];if(z===NEG){ZB[i]=NEG;continue}let s=z,n=1;
+  for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){if(!ox&&!oy)continue;const xx=x+ox,yy=y+oy;if(xx<0||yy<0||xx>=bw||yy>=bh)continue;const zn=Z[yy*bw+xx];if(zn!==NEG){s+=zn;n++}}ZB[i]=s/n}
+ const D=BUF.id.data,pal=BB.pal||bbPal(BB.n),tr=clamp((12-BB.n)/8,0,1)*.7+.3;
+ for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){const i=y*bw+x,o=i*4;
+  if(Z[i]===NEG){D[o+3]=0;continue}
+  const z=ZB[i],zl=x>0&&ZB[i-1]!==NEG?ZB[i-1]:z,zr=x<bw-1&&ZB[i+1]!==NEG?ZB[i+1]:z,zu=y>0&&ZB[i-bw]!==NEG?ZB[i-bw]:z,zd=y<bh-1&&ZB[i+bw]!==NEG?ZB[i+bw]:z;
+  const fx=(zr-zl)*.5,fy=(zd-zu)*.5;let nx=-fx,ny=fy,nz=1;const nn=Math.hypot(nx,ny,nz);nx/=nn;ny/=nn;nz/=nn;
+  const dl=nx*LX/LN+ny*LY/LN+nz*LZ/LN,diff=Math.max(0,dl),wrap=clamp((dl+.55)/1.55,0,1);
+  /* oclusión simple: rincones más oscuros */
+  let ao=1;{const xa=Math.max(0,x-5),xb=Math.min(bw-1,x+5),ya=Math.max(0,y-5),yb=Math.min(bh-1,y+5);let s=0,n=0;for(const j of[ya*bw+x,yb*bw+x,y*bw+xa,y*bw+xb]){if(Z[j]!==NEG){s+=Z[j];n++}}if(n){const m=s/n-Z[i];if(m>0)ao=clamp(1-m*.014,.78,1)}}
+  const lit=(.36+.5*diff+.34*wrap*wrap)*ao,rim=Math.pow(1-nz,2.3),sp2=Math.pow(Math.max(0,(nx*HX+ny*HY+nz*HZ)/HN),26),c=pal[C[i]]||pal[0],spk=C[i]===1?1.1:.2;
+  D[o]=clamp(c[0]*lit+rim*95*tr+sp2*255*spk,0,255);D[o+1]=clamp(c[1]*lit+rim*28*tr+sp2*255*spk,0,255);D[o+2]=clamp(c[2]*lit+rim*20*tr+sp2*255*spk,0,255);D[o+3]=255-48*((x===0||Z[i-1]===NEG?1:0)+(x===bw-1||Z[i+1]===NEG?1:0)+(y===0||Z[i-bw]===NEG?1:0)+(y===bh-1||Z[i+bw]===NEG?1:0))}
+ BUF.og.putImageData(BUF.id,0,0);
+}
+function bbDraw(ts){
+ const cv=BB.cv;if(!cv)return;
+ const dt=Math.min(.05,((ts-BB.last)/1000)||0);BB.last=ts;
+ if(BB.auto&&!BB.drag)BB.yaw+=dt*.45;
+ const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h)return;
+ if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+ const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ BB.bub.forEach(b=>{b.y-=b.s*dt;if(b.y<-.05){b.y=1.05;b.x=Math.random()}g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(b.x*w+Math.sin(ts/900+b.x*9)*6,b.y*h,b.r,0,7);g.fill()});
+ const bw=Math.min(400,Math.round(w*1.0)),bh=Math.round(bw*h/w);
+ bbRender(bw,bh);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(BUF.off,0,0,w,h);
+}
+function bbLoop(ts){if(!BB.cv||!BB.cv.isConnected){BB.raf=0;return}bbDraw(ts);BB.raf=requestAnimationFrame(bbLoop)}
+const medTxt=n=>{const m=MED[n-4],cm=m[1]<1?Math.round(m[1]*10)+' mm':String(m[1]).replace('.',',')+' cm',g=m[2]<1?'menos de 1 g':m[2]>=1000?(m[2]/1000).toFixed(2).replace('.',',')+' kg':m[2]+' g';return[cm,g]};
+function bbInfo(n){
+ const w=info(n),[cm,g]=medTxt(n),pct=Math.round(MED[n-4][1]/51.7*100),hoyN=semHoy();
+ $('#bbtag').textContent='Semana '+n;$('#bbfruit').textContent=w[1];
+ $('#bbinfo').innerHTML=`<div class="stats"><div><b>${cm}</b><span>${n>=21?'de la cabeza a los pies':'de la cabeza a la rabadilla'}</span></div><div><b>${g}</b><span>peso aproximado</span></div></div>
+ <p>Es como <b>${esc(w[2])}</b> · Trimestre ${tri(n)}</p>
+ <div class="bar"><i style="width:${Math.max(2,pct)}%"></i></div><p class="mut">Ya mide cerca del ${pct} % de lo que medirá al nacer.</p>
+ <h3>👶 Qué pasa con el bebé</h3><p>${esc(w[3])}</p><h3>🤰 Qué puede sentir ella</h3><p>${esc(w[4])}</p>
+ <div class="row"><button class="btn s" data-go="semana" data-a="${n}">Ver la semana completa</button>${n!==hoyN?`<button class="btn s" data-act="bbhoy">↩ Semana actual (${hoyN})</button>`:'<span class="tag">¡Esta es su semana!</span>'}</div>`;
+}
+function bbSet(n){n=clamp(Math.round(n),4,41);BB.n=n;bbBuild(n);bbSprites(n);const s=$('#bbw');if(s)s.value=n;if($('#bbinfo'))bbInfo(n)}
+function bbInit(){
+ const cv=$('#bbcv');if(!cv)return;BB.cv=cv;
+ let lx=0,ly=0;
+ cv.onpointerdown=e=>{BB.drag=true;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(BB.auto){BB.auto=false;$('#bbauto')?.classList.remove('on')}};
+ cv.onpointermove=e=>{if(!BB.drag)return;BB.yaw+=(e.clientX-lx)*.012;BB.pit=clamp(BB.pit+(e.clientY-ly)*.01,-1.2,1.2);lx=e.clientX;ly=e.clientY};
+ cv.onpointerup=cv.onpointercancel=()=>{BB.drag=false};
+ bbSet(BB.n||semHoy());
+ cancelAnimationFrame(BB.raf);BB.last=performance.now();BB.raf=requestAnimationFrame(bbLoop);
+}
+
+/* ---------- artículos ---------- */
+const ARTF={k:'',q:''};
+const artMin=a=>Math.max(1,Math.round(a[5].split(/\s+/).length/180));
+function artBody(t){return t.split('\n\n').map(b=>{let h='',ul=[];const fl=()=>{if(ul.length){h+='<ul class="t">'+ul.join('')+'</ul>';ul=[]}};b.split('\n').forEach(l=>{if(l.startsWith('• '))ul.push('<li>'+esc(l.slice(2))+'</li>');else{fl();h+='<p>'+esc(l)+'</p>'}});fl();return h}).join('')}
+const artCard=x=>{const a=AR();return `<button class="art" data-go="art" data-a="${x[0]}"><span class="pill">${esc(x[2])}</span><b>${esc(x[1])}</b><small>${artMin(x)} min${a.leido[x[0]]?' · ✅ leído':''}${a.fav[x[0]]?' · ⭐':''}</small></button>`};
+const destacados=n=>ARTS.filter(x=>n>=x[3]&&n<=x[4]).sort((a,b)=>((AR().leido[a[0]]?1:0)-(AR().leido[b[0]]?1:0))||((a[4]-a[3])-(b[4]-b[3]))||(a[0]<b[0]?-1:1));
+function artList(){const q=norm(ARTF.q),a=AR(),L=ARTS.filter(x=>(!ARTF.k||(ARTF.k==='⭐ Guardados'?a.fav[x[0]]:x[2]===ARTF.k))&&(!q||norm(x[1]+' '+x[5]).includes(q)));
+ return L.length?L.map(artCard).join(''):vacio(ARTF.k==='⭐ Guardados'&&!ARTF.q?'Todavía no guardaste ningún artículo. Tocá ⭐ dentro de uno.':'No encontré artículos con eso.')}
+const ARTLINK={'Síntomas':['salud','🩺 Ir a Salud'],'Alimentación':['comida','🥗 Ir a Alimentación'],'Movimiento':['ejercicios','🧘‍♀️ Ir a Ejercicios'],'Controles':['ruta','🩺 Ver mis controles'],'Pareja y papá':['papa','👨 Soy papá'],'Preparativos':['listas','✅ Ir a Listas'],'Emociones':['diario','📝 Escribir en el informe'],'Bebé':['lectura','📖 Leerle al bebé'],'Parto':['listas','✅ Ir a Listas'],'Cuidados':['dia','💧 Mi día']};
+
+/* ---------- peso ---------- */
+const nm=v=>parseFloat(String(v??'').replace(',','.'))||0;
+const pesos=()=>S.medidas.filter(x=>nm(x.peso)>0).map(x=>({id:x.id,f:x.fecha,kg:nm(x.peso),w:dias(x.fecha)/7})).sort((a,b)=>a.f.localeCompare(b.f));
+const imc=()=>{const p=nm(S.cfg.peso0),h=nm(S.cfg.talla)/100;return p>0&&h>.9?p/(h*h):0};
+const IMCC=[['Bajo peso',[.44,.58],[12.5,18]],['Peso normal',[.35,.5],[11.5,16]],['Sobrepeso',[.23,.33],[7,11.5]],['Obesidad',[.17,.27],[5,9]]];
+const imcCat=()=>{const b=imc();return b<18.5?0:b<25?1:b<30?2:3};
+function banda(n){if(!imc())return null;const r=IMCC[imcCat()][1];n=clamp(n,4,41);return n<=13?[.5*Math.max(0,n-4)/9,2*Math.max(0,n-4)/9]:[.5+r[0]*(n-13),2+r[1]*(n-13)]}
+function pesoChart(P){
+ const W=340,H=200,l=36,r=8,t=10,b=24,p0=nm(S.cfg.peso0),bd=banda;
+ const ys=P.map(x=>x.kg);if(p0)ys.push(p0);if(imc()){const a=bd(41),c=bd(4);ys.push(p0+a[0],p0+a[1],p0+c[0])}
+ let y0=Math.floor(Math.min(...ys)-2),y1=Math.ceil(Math.max(...ys)+2);if(y1-y0<8)y1=y0+8;
+ const X=w=>l+(clamp(w,4,41)-4)/37*(W-l-r),Y=k=>t+(1-(k-y0)/(y1-y0))*(H-t-b);
+ let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gráfico de peso">`;
+ const stp=(y1-y0)>20?5:2;for(let k=Math.ceil(y0/stp)*stp;k<=y1;k+=stp)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(k)}" y2="${Y(k)}" stroke="#eee9f3"/><text x="${l-5}" y="${Y(k)+3}" text-anchor="end">${k}</text>`;
+ for(let w=8;w<=40;w+=4)s+=`<text x="${X(w)}" y="${H-8}" text-anchor="middle">${w}</text>`;
+ s+=`<text x="${l-5}" y="${H-8}" text-anchor="end" style="font-size:9px">sem</text>`;
+ if(imc()){let up='',dn='';for(let w=4;w<=41;w+=1){const q=bd(w);up+=`${X(w)},${Y(p0+q[1])} `;dn=`${X(w)},${Y(p0+q[0])} `+dn}s+=`<polygon points="${up}${dn}" fill="#B6E3C6" opacity=".55"/>`}
+ if(p0)s+=`<circle cx="${X(4)}" cy="${Y(p0)}" r="3.5" fill="#fff" stroke="#7F6A96" stroke-width="2"/>`;
+ const pts=(p0?[{w:4,kg:p0}]:[]).concat(P);
+ if(pts.length>1)s+=`<polyline fill="none" stroke="#F78AC0" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>X(q.w)+','+Y(q.kg)).join(' ')}"/>`;
+ P.forEach((q,i)=>s+=`<circle cx="${X(q.w)}" cy="${Y(q.kg)}" r="${i===P.length-1?5:3.2}" fill="#F78AC0" stroke="#fff" stroke-width="1.5"/>`);
+ return s+'</svg>';
+}
+F.peso1=()=>form('Agregar peso',[['fecha','Fecha','date'],['peso','Peso (kg)','number'],['nota','Nota (opcional)']],{fecha:hoy()},o=>{const kg=nm(o.peso);if(!(kg>20&&kg<250)){toast('Escribí un peso válido, en kg');return false}S.medidas.unshift({id:uid(),fecha:o.fecha||hoy(),peso:String(kg),pa:'',sintomas:o.nota,imgs:[]})});
+F.pesoDatos=()=>form('Mis datos para el peso',[['peso0','Peso antes del embarazo (kg)','number'],['talla','Talla (cm)','number']],S.cfg,o=>{S.cfg.peso0=o.peso0;S.cfg.talla=o.talla});
+
+/* ---------- consejos y curiosidades ---------- */
+let CONS_OFF=0;
+const tipHoy=()=>CONSEJOS[(dias()+CONS_OFF)%CONSEJOS.length];
+const sabHoy=()=>SABIAS[(dias()*2+CONS_OFF)%SABIAS.length];
+
+/* ---------- controles (ruta) ---------- */
+const rutaFecha=w0=>{const n=dias()/7;if(w0<=n)return hoy();return iso(new Date(day(hoy()).getTime()+Math.round((w0*7-dias())*864e5)))};
+const rutaEstado=(r,n)=>n>=r[0]&&n<=r[1]?'ahora':n<r[0]?'luego':'pasó';
+const rutaItem=(r,i,n)=>{const e=rutaEstado(r,n);return card('',`${ck('ruta'+i,r[2])}<p class="mut" style="margin:6px 0 0 30px">Semanas ${r[0]===r[1]?r[0]:r[0]+' a '+r[1]}${e==='ahora'?' · <span class="tag">Ahora</span>':''}</p><p style="margin:4px 0 0 30px">${esc(r[3])}</p><div class="row" style="margin-left:30px"><button class="btn s" data-act="new" data-f="evento" data-a="${rutaFecha(r[0])}">🗓️ Agendar</button></div>`)};
+
+/* ---------- vistas nuevas ---------- */
+Object.assign(V,{
+bebe3d(a){const n=a?clamp(+a,4,41):(BB.n||semHoy());BB.n=n;
+ return ['Mi bebé en 3D 🧬',`<div class="bbwrap"><canvas id="bbcv" aria-label="Modelo 3D del bebé"></canvas><div class="bbtag" id="bbtag"></div><div class="bbtag2" id="bbfruit"></div><div class="bbhint">Arrastrá con el dedo para girarlo</div></div>
+ <div class="bbctl"><button class="btn s" data-act="bbp" aria-label="Semana anterior">‹</button><input type="range" id="bbw" min="4" max="41" value="${n}" aria-label="Semana del embarazo"><button class="btn s" data-act="bbn" aria-label="Semana siguiente">›</button></div>
+ <div class="row" style="margin:0 0 12px"><button class="chip ${BB.auto?'on':''}" id="bbauto" data-act="bbauto">⟳ Girar solo</button><button class="chip" data-act="bbperfil">👤 De perfil</button><button class="chip" data-act="bbfrente">🙂 De frente</button></div>
+ <div class="card" id="bbinfo"></div>
+ <p class="mut" style="text-align:center">Es una ilustración aproximada para entender cómo va creciendo, no una imagen médica. Cada bebé es distinto. Medidas y pesos son promedios.</p>`]},
+arts(){const a=AR(),n=semHoy(),sinF=!ARTF.k&&!ARTF.q,d=destacados(n).slice(0,5);
+ return ['Artículos 📚',`<input id="artq" class="inp" placeholder="🔎 Buscar: náuseas, dengue, parto…" value="${esc(ARTF.q)}" style="margin-bottom:10px">
+ <div class="chips">${['Todos','⭐ Guardados',...ACATS].map(c=>`<button class="chip ${c===(ARTF.k||'Todos')?'on':''}" data-act="artk" data-k="${c==='Todos'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>
+ ${sinF?card('✨ Para esta semana ('+n+')',`<div class="hs">${d.map(artCard).join('')}</div>`):''}
+ <p class="mut" style="margin:0 0 8px">${ARTS.length} artículos · ${Object.keys(a.leido).length} leídos</p><div id="artList">${artList()}</div>
+ <p class="mut" style="text-align:center">Información general y educativa. No reemplaza a tu médica: ante cualquier duda, consultá.</p>`]},
+art(a){const x=ARTS.find(y=>y[0]===a);if(!x)return V.arts();const s=AR(),rel=ARTS.filter(y=>y[2]===x[2]&&y[0]!==x[0]).slice(0,3),lk=ARTLINK[x[2]];
+ return [x[2],`<div class="card artx"><span class="pill">${esc(x[2])}</span><h2 style="font-size:22px;margin:8px 0 2px">${esc(x[1])}</h2><p class="mut">${artMin(x)} min de lectura${x[3]>4||x[4]<41?` · Semanas ${x[3]} a ${x[4]}`:''}</p>${artBody(x[5])}</div>
+ <div class="row" style="margin:0 0 12px"><button class="btn" data-act="artleido" data-id="${x[0]}">${s.leido[x[0]]?'✅ Leído (tocá para quitar)':'✅ Marcar como leído'}</button><button class="btn s" data-act="artfav" data-id="${x[0]}">${s.fav[x[0]]?'⭐ Guardado':'☆ Guardar'}</button></div>
+ ${lk?`<button class="btn s w" data-go="${lk[0]}">${lk[1]}</button>`:''}
+ ${rel.length?'<h2>También te puede servir</h2>'+rel.map(artCard).join(''):''}
+ <p class="mut" style="text-align:center">Información general. Ante cualquier duda o síntoma, consulten a su médica.</p>`]},
+peso(){const P=pesos(),l=P[P.length-1],p0=nm(S.cfg.peso0),has=imc()>0,c=IMCC[imcCat()],n=semHoy();
+ let est='';if(l&&has){const g=l.kg-p0,[lo,hi]=banda(l.w);est=g<lo-.6?`<p>Va un poco <b>por debajo</b> del rango esperado para esta semana (${lo.toFixed(1).replace('.',',')} a ${hi.toFixed(1).replace('.',',')} kg). Coméntenlo en el control.</p>`:g>hi+.6?`<p>Va un poco <b>por encima</b> del rango esperado para esta semana (${lo.toFixed(1).replace('.',',')} a ${hi.toFixed(1).replace('.',',')} kg). Coméntenlo en el control.</p>`:`<p>✅ Está <b>dentro del rango</b> esperado para esta semana (${lo.toFixed(1).replace('.',',')} a ${hi.toFixed(1).replace('.',',')} kg).</p>`}
+ const lista=[...P].reverse().map((q,i,ar)=>{const prev=ar[i+1],dl=prev?q.kg-prev.kg:null;return `<p style="margin-top:8px"><b>${nice(q.f)}</b> · ${txtSem(q.f)}<br>${q.kg.toFixed(1).replace('.',',')} kg${dl!==null?` <span class="mut">(${dl>=0?'+':''}${dl.toFixed(1).replace('.',',')} kg)</span>`:''}<br>${ed('medida',q.id)}</p>`}).join('');
+ return ['Mi peso ⚖️',card('',`<div class="mut">${l?'Último registro: '+nice(l.f):'Todavía no hay registros'}</div><div class="num">${l?l.kg.toFixed(1).replace('.',','):'0,0'} <small>kg</small></div>${l&&p0?`<p>Ganó <b>${(l.kg-p0>=0?'+':'')+(l.kg-p0).toFixed(1).replace('.',',')} kg</b> desde antes del embarazo (${p0} kg)</p>`:''}${est}`,'hero')
+ +`<button class="btn w" data-act="new" data-f="peso1">＋ Agregar peso</button>`
+ +card('📈 Evolución',P.length||p0?pesoChart(P)+`<p class="mut">${has?'La zona verde es el rango de aumento recomendado.':'Completá tus datos para ver el rango recomendado.'}</p>`:'<p class="mut">Cuando agregues tu primer peso, acá vas a ver el gráfico.</p>')
+ +card('🧮 Mis datos',has?`<p>Peso previo: <b>${p0} kg</b> · Talla: <b>${nm(S.cfg.talla)} cm</b><br>IMC previo: <b>${imc().toFixed(1).replace('.',',')}</b> (${c[0]})<br>Aumento total recomendado: <b>${c[2][0]} a ${c[2][1]} kg</b></p>`:'<p>Con tu peso antes del embarazo y tu talla se calcula el rango de aumento recomendado.</p>')+`<button class="btn s w" data-act="new" data-f="pesoDatos" style="margin-top:-4px">${has?'Cambiar mis datos':'Completar mis datos'}</button>`
+ +(lista?card('🗂️ Registros',lista):'')
+ +card('💡 Para tener en cuenta',lis(['Pesarse siempre en las mismas condiciones: misma báscula, por la mañana, en ayunas y con poca ropa','El aumento depende de cada mujer. Los rangos son una guía general (Instituto de Medicina de EE. UU.), no un diagnóstico','Un aumento muy rápido en pocos días, junto con hinchazón de cara y manos o dolor de cabeza, se consulta el mismo día','Nunca hagan dieta de adelgazamiento durante el embarazo sin indicación médica']))
+ +`<button class="btn s w" data-go="salud">🩺 Ver presión y síntomas en Salud</button>`]},
+dia(){const f=hoy(),x=xdia(f),ag=x.agua||0,dias7=Array.from({length:7},(_,i)=>{const d=new Date(day(f));d.setDate(d.getDate()-i);return iso(d)});
+ let racha=0;for(const d of dias7){if((xdia(d).agua||0)>=8)racha++;else if(d!==f)break}
+ const opt=(k,v,t)=>`<button class="opt ${String(x[k])===String(v)?'on':''}" data-act="dset" data-k="${k}" data-v="${v}">${t}</button>`;
+ return ['Mi día 💧',card('💧 Agua de hoy',`<div class="drops">${Array.from({length:10},(_,i)=>i<ag?'💧':'⚪').join('')}</div><p><b>${ag}</b> ${ag===1?'vaso':'vasos'} · meta: 8 a 10</p><div class="row"><button class="btn s" data-act="agua" data-d="-1">− Quitar</button><button class="btn" data-act="agua" data-d="1">＋ Un vaso</button></div>${racha>1?`<p class="mut">🔥 ${racha} días seguidos con 8 o más vasos</p>`:''}`)
+ +card('😴 ¿Cuántas horas durmió?',`<div class="opts">${[4,5,6,7,8,9,10].map(h=>opt('sueno',h,h===4?'≤ 4 h':h===10?'10+ h':h+' h')).join('')}</div>`)
+ +card('🙂 ¿Cómo se sintió hoy?',`<div class="mood">${ANIMO.map(a=>opt('animo',a,esc(a))).join('')}</div>`)
+ +card('🚶‍♀️ Movimiento de hoy',`<div class="opts">${[10,20,30,45,60].map(m=>opt('mov',m,m+' min')).join('')}</div><p class="mut">Caminar, yoga, natación o los ejercicios de la app. Tocá otra vez para quitar.</p>`)
+ +card('📅 Últimos 7 días',dias7.map(d=>{const y=xdia(d);return `<p>${d===f?'<b>Hoy</b>':nice(d).split(',')[0]+' '+day(d).getDate()} · 💧${y.agua||0} · 😴${y.sueno?y.sueno+' h':'–'} · 🚶‍♀️${y.mov?y.mov+' min':'–'} ${y.animo?esc(y.animo.split(' ')[0]):''}</p>`}).join(''))
+ +card('💡 Consejo de hoy',`<p><b>${tipHoy()[0]} ${esc(tipHoy()[1])}</b><br>${esc(tipHoy()[2])}</p>`)]},
+consejos(a){const cats=[...new Set(CONSEJOS.map(x=>x[1]))],t=tipHoy(),L=CONSEJOS.filter(x=>!a||x[1]===a);
+ return ['Consejos 💡',card('',`<div class="emo">${t[0]}</div><p class="mut">${esc(t[1])}</p><p style="font-size:18px">${esc(t[2])}</p><button class="btn s" data-act="otroc">🔄 Otro consejo</button>`,'hero')
+ +card('✨ ¿Sabías que…?',`<p>${esc(sabHoy())}</p>`)
+ +'<h2>Todos los consejos</h2>'+chips(cats,a,'consejos')+L.map(x=>card('',`<p>${x[0]} <b>${esc(x[1])}</b><br>${esc(x[2])}</p>`)).join('')]},
+ruta(){const n=semHoy(),R=RUTA.map((r,i)=>[r,i]),ahora=R.filter(([r])=>rutaEstado(r,n)==='ahora'),luego=R.filter(([r])=>rutaEstado(r,n)==='luego'),paso=R.filter(([r])=>rutaEstado(r,n)==='pasó'),hechos=R.filter(([,i])=>S.checks['ruta'+i]).length;
+ const g=(t,l)=>l.length?`<h2>${t}</h2>`+l.map(([r,i])=>rutaItem(r,i,n)).join(''):'';
+ return ['Mis controles 🩺',card('',`<div class="emo">🩺</div><p class="big" style="font-size:24px">${hechos} de ${RUTA.length}</p><p class="mut">controles marcados · están en la semana ${n}</p><div class="bar"><i style="width:${Math.round(hechos/RUTA.length*100)}%"></i></div>`,'hero')
+ +g('Para esta semana',ahora)+g('Más adelante',luego)+g('Ya pasaron',paso)
+ +card('ℹ️ Importante',`<p class="mut">Es una guía general. Su médica define qué estudios y qué fechas corresponden a su caso. Al tocar «Agendar» se abre la agenda para poner la cita.</p>`)+`<button class="btn s w" data-go="arts" >📚 Leer: ruta de controles y ecografías</button>`]}
+});
+
+/* ---------- acciones ---------- */
+Object.assign(A,{
+ bbp:()=>{bbSet(BB.n-1)},bbn:()=>{bbSet(BB.n+1)},bbhoy:()=>{bbSet(semHoy())},
+ bbauto:b=>{BB.auto=!BB.auto;b.classList.toggle('on',BB.auto)},
+ bbperfil:()=>{BB.auto=false;$('#bbauto')?.classList.remove('on');BB.yaw=0;BB.pit=0},
+ bbfrente:()=>{BB.auto=false;$('#bbauto')?.classList.remove('on');BB.yaw=-1.5708;BB.pit=0},
+ artk:b=>{ARTF.k=b.dataset.k;render(true)},
+ artleido:b=>{const s=AR(),id=b.dataset.id;if(s.leido[id])delete s.leido[id];else s.leido[id]=hoy();save();render(true)},
+ artfav:b=>{const s=AR(),id=b.dataset.id;if(s.fav[id])delete s.fav[id];else s.fav[id]=1;save();render(true)},
+ agua:b=>{const f=hoy(),x=(XD()[f]=XD()[f]||{});x.agua=clamp((x.agua||0)+(+b.dataset.d),0,20);save();render(true)},
+ dset:b=>{const f=hoy(),x=(XD()[f]=XD()[f]||{}),k=b.dataset.k,v=b.dataset.v;x[k]=String(x[k])===v?'':(k==='animo'?v:+v);save();render(true)},
+ otroc:()=>{CONS_OFF++;render(true)}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='artq'){ARTF.q=e.target.value;$('#artList').innerHTML=artList()}
+ if(e.target.id==='bbw')bbSet(+e.target.value)});
+
+/* ---------- inicio: tarjetas nuevas ---------- */
+function homeX(){const n=semHoy(),w=info(n),t=tipHoy(),d=destacados(n).slice(0,5),P=pesos(),l=P[P.length-1],x=xdia(hoy()),ah=RUTA.map((r,i)=>[r,i]).filter(([r,i])=>rutaEstado(r,n)==='ahora'&&!S.checks['ruta'+i]).slice(0,2);
+ return card('👶 Tu bebé hoy',`<p>${esc(w[3])}</p><div class="row"><button class="btn" data-go="bebe3d" data-a="${n}">🧬 Verlo en 3D</button><button class="btn s" data-go="semana" data-a="${n}">Semana ${n}</button></div>`)
+ +card('💡 Consejo de hoy',`<p><b>${t[0]} ${esc(t[1])}</b><br>${esc(t[2])}</p><p class="mut">✨ ¿Sabías que…? ${esc(sabHoy())}</p><button class="btn s" data-go="consejos">Más consejos</button>`)
+ +card('💧 Mi día',`<p><b>${x.agua||0}</b> de 8 vasos de agua${x.sueno?` · 😴 ${x.sueno} h`:''}${x.animo?' · '+esc(x.animo):''}</p><div class="row"><button class="btn" data-act="agua" data-d="1">＋ Un vaso</button><button class="btn s" data-go="dia">Abrir Mi día</button></div>`)
+ +card('📚 Para leer esta semana',`<div class="hs">${d.map(artCard).join('')}</div><button class="btn s" data-go="arts">Ver los ${ARTS.length} artículos</button>`)
+ +card('⚖️ Mi peso',l?`<p><b>${l.kg.toFixed(1).replace('.',',')} kg</b> <span class="mut">(${nice(l.f)})</span></p><div class="row"><button class="btn s" data-act="new" data-f="peso1">＋ Agregar peso</button><button class="btn s" data-go="peso">📈 Ver gráfico</button></div>`:`<p class="mut">Todavía no hay registros.</p><button class="btn s" data-go="peso">Empezar</button>`)
+ +(ah.length?card('🩺 Controles de esta semana',ah.map(([r])=>`<p>• ${esc(r[2])}</p>`).join('')+`<button class="btn s" data-go="ruta">Ver mis controles</button>`):'')}
+
+/* ---------- después de dibujar cada pantalla ---------- */
+const _renderBase=render;
+render=function(k){_renderBase(k);if(route.p==='bebe3d')bbInit()};
+
+/* ================= CUENTA + COPIA EN LA NUBE (Firebase) ================= */
+const FBC={apiKey:"AIzaSyA4qu0AUk9OehrHEr-hAg37OjfeFhYJUDA",authDomain:"embarazo-70c19.firebaseapp.com",projectId:"embarazo-70c19",storageBucket:"embarazo-70c19.firebasestorage.app",messagingSenderId:"483531596608",appId:"1:483531596608:web:41bff040fad804715150a5"};
+const FBV='10.12.2';
+let FB=null,fauth=null,fdb=null,CU=null;
+const CL={st:'off',last:0,timer:0,busy:false,again:false,dirty:false,unsub:null,up:new Set(),n:0,dev:Math.random().toString(36).slice(2,10)};
+const mail=u=>u+'@usuarios.embarazo.app';
+const uname=u=>(u&&(u.displayName||(u.email||'').split('@')[0]))||'usuario';
+const kget=k=>new Promise(ok=>{if(!db)return ok(null);try{const r=db.transaction('k').objectStore('k').get(k);r.onsuccess=()=>ok(r.result??null);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+const kput=(k,v)=>new Promise(ok=>{if(!db)return ok();try{const t=db.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=t.onerror=t.onabort=()=>ok()}catch(e){ok()}});
+const putLocal=()=>kput(SKEY,S);
+const T=(p,ms=25000)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+const colRef=u=>fdb.collection('usuarios').doc(u.uid).collection('datos');
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+async function fbLoad(){if(FB)return true;try{const b='https://www.gstatic.com/firebasejs/'+FBV+'/';await loadScript(b+'firebase-app-compat.js');await Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')]);FB=window.firebase;FB.initializeApp(FBC);fauth=FB.auth();fdb=FB.firestore();return true}catch(e){return false}}
+const authReady=()=>new Promise(ok=>{let d=false;const t=setTimeout(()=>{if(!d){d=true;ok(undefined)}},7000);fauth.onAuthStateChanged(u=>{if(!d){d=true;clearTimeout(t);ok(u||null)}})});
+function imgId(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)+s.length.toString(36)}
+const isImg=v=>typeof v==='string'&&v.length>200&&v.startsWith('data:image');
+function walkImgs(o,f){if(isImg(o))return f(o);if(o&&typeof o==='object')for(const k in o)walkImgs(o[k],f)}
+function recomprimir(d){return new Promise(ok=>{const i=new Image();i.onload=()=>{let m=1100,q=.7,out=d;const c=document.createElement('canvas');for(let t=0;t<4;t++){const k=Math.min(1,m/Math.max(i.width,i.height));c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<900000)break;m*=.75;q-=.08}ok(out)};i.onerror=()=>ok(d);i.src=d})}
+
+/* estado visible */
+function setSt(st){CL.st=st;const b=$('#sync');if(!b)return;b.hidden=false;b.textContent=st==='ok'?'☁️':st==='err'?'⚠️':st==='off'?'📵':'🔄';b.title=estadoTxt();b.setAttribute('aria-label',estadoTxt())}
+function estadoTxt(){const h=CL.last?new Date(CL.last).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'}):'';
+ if(!CU)return 'Los datos están solo en este celular.';
+ if(CU.offline)return 'Sin conexión. Tus datos están en este celular y se suben cuando vuelva internet.';
+ return CL.st==='ok'?'✅ Guardado en la nube'+(h?' a las '+h:''):CL.st==='err'?'⚠️ No se pudo subir todavía. Se reintenta solo cuando haya internet.':CL.st==='pend'?'⏳ Cambios por subir…':'🔄 Sincronizando…'}
+function cloudDirty(){if(!CU||CU.offline)return;CL.dirty=true;setSt('pend');clearTimeout(CL.timer);CL.timer=setTimeout(push,2500)}
+
+/* subir */
+async function push(){
+ if(!CU||CU.offline||!fdb)return;
+ if(CL.busy){CL.again=true;return}
+ CL.busy=true;setSt('sync');
+ try{
+  const ts=S._ts||(S._ts=Date.now()),imgs={},json=JSON.stringify(S,(k,v)=>{if(isImg(v)){const id=imgId(v);imgs[id]=v;return '@i:'+id}return v}),col=colRef(CU);
+  for(const id in imgs){if(CL.up.has(id))continue;let d=imgs[id];if(d.length>900000)d=await recomprimir(d);await T(col.doc('i_'+id).set({d}),60000);CL.up.add(id);await kput('up:'+CU.uid,[...CL.up])}
+  const N=300000,parts=[];for(let i=0;i<json.length;i+=N)parts.push(json.slice(i,i+N));if(!parts.length)parts.push('{}');
+  const b=fdb.batch();parts.forEach((t,i)=>b.set(col.doc('m'+i),{t}));for(let i=parts.length;i<CL.n;i++)b.delete(col.doc('m'+i));
+  b.set(col.doc('meta'),{n:parts.length,ts,by:CL.dev});await T(b.commit(),60000);
+  CL.n=parts.length;CL.last=Date.now();if(S._ts===ts)CL.dirty=false;setSt('ok')
+ }catch(e){console.warn('push',e);setSt('err')}
+ CL.busy=false;if(CL.again){CL.again=false;cloudDirty()}
+}
+/* bajar */
+async function pull(){
+ const col=colRef(CU),m=(await T(col.doc('meta').get())).data();if(!m)return false;
+ let json='';for(let i=0;i<m.n;i++){const s=await T(col.doc('m'+i).get());json+=s.data().t}
+ const have={};walkImgs(S,v=>{have[imgId(v)]=v});
+ const need=[...new Set([...json.matchAll(/@i:([a-z0-9]+)/g)].map(x=>x[1]))];
+ for(const id of need){CL.up.add(id);if(have[id])continue;const s=await T(col.doc('i_'+id).get());if(s.exists)have[id]=s.data().d}
+ const o=JSON.parse(json,(k,v)=>typeof v==='string'&&v.startsWith('@i:')?(have[v.slice(3)]||''):v);
+ S={...JSON.parse(JSON.stringify(DEF)),...o,cfg:{...DEF.cfg,...o.cfg}};S._ts=m.ts;CL.n=m.n;CL.last=Date.now();
+ await putLocal();await kput('up:'+CU.uid,[...CL.up]);return true
+}
+async function reconcile(){
+ const m=(await T(colRef(CU).doc('meta').get())).data();
+ if(!m){if(!S._ts)S._ts=Date.now();await putLocal();await push();return}
+ CL.n=m.n;
+ if(m.ts>(S._ts||0)){await pull();setSt('ok');render(true)}
+ else if((S._ts||0)>m.ts)await push();
+ else{CL.last=Date.now();setSt('ok')}
+}
+async function startSync(){
+ try{await reconcile()}catch(e){console.warn('sync',e);setSt('err')}
+ try{CL.unsub&&CL.unsub();CL.unsub=colRef(CU).doc('meta').onSnapshot(s=>{if(!s.exists||(s.metadata&&s.metadata.hasPendingWrites))return;const m=s.data();if(m.by===CL.dev||m.ts<=(S._ts||0)||CL.busy)return;pull().then(()=>{setSt('ok');render(true);toast('☁️ Datos actualizados desde otro celular')}).catch(()=>{})},()=>{})}catch(e){}
+}
+setInterval(()=>{if(CL.dirty&&CU&&!CU.offline&&!CL.busy)push()},30000);
+addEventListener('online',async()=>{if(CU&&CU.offline){toast('Volvió internet. Conectando…');try{if(await fbLoad()){const u=await authReady();if(u&&u.uid===CU.uid){CU=u;await startSync();render(true)}}}catch(e){}}else if(CU&&CL.dirty)push()});
+
+/* entrar con una cuenta */
+async function enter(u){
+ CU=u;SKEY='s:'+u.uid;await load();
+ await kput('meta',{uid:u.uid,name:uname(u)});
+ CL.up=new Set((await kget('up:'+u.uid))||[]);
+ const legacy=await kget('s'),ad=await kget('adopted');
+ if(!S._ts&&legacy&&!ad){
+  let cloudHas=false;if(!u.offline){try{cloudHas=(await T(colRef(u).doc('meta').get(),12000)).exists}catch(e){}}
+  const si=cloudHas?confirm('Este celular ya tiene datos guardados sin cuenta.\n\nAceptar = subirlos a tu cuenta (reemplazan a los que ya tiene).\nCancelar = usar los datos que ya tiene tu cuenta.'):confirm('Este celular ya tiene datos guardados. ¿Querés pasarlos a tu cuenta «'+uname(u)+'»?\n\nAceptar = sí, guardarlos en mi cuenta.\nCancelar = empezar la cuenta de cero.');
+  await kput('adopted',u.uid);
+  if(si){S={...JSON.parse(JSON.stringify(DEF)),...legacy,cfg:{...DEF.cfg,...legacy.cfg}};S._ts=Date.now();await putLocal()}
+ }
+ setSt(u.offline?'err':'pend');render();
+ if(!u.offline)startSync();
+}
+async function cloudBoot(){
+ const meta=await kget('meta');let user=null,ok=false;
+ ok=await fbLoad();
+ if(ok){const r=await authReady();user=r===undefined?(meta&&meta.uid?{uid:meta.uid,displayName:meta.name,offline:true}:null):r}
+ else if(meta&&meta.uid)user={uid:meta.uid,displayName:meta.name,offline:true};
+ if(user)return enter(user);
+ showLogin(!ok)
+}
+function guest(){SKEY='s';CU=null;$('#lg')?.remove();load().then(()=>{setSt('off');render()})}
+
+/* pantalla de ingreso */
+const AUTHERR={'auth/email-already-in-use':'Ese usuario ya existe. Probá con otro nombre o tocá «Entrar».','auth/invalid-credential':'Usuario o clave incorrectos.','auth/wrong-password':'Usuario o clave incorrectos.','auth/user-not-found':'Usuario o clave incorrectos.','auth/weak-password':'La clave debe tener al menos 6 caracteres.','auth/network-request-failed':'No hay internet. Probá de nuevo cuando tengas conexión.','auth/too-many-requests':'Demasiados intentos. Esperá unos minutos y probá de nuevo.','auth/operation-not-allowed':'El ingreso con usuario y clave no está activado en Firebase.'};
+function showLogin(sinNet){
+ $('#lg')?.remove();let modo='in';
+ const d=document.createElement('div');d.id='lg';
+ d.innerHTML=`<div class="lgbox"><img class="logo" src="${LOGO}" alt="Logo de Embarazo" style="width:110px;height:110px"><h1>Embarazo</h1><p class="mut" style="text-align:center">Tu seguimiento del embarazo, guardado en tu cuenta.</p>
+ <div class="chips" style="justify-content:center"><button class="chip on" data-lg="in">Entrar</button><button class="chip" data-lg="up">Crear usuario</button></div>
+ <form id="lgf" autocomplete="on"><label>Usuario<input id="lgu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ej: mauricio"></label>
+ <label>Clave<input id="lgp" name="password" type="password" autocomplete="current-password" placeholder="mínimo 6 caracteres"></label>
+ <label id="lgr" hidden>Repetir clave<input id="lgp2" type="password" autocomplete="new-password"></label>
+ <p id="lge" class="lgerr" role="alert"></p><button class="btn w" id="lgok" type="submit">Entrar</button></form>
+ <p class="mut">Usuario: de 3 a 24 letras o números, sin espacios ni acentos. Clave: mínimo 6 caracteres. <b>Anotá tu clave:</b> no se puede recuperar por correo.</p>
+ ${sinNet?'<p class="lgerr">⚠️ No pude conectar con internet. Para crear tu usuario necesitás conexión.</p>':''}
+ <button class="btn s w" id="lgg" type="button">Seguir sin cuenta (datos solo en este celular)</button></div>`;
+ document.body.append(d);
+ const err=m=>{$('#lge').textContent=m||''};
+ d.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{modo=b.dataset.lg;d.querySelectorAll('[data-lg]').forEach(x=>x.classList.toggle('on',x===b));$('#lgr').hidden=modo!=='up';$('#lgok').textContent=modo==='up'?'Crear mi usuario':'Entrar';$('#lgp').autocomplete=modo==='up'?'new-password':'current-password';err('')});
+ $('#lgg').onclick=guest;
+ $('#lgf').onsubmit=async e=>{e.preventDefault();err('');
+  const u=$('#lgu').value.trim().toLowerCase(),p=$('#lgp').value;
+  if(!/^[a-z0-9._-]{3,24}$/.test(u))return err('El usuario debe tener de 3 a 24 letras o números, sin espacios ni acentos.');
+  if(p.length<6)return err('La clave debe tener al menos 6 caracteres.');
+  if(modo==='up'&&p!==$('#lgp2').value)return err('Las dos claves no son iguales.');
+  const bt=$('#lgok');bt.disabled=true;bt.textContent='Un momento…';
+  try{
+   if(!FB&&!(await fbLoad()))throw{code:'auth/network-request-failed'};
+   let c;if(modo==='up'){c=await fauth.createUserWithEmailAndPassword(mail(u),p);try{await c.user.updateProfile({displayName:u})}catch(_){}}else c=await fauth.signInWithEmailAndPassword(mail(u),p);
+   d.remove();await enter(c.user)
+  }catch(x){bt.disabled=false;bt.textContent=modo==='up'?'Crear mi usuario':'Entrar';err(AUTHERR[x.code]||'No se pudo ingresar ('+(x.code||x.message||'error')+').')}
+ }
+}
+
+/* pantalla "Mi cuenta" */
+V.cuenta=function(){
+ return ['Mi cuenta ☁️',card('',`<div class="emo">${CU?'👤':'📵'}</div><p class="big" style="font-size:22px">${CU?esc(uname(CU)):'Sin cuenta'}</p><p class="mut">${esc(estadoTxt())}</p>`,'hero')
+ +(CU?`<button class="btn w" data-act="sync">🔄 Sincronizar ahora</button><button class="btn s w" data-act="cclave">🔑 Cambiar mi clave</button><button class="btn d w" data-act="salir">🚪 Cerrar sesión</button>`:`<button class="btn w" data-act="entrar">👤 Entrar o crear mi usuario</button>`)
+ +card('ℹ️ Cómo funciona',lis(['Cada usuario tiene sus propios datos: no se mezclan con los de nadie más','Todo lo que anotan se guarda en este celular y se copia solo a la nube cuando hay internet','Si entran con el mismo usuario y clave en otro celular, verán lo mismo','Si dos personas usan el mismo usuario, gana el último cambio guardado','Las fotos también se guardan en la nube (se achican para que entren)','Si olvidás la clave no hay forma de recuperarla por correo: anotala en un lugar seguro']))]
+};
+Object.assign(A,{
+ sync:async()=>{if(!CU||CU.offline)return toast('No hay conexión todavía');toast('Sincronizando…');try{await reconcile();toast(CL.st==='ok'?'✅ Listo, todo sincronizado':'⚠️ No se pudo sincronizar')}catch(e){setSt('err');toast('⚠️ No se pudo sincronizar')}render(true)},
+ entrar:()=>showLogin(false),
+ cclave:()=>form('Cambiar mi clave',[['actual','Clave actual','password'],['nueva','Clave nueva (mínimo 6)','password']],{},o=>{if(o.nueva.length<6){toast('La clave nueva debe tener al menos 6 caracteres');return false}
+  (async()=>{try{const c=FB.auth.EmailAuthProvider.credential(mail(uname(CU)),o.actual);await fauth.currentUser.reauthenticateWithCredential(c);await fauth.currentUser.updatePassword(o.nueva);cerrar();toast('✅ Clave cambiada')}catch(x){toast(x.code==='auth/network-request-failed'?'No hay internet':'⚠️ La clave actual no es correcta o no se pudo cambiar')}})();return false}),
+ salir:async()=>{if(!confirm('¿Cerrar sesión?\nTus datos quedan guardados en la nube.'))return;toast('Guardando…');try{if(CL.dirty&&!CU.offline){CL.busy=false;await push()}}catch(e){}
+  if(CL.dirty&&!confirm('Hay cambios que todavía no se subieron a la nube. Si cerrás sesión y borrás este celular, se perderían. ¿Cerrar de todos modos?'))return;
+  const borrar=confirm('¿Querés borrar también los datos de ESTE celular?\n(Siguen guardados en la nube. Conviene borrarlos si el celular es de otra persona.)\n\nAceptar = borrar de este celular\nCancelar = dejarlos');
+  try{CL.unsub&&CL.unsub();await fauth.signOut()}catch(e){}
+  if(borrar){await kput(SKEY,null);await kput('up:'+CU.uid,null)}
+  await kput('meta',null);location.reload()}
+});
 
 /* aviso de instalación: 10 segundos */
 let prompt_=null,it;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -403,7 +2172,7 @@ if(!standalone){$('#inst').hidden=false;requestAnimationFrame(()=>requestAnimati
 $('#iNo').onclick=hide;
 $('#iSi').onclick=async()=>{hide();if(prompt_){prompt_.prompt();await prompt_.userChoice;prompt_=null}else modal(`<h2>Instalar a mano</h2><p><b>Android (Chrome):</b> tocá ⋮ arriba y elegí «Instalar app» o «Agregar a pantalla principal».</p><p><b>iPhone (Safari):</b> tocá Compartir y «Agregar a inicio».</p><div class="row"><button class="btn" data-act="cerrar">Entendido</button></div>`)};
 navigator.storage?.persist?.();
-openDB().then(load).then(()=>render());
+openDB().then(cloudBoot);
 </script>
 </body>
 </html>
